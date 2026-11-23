@@ -2192,6 +2192,7 @@ SC.profile=()=>`<div class="pg">
   <h2 class="h2">${L('Accessibility','Qulaylik','Доступность')}</h2>
   <div class="card">
    ${setRow('moonsun','bi-navy',L('Dark mode','Tungi rejim','Тёмная тема'),L('Dark background, easy on the eyes at night','Qorongʻi fon, kechasi koʻzni charchatmaydi','Тёмный фон, бережёт глаза ночью'),sw('dark',S.dark,'Dark mode'))}
+   <div class="li fsrow"><span class="badge-ic bi-amber">${ic('type')}</span><div class="grow"><div class="t">${L('Text size','Yozuv oʻlchami','Размер текста')}</div><div class="d">${L('Larger text for older users','Keksalar uchun katta yozuv','Крупный шрифт для пожилых')}</div><div style="margin-top:8px">${seg('fsz',[['m','Aa'],['l','Aa+'],['xl','Aa++']],S.fs||'m',L('Text size','Yozuv oʻlchami','Размер текста'))}</div></div></div>
    ${setRow('eye','bi-violet',L('Reduce motion','Harakatni kamaytirish','Меньше анимации'),L('Turns off animations','Animatsiyalarni oʻchiradi','Отключает анимацию'),sw('reduce',S.reduce,'Reduce motion'))}
    <div class="li"><span class="badge-ic bi-teal">${ic('globe')}</span><div class="grow"><div class="t">${L('Language','Til','Язык')}</div></div><div style="width:150px">${seg('lang',[['en','EN'],['uz','UZ'],['ru','RU']],S.lang,'Language')}</div></div>
    <div class="li"><span class="badge-ic bi-teal">${ic('drop')}</span><div class="grow"><div class="t">${L('Glucose units','Glyukoza birligi','Единицы глюкозы')}</div></div><div style="width:150px">${seg('units',[['mmol','mmol/L'],['mg','mg/dL']],S.units)}</div></div>
@@ -2367,7 +2368,7 @@ function render(newScreen){
   const showTab=!NOTAB.includes(S.screen)&&S.screen!=='workout'&&!(S.screen==='pairing'&&S.pair.from==='setup');if(S.screen!=='workout'&&!S.wk.on)clearInterval(WKT);
   const active=TABOF[S.screen];
   const fabOn=false;
-  scr.innerHTML=`<div class="app ${S.senior?'senior':''} ${S.reduce?'reduce':''} ${S.dark?'dark':''} ${S.screen==='lang'?'nodarkf':''}" lang="${S.lang==='uz'?'uz':S.lang}">
+  scr.innerHTML=`<div class="app ${S.senior?'senior':''} ${S.reduce?'reduce':''} ${S.dark?'dark':''} ${S.fs==='l'?'fs-l':S.fs==='xl'?'fs-xl':''} ${S.screen==='lang'?'nodarkf':''}" lang="${S.lang==='uz'?'uz':S.lang}">
     <div class="statusbar"><span class="tnum">8:02</span><span class="island"></span><span class="sb-icons" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>${S.bt?ic('bt','','width:14px;height:14px'):''}<svg width="26" height="13" viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><rect x="24" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
     ${S.screen!=='splash'?`<div class="demo-strip ${S.mode==='real'?'real':''}">${ic('info','','width:13px;height:13px')}${S.mode==='demo'?L('Demo mode · All readings are simulated','Demo rejim · Barcha koʻrsatkichlar simulyatsiya','Демо-режим · Все показания симулированы'):L('Real device mode · No certified devices paired','Haqiqiy rejim · Sertifikatlangan qurilma ulanmagan','Реальный режим · Нет сертифицированных устройств')}</div>`:''}
     <main class="scroll ${entering?'enter':''}" id="main">${(SC[S.screen]||SC.home)()}</main>
@@ -2440,6 +2441,7 @@ const A={
   lang:v=>{saveDraft();S.lang=v;render()},units:v=>{S.units=v;render()},range:v=>{S.range=v;render()},nfilter:v=>{S.nfilter=v;render()},
   mode:v=>{S.mode=v;render();toast(v==='real'?L('Real device mode. No readings until certified devices are paired.','Haqiqiy rejim. Qurilma ulanmaguncha koʻrsatkich yoʻq.','Реальный режим. Без устройств показаний нет.'):L('Demo mode on','Demo rejim yoqildi','Демо-режим включён'))},
   authTab:v=>{S.auth=v;render()},
+  fsz:v=>{S.fs=v;render();toast(v==='m'?L('Standard text size','Oddiy yozuv oʻlchami','Обычный размер текста'):L('Larger text is on','Katta yozuv yoqildi','Крупный текст включён'))},
   toggle:v=>{saveDraft();const nv=!getPath(v);setPath(v,nv);if(v==='band.inact'){}render();if(v==='senior'){toast(nv?L('Senior Mode on','Katta yoshlilar rejimi yoqildi','Режим для пожилых включён'):L('Senior Mode off','Rejim oʻchirildi','Режим выключен'));if(nv&&S.nset.spoken)speak(L('Senior Mode is on. Text and buttons are now larger.','Katta yoshlilar rejimi yoqildi.','Режим для пожилых включён.'))}if(v==='simple'&&S.screen!=='home'&&nv)tab('home')},
   onbNext:()=>{if(S.onb<2){S.onb++;render()}else{S.screen='auth';render(true)}},onbSkip:()=>{S.screen='auth';render(true)},
   bio:()=>{toast(L('Signed in (simulated)','Kirildi (simulyatsiya)','Вход выполнен (симуляция)'));S.stack=[];S.screen='home';render(true)},
@@ -3183,7 +3185,7 @@ sheet=function(){const s=S.sheet;let b='';
   <div class="avgrid">${Object.keys(AVS).map(k=>`<button class="avopt ${S.prof.avatar===k?'on':''}" data-a="setAvatar" data-v="${k}" aria-pressed="${S.prof.avatar===k}">${av3d(k,72)}<span>${AVS[k].t()}</span></button>`).join('')}
   <button class="avopt ${!S.prof.avatar?'on':''}" data-a="setAvatar" data-v="" aria-pressed="${!S.prof.avatar}"><span class="avini">${initials(S.prof.name)}</span><span>${L('Initials','Bosh harflar','Инициалы')}</span></button></div>`;
  else if(s.t==='lang')b=`<div class="h2">${L('App language','Ilova tili','Язык приложения')}</div>${[['uz','Oʻzbek'],['uzc','Ўзбек (кирилл)'],['ru','Русский'],['en','English']].map(([v,t])=>`<button class="langopt nocyr ${langOn(v)?'on':''}" data-a="setLang" data-v="${v}"><span class="flag">${FLAG[v]}</span><b class="grow" style="text-align:left">${t}</b><span class="radio">${langOn(v)?ic('check','','width:14px;height:14px;stroke-width:3'):''}</span></button>`).join('')}`;
- else if(s.t==='display')b=`<div class="h2">${L('Display settings','Displey sozlamalari','Настройки экрана')}</div><div class="card" style="padding:4px 14px">${setRow('moonsun','bi-navy',L('Dark mode','Tungi rejim','Тёмная тема'),'',sw('dark',S.dark,'Dark mode'))}${setRow('eye','bi-violet',L('Reduce motion','Harakatni kamaytirish','Меньше анимации'),'',sw('reduce',S.reduce,'Reduce motion'))}</div><button class="btn g block pillbtn" data-a="closeSheet">${L('Close','Yopish','Закрыть')}</button>`;
+ else if(s.t==='display')b=`<div class="h2">${L('Display settings','Displey sozlamalari','Настройки экрана')}</div><div class="card" style="padding:4px 14px">${setRow('moonsun','bi-navy',L('Dark mode','Tungi rejim','Тёмная тема'),'',sw('dark',S.dark,'Dark mode'))}<div class="li fsrow"><span class="badge-ic bi-amber">${ic('type')}</span><div class="grow"><div class="t">${L('Text size','Yozuv oʻlchami','Размер текста')}</div><div class="d">${L('Larger text for older users','Keksalar uchun katta yozuv','Крупный шрифт для пожилых')}</div><div style="margin-top:8px">${seg('fsz',[['m','Aa'],['l','Aa+'],['xl','Aa++']],S.fs||'m',L('Text size','Yozuv oʻlchami','Размер текста'))}</div></div></div>${setRow('eye','bi-violet',L('Reduce motion','Harakatni kamaytirish','Меньше анимации'),'',sw('reduce',S.reduce,'Reduce motion'))}</div><button class="btn g block pillbtn" data-a="closeSheet">${L('Close','Yopish','Закрыть')}</button>`;
  else return _sheet();
  return `<div class="ovl"><div class="scrim" data-a="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${b}</div></div>`};
 
@@ -3456,6 +3458,65 @@ setTimeout(()=>{if(S.screen==='splash'){S.screen='lang';render(true)}},2400);
 window.__S=()=>S;window.__jump=jump;
 </script>
 
+<style id="glass-ui">
+/* ===== Liquid-glass controls (iOS-inspired) + larger icons + text size ===== */
+:root{
+ --gl-bg:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.46));
+ --gl-brd:rgba(255,255,255,.72);
+ --gl-hi:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(16,36,25,.06);
+ --gl-sh:0 1px 1px rgba(16,36,25,.04),0 8px 22px -10px rgba(16,36,25,.28);
+ --gl-blur:blur(20px) saturate(180%);
+}
+/* buttons */
+.btn{position:relative;border-radius:999px!important;-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);transition:transform .18s cubic-bezier(.2,.9,.3,1.3),filter .2s,box-shadow .2s}
+.btn:active{transform:scale(.965)}
+.btn.g,.btn.s,.btn.wo{background:var(--gl-bg)!important;border:1px solid var(--gl-brd)!important;box-shadow:var(--gl-hi),var(--gl-sh)!important;color:var(--ink)!important}
+.btn.p{background:linear-gradient(180deg,rgba(52,58,56,.92),rgba(18,21,20,.92))!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.25),0 10px 24px -12px rgba(20,24,22,.75)!important;color:#fff!important}
+.btn.ok{background:linear-gradient(180deg,rgba(104,190,79,.95),rgba(63,138,60,.95))!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 22px -12px rgba(63,138,60,.8)!important}
+.btn.d{background:linear-gradient(180deg,rgba(234,72,62,.95),rgba(190,40,30,.95))!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 22px -12px rgba(190,40,30,.8)!important}
+.btn.w{background:rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 #fff,0 8px 20px -10px rgba(0,0,0,.4)!important}
+.btn.hrmbtn{background:linear-gradient(180deg,rgba(255,105,118,.95),rgba(230,58,74,.95))!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 22px -12px rgba(230,58,74,.8)!important}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%);pointer-events:none}
+.btn.g::after,.btn.s::after,.btn.w::after{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 50%)}
+/* round icon buttons */
+.iconbtn,.iconbtn.glass,.maptop .iconbtn{background:var(--gl-bg)!important;border:1px solid var(--gl-brd)!important;box-shadow:var(--gl-hi),var(--gl-sh)!important;-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);color:var(--ink)!important;border-radius:50%!important}
+.iconbtn .ico{width:22px;height:22px;stroke-width:1.8}
+.backbtn{background:var(--gl-bg);border:1px solid var(--gl-brd);box-shadow:var(--gl-hi),var(--gl-sh);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border-radius:999px;padding:8px 14px 8px 8px;margin-left:0;color:var(--ink)}
+.backbtn .ico{width:22px;height:22px;stroke-width:2}
+/* chips, segmented controls, small pills */
+.qchip,.mechip,.dchip,.gpspill,.kgo,.addchip{background:var(--gl-bg)!important;border:1px solid var(--gl-brd)!important;box-shadow:var(--gl-hi),0 4px 12px -8px rgba(16,36,25,.3)!important;-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border-radius:999px!important;color:var(--ink)!important}
+.qchip.on{background:linear-gradient(180deg,rgba(236,247,229,.9),rgba(214,238,201,.7))!important;color:#2F6E2D!important}
+.seg{background:rgba(118,128,120,.14)!important;border-radius:999px!important;padding:3px!important;box-shadow:inset 0 1px 2px rgba(16,36,25,.08)}
+.seg button{border-radius:999px!important}
+.seg button.on{background:linear-gradient(180deg,#fff,rgba(255,255,255,.82))!important;color:var(--ink)!important;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,36,25,.12),0 4px 10px -4px rgba(16,36,25,.25)!important}
+.sw{background:rgba(120,128,122,.28)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.sw[aria-checked="true"]{background:#34C759!important}
+.sw::after{box-shadow:0 2px 6px rgba(0,0,0,.18),inset 0 1px 0 #fff!important}
+/* floating glass tab bar */
+.tabbar{background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(250,252,249,.5))!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(16,36,25,.06),0 18px 40px -16px rgba(13,32,22,.38)!important;-webkit-backdrop-filter:blur(26px) saturate(190%)!important;backdrop-filter:blur(26px) saturate(190%)!important;border-radius:34px!important;padding:6px!important;bottom:16px!important}
+.tab{min-height:60px!important;font-size:.7em!important;font-weight:600;color:#3A423D!important;gap:3px!important;border-radius:28px!important;transition:background .25s,color .25s}
+.tab .ti{height:28px!important;background:none!important;animation:none!important}
+.tab .ti .ico,.tab .ti svg{width:26px!important;height:26px!important;stroke-width:1.7!important}
+.tab.on{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.7))!important;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,36,25,.08),0 6px 14px -8px rgba(16,36,25,.3)!important;color:#2F6E2D!important}
+.tab.on .ti .ico{stroke-width:2!important}
+.kscan{width:62px!important;height:62px!important;border-radius:50%!important;background:radial-gradient(120% 90% at 50% 0%,rgba(80,88,84,.95),rgba(20,24,22,.96) 60%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 6px rgba(0,0,0,.35),0 0 0 4px rgba(255,255,255,.7),0 12px 26px -10px rgba(20,24,22,.7)!important}
+.kscan svg{width:28px!important;height:28px!important}
+.kscantab.on .kscan{background:radial-gradient(120% 90% at 50% 0%,rgba(110,190,90,.98),rgba(40,110,45,.98) 65%)!important}
+/* icon tiles: a touch bigger, softer, glassy */
+.badge-ic{width:42px;height:42px;border-radius:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 .5px rgba(16,36,25,.06)}
+.badge-ic .ico{width:22px;height:22px;stroke-width:1.8}
+.wki{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 6px 14px -8px rgba(16,36,25,.35)}
+/* text size (for older users) */
+.app.fs-l{font-size:16.5px}
+.app.fs-xl{font-size:18.5px}
+.app.fs-l .tab,.app.fs-xl .tab{font-size:.64em!important}
+.app.fs-xl .tab .ti .ico,.app.fs-xl .tab .ti svg{width:28px!important;height:28px!important}
+.app.fs-l .btn,.app.fs-xl .btn{min-height:58px}
+.app.fs-xl .h1{font-size:1.35em}
+.fsrow .seg{max-width:230px}
+.fsrow .seg button:nth-child(2){font-size:1.05em}.fsrow .seg button:nth-child(3){font-size:1.2em}
+@media (prefers-reduced-motion:reduce){.btn,.tab{transition:none}}
+</style>
 
 <style id="app-mode">
 /* Native app mode: drop the presenter stage, run the phone screen full-bleed */
