@@ -2137,18 +2137,20 @@ SC.meds=()=>{const done=S.meds.filter(m=>m.status==='ok').length;const n=S.meds.
   <div class="note">${ic('shield')}<span>${L('Actimed reminds you of what your prescriber set. It never suggests changing a dose, taking extra insulin or stopping a medicine. Ask your doctor first.','Actimed faqat shifokor belgilagan narsani eslatadi. U hech qachon dozani oʻzgartirish, qoʻshimcha insulin yoki dorini toʻxtatishni taklif qilmaydi.','Actimed напоминает только о назначенном врачом. Приложение никогда не советует менять дозу, добавлять инсулин или отменять лекарство.')}</span></div>
  </div>`};
 
-SC.addmed=()=>{const d=S.draft||{times:['08:00'],freq:'1',voice:true,vib:true,sound:true};S.draft=d;return `<div class="pg">${topbar(L('Add medication','Dori qoʻshish','Добавить лекарство'),{sub:L('Enter it exactly as prescribed.','Retseptda yozilganidek kiriting.','Введите точно как в рецепте.')})}
+SC.addmed=()=>{const d=S.draft||{times:['08:00'],freq:'1',type:'tab',call:true,voice:true,vib:true,sound:true};S.draft=d;return `<div class="pg">${topbar(L('Add medication','Dori qoʻshish','Добавить лекарство'),{sub:L('Enter it exactly as prescribed.','Retseptda yozilganidek kiriting.','Введите точно как в рецепте.')})}
   <form class="stack" data-form="addmed" novalidate>
   <div class="card stack">
    <div class="field"><label for="mName">${L('Medication name','Dori nomi','Название лекарства')} *</label><input class="inp" id="mName" placeholder="${L('e.g. Gliclazide','masalan, Gliklazid','напр., Гликлазид')}" value="${esc(d.name||'')}">${S.addErr==='name'?`<span class="err">${L('Enter the medication name.','Dori nomini kiriting.','Введите название.')}</span>`:''}</div>
+   <div class="field"><label>${L('Type','Turi','Тип')}</label>${seg('medType',[['tab',L('Tablet','Tabletka','Таблетка')],['inj',L('Injection','Ukol','Укол')],['syr',L('Syrup','Sirop','Сироп')],['drop',L('Drops','Tomchi','Капли')]],d.type||'tab',L('Type','Turi','Тип'))}</div>
    <div class="grid2"><div class="field"><label for="mDose">${L('Prescribed dose','Doza','Доза')} *</label><input class="inp" id="mDose" placeholder="30 mg" value="${esc(d.dose||'')}">${S.addErr==='dose'?`<span class="err">${L('Enter the dose.','Dozani kiriting.','Введите дозу.')}</span>`:''}</div>
    <div class="field"><label for="mFreq">${L('Frequency','Takrorlanish','Частота')}</label><select class="inp" id="mFreq">${[['1',L('Once daily','Kuniga 1 marta','1 раз в день')],['2',L('Twice daily','Kuniga 2 marta','2 раза в день')],['3',L('3 times daily','Kuniga 3 marta','3 раза в день')],['w',L('Weekly','Haftada 1','Раз в неделю')],['prn',L('As needed','Kerak boʻlganda','По необходимости')]].map(([v,l])=>`<option value="${v}" ${d.freq===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
    <div class="field"><label>${L('Times','Vaqtlar','Время приёма')}</label><div class="chips">${d.times.map((x,i)=>`<span class="pill teal" style="font-size:.9em;padding:8px 8px 8px 12px">${tm(x)}<button data-a="rmTime" data-v="${i}" aria-label="remove">${ic('x','','width:16px;height:16px')}</button></span>`).join('')}<input type="time" class="inp" id="mTime" value="12:00" style="width:120px;min-height:40px"><button class="btn g" data-a="addTime" style="min-height:40px;padding:0 12px">${ic('plus')}</button></div></div>
    <div class="field"><label for="mInstr">${L('Instructions','Koʻrsatmalar','Инструкция')}</label><input class="inp" id="mInstr" placeholder="${L('e.g. Take with breakfast','masalan, nonushta bilan','напр., во время завтрака')}" value="${esc(d.instr||'')}"></div>
-   <div class="grid2"><div class="field"><label for="mStart">${L('Start date','Boshlanish','Начало')}</label><input class="inp" type="date" id="mStart" value="2026-10-22"></div><div class="field"><label for="mEnd">${L('End date','Tugash','Окончание')}</label><input class="inp" type="date" id="mEnd" value=""></div></div>
+   <div class="grid2"><div class="field"><label for="mStart">${L('Start date','Boshlanish','Начало')}</label><input class="inp" type="date" id="mStart" value="${ACTIMED_V2.dayKey()}"></div><div class="field"><label for="mEnd">${L('End date','Tugash','Окончание')}</label><input class="inp" type="date" id="mEnd" value=""></div></div>
    <div class="field"><label for="mSpecial">${L('Special instructions from prescriber','Shifokorning maxsus koʻrsatmalari','Особые указания врача')}</label><textarea class="inp" id="mSpecial" placeholder="${L('e.g. Do not take on an empty stomach','masalan, och qoringa ichmang','напр., не принимать натощак')}">${esc(d.special||'')}</textarea></div>
   </div>
   <div class="card"><h2 class="h2">${L('How should we remind you?','Qanday eslataylik?','Как напоминать?')}</h2>
+   ${setRow('phone','bi-green',L('AI phone call','AI qoʻngʻiroq','Звонок ИИ'),L('At the set time the AI calls you: “Dear customer, it is time…”','Belgilangan vaqtda AI qoʻngʻiroq qiladi: “Hurmatli mijoz, … vaqti keldi”','В назначенное время ИИ позвонит: «Уважаемый клиент, пора…»'),sw('d.call',d.call!==false,'AI call'))}
    ${setRow('volume','bi-teal',L('Spoken reminder','Ovozli eslatma','Голосовое напоминание'),L('“It is time for your scheduled medication.”','“Rejalashtirilgan dorini ichish vaqti keldi.”','«Пора принять назначенное лекарство.»'),sw('d.voice',d.voice,'Spoken reminder'))}
    ${setRow('vib','bi-navy',L('Vibration','Tebranish','Вибрация'),'',sw('d.vib',d.vib,'Vibration'))}
    ${setRow('bell','bi-amber',L('Sound','Ovoz','Звук'),'',sw('d.sound',d.sound,'Sound'))}
@@ -2171,7 +2173,7 @@ function devCard(dev){const isB=dev==='band';const p=isB?bandProblem():cgmProble
   </div>`}
 SC.devices=()=>`<div class="pg">${topbar(L('My Connected Devices','Ulangan qurilmalarim','Мои устройства'))}
   ${!S.bt?`<div class="banner urg">${ic('btoff')}<div><b>${L('Bluetooth is off','Bluetooth oʻchiq','Bluetooth выключен')}</b>${L('Your devices cannot send new readings. Readings below are the last valid ones, with their time.','Qurilmalar yangi maʼlumot yubora olmaydi. Quyida oxirgi toʻgʻri koʻrsatkichlar vaqti bilan.','Устройства не могут передавать данные. Ниже — последние достоверные показания с временем.')}<button class="btn p" data-a="btOn" style="margin-top:10px;min-height:44px">${L('Turn on Bluetooth','Bluetoothni yoqish','Включить Bluetooth')}</button></div></div>`:''}
-  ${devCard('cgm')}${devCard('band')}
+  ${devCard('cgm')}<div class="note">${ic('clock')}<span>${L('Actimed Band will be supported in the next version.','Actimed Band keyingi versiyada qoʻshiladi.','Actimed Band появится в следующей версии.')}</span></div>
   <button class="btn s lg block" data-a="pairStart" data-v="">${ic('plus')}${L('Pair a new device','Yangi qurilma ulash','Подключить новое устройство')}</button>
   <div class="note">${ic('shield')}<span>${L('Production devices must be certified and clinically validated for each measurement they report. The app shows the time of every reading and never fills gaps with made-up values.','Haqiqiy qurilmalar har bir oʻlchov uchun sertifikatlangan va klinik tasdiqlangan boʻlishi kerak. Ilova har bir koʻrsatkich vaqtini koʻrsatadi va boʻshliqlarni toʻqima qiymatlar bilan toʻldirmaydi.','Рабочие устройства должны быть сертифицированы и клинически валидированы. Приложение показывает время каждого измерения и не заполняет пропуски выдуманными значениями.')}</span></div>
  </div>`;
@@ -2592,7 +2594,7 @@ scr.addEventListener('change',e=>{if(e.target.dataset.p==='prof.ec.rel')S.prof.e
 scr.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.form;
   if(f==='auth'){if(S.auth==='signup'){if(!document.getElementById('fConsent').checked){toast(L('Please accept to continue','Davom etish uchun rozilik bering','Подтвердите согласие'));return}const nm=document.getElementById('fName');if(nm&&nm.value.trim())S.prof.name=nm.value.trim();S.stack=['auth'];S.screen='setup';render(true)}else{S.stack=[];S.screen='home';render(true)}}
   if(f==='addmed'){saveDraft();const d=S.draft;if(!d.name.trim()){S.addErr='name';render();return}if(!d.dose.trim()){S.addErr='dose';render();return}S.addErr=null;
-    d.times.forEach((t,i)=>S.meds.push({id:Date.now()+i,name:d.name.trim(),dose:d.dose.trim(),time:t,instr:d.instr.trim()||L('As prescribed','Retsept boʻyicha','По назначению'),freq:d.freq,status:t<='08:02'?'due':'up',at:null}));S.meds.sort((a,b)=>a.time.localeCompare(b.time));S.draft=null;back();toast(L(`${d.name} added to your schedule`,`${d.name} jadvalga qoʻshildi`,`${d.name} добавлено в расписание`))}
+    d.times.forEach((t,i)=>S.meds.push({id:Date.now()+i,name:d.name.trim(),dose:d.dose.trim(),time:t,instr:d.instr.trim()||L('As prescribed','Retsept boʻyicha','По назначению'),freq:d.freq,type:d.type||'tab',call:d.call!==false,status:'up',at:null}));S.meds.sort((a,b)=>a.time.localeCompare(b.time));S.draft=null;back();toast(L(`${d.name} added to your schedule`,`${d.name} jadvalga qoʻshildi`,`${d.name} добавлено в расписание`))}
   if(f==='invite'){if(!document.getElementById('iConsent').checked){S.inviteErr=true;renderOverlays();return}const perms={glucose:false,alerts:false,meds:false,devices:false,history:false};document.querySelectorAll('input[name=perm]:checked').forEach(x=>perms[x.value]=true);
     const n=document.getElementById('iName').value.trim()||'Guest';S.care.push({id:Date.now(),name:n,rel:document.getElementById('iRel').value,contact:document.getElementById('iContact').value,status:'pending',perms});S.sheet=null;S.inviteErr=false;render();toast(L(`Invitation sent to ${n}`,`${n}ga taklif yuborildi`,`Приглашение отправлено: ${n}`))}
   if(f==='ask'){const v=document.getElementById('askIn').value.trim();if(v&&!DOC.ctl){S.askDraft='';answer(v)}}});
@@ -2780,18 +2782,18 @@ SC.home=()=>{if(S.simple)return simpleHome();const nm=nextMed();const bOK=bandOK
   ${heroCard()}
   <div class="card stack">
    <div class="between"><h2 class="h2">${L('Today','Kunlik holat','Сегодня')}</h2><button class="link" data-a="tab" data-v="health">${L('More','Batafsil','Подробнее')} ›</button></div>
-   <div class="gauges">${gauge(bOK?.86:0,'#8A55E0','moon',bOK?'7.4':'—',L('Sleep','Uyqu','Сон'))}${gauge(bOK?.74:0,'#E8A317','zap',bOK?'74':'—',L('Recovery','Tiklanish','Восстановление'))}${gauge(bOK?4280/6000:0,'#5A9E43','steps',bOK?'4.3k':'—',L('Steps','Qadam','Шаги'))}</div>
-   <div class="grid2">${[['hr'],['bp'],['spo2'],['glu']].map(([k])=>{const m=MET[k];const v=metNow(k);return `<button class="mtile" data-a="metric" data-v="${k}"><span class="mt" style="color:${m.col}">${ic(m.ic)}${m.t()}</span><span class="mv tnum">${v==null?'—':k==='bp'?'120/80':fmtV(k,v)} <small>${m.unit()}</small></span></button>`}).join('')}</div>
+   <div class="gauges">${homeGauges()}</div>
+   <div class="grid2">${[['steps'],['kcal'],['water'],['glu']].map(([k])=>{const m=MET[k];const v=metNow(k);return `<button class="mtile" data-a="metric" data-v="${k}"><span class="mt" style="color:${m.col}">${ic(m.ic)}${m.t()}</span><span class="mv tnum">${v==null?'—':k==='bp'?'120/80':fmtV(k,v)} <small>${m.unit()}</small></span></button>`}).join('')}</div>
   </div>
   ${prodRail()}
   ${careOn()?careCard():''}
   <div class="card stack">
    <div class="between"><h2 class="h2">${ic('spark','','color:#F5A524;vertical-align:-3px')} ${L('Daily AI summary','Kunlik AI xulosasi','Дневная сводка ИИ')}</h2></div>
-   <p class="sub" style="margin:0">${L('Glucose mostly in range, good morning walk, one medicine due now. Keep an eye on water today.','Qand asosan meʼyorda, ertalabki yurish yaxshi, bitta dori hozir ichilishi kerak. Bugun suv ichishga eʼtibor bering.','Глюкоза в основном в норме, хорошая утренняя прогулка, одно лекарство сейчас. Следите за водой.')}</p>
+   ${aiDailyHTML()}
    <div class="scorebar"><i style="left:${sc}%"></i></div><div class="between small"><span style="color:#E8840F">${L('Low','Past','Низко')}</span><span>${L('Average','Oʻrtacha','Средне')}</span><span style="color:#4A8F3C">${L('High','Yuqori','Высоко')}</span></div>
   </div>
   <button class="kcalban" data-a="tab" data-v="kcal"><span class="kt"><b>${L('Measure your calories','Kaloriyangizni oʻlchang','Измерьте калории')}</b><span>${L('Take a photo of your meal or enter it by hand.','Ovqatingizni suratga oling yoki qoʻlda kiriting.','Сфотографируйте еду или введите вручную.')}</span><span class="kgo">${L('Calculate','Hisoblash','Рассчитать')} ›</span></span><span class="kart">${scanArt()}<span class="kfl k1">${L('Plov','Osh','Плов')} · 820</span><span class="kfl k2">${L('Salad','Salat','Салат')} · 90</span></span></button>
-  ${nm?`<div class="card stack"><div class="between"><h2 class="h2">${L('Next medication','Keyingi dori','Следующее лекарство')}</h2>${nm.status==='due'?`<span class="pill warn">${ic('clock')}${L('Due now','Hozir','Сейчас')}</span>`:''}</div><div class="medcard"><span class="objtile">${objArt('pill')}</span><div class="grow" style="flex:1"><div style="font-size:1.15em;font-weight:650">${nm.name} · ${nm.dose}</div><div class="small">${tm(nm.snz||nm.time)} · ${instrTxt(nm.instr)}</div></div></div>${nm.status==='due'?`<button class="btn ok block pillbtn" data-a="takeMed" data-v="${nm.id}">${ic('check')}${L('Mark as taken','Ichildi deb belgilash','Отметить как принято')}</button>`:''}</div>`:''}
+  ${nm?`<div class="card stack"><div class="between"><h2 class="h2">${L('Next medication','Keyingi dori','Следующее лекарство')}</h2>${nm.status==='due'?`<span class="pill warn">${ic('clock')}${L('Due now','Hozir','Сейчас')}</span>`:''}</div><div class="medcard"><span class="objtile">${medArt(nm)}</span><div class="grow" style="flex:1"><div style="font-size:1.15em;font-weight:650">${nm.name} · ${nm.dose}</div><div class="small">${tm(nm.snz||nm.time)} · ${instrTxt(nm.instr)}</div></div></div>${nm.status==='due'?`<button class="btn ok block pillbtn" data-a="takeMed" data-v="${nm.id}">${ic('check')}${L('Mark as taken','Ichildi deb belgilash','Отметить как принято')}</button>`:''}</div>`:''}
   <div class="card biocard"><div class="row" style="gap:10px"><span class="gi" style="color:#5A9E43">${ic('user')}</span><h2 class="h2">${L('Find out your biological age','Biologik yoshingizni biling','Узнайте биологический возраст')}</h2></div><p class="sub" style="margin:6px 0 10px">${L('Know your body’s state after 14 days of tracking.','14 kunlik kuzatuv orqali tanangiz holatini bilib oling.','Узнайте состояние тела за 14 дней наблюдения.')}</p><div class="small"><b style="color:var(--ink)">6 ${L('days','kun','дн.')}</b> / 14 ${L('days','kun','дн.')}</div><div class="bar" style="margin-top:6px"><i style="width:43%"></i></div><span class="dots" aria-hidden="true"></span></div>
   <div class="between"><h2 class="h2">${L('Services','Xizmatlar','Сервисы')}</h2><span class="pill mut">${L('Coming soon','Tez orada','Скоро')}</span></div>
   <div class="svcrow">${[['med',L('Clinics','Klinika','Клиники')],['home',L('Sanatoriums','Sanatoriya','Санатории')],['drop',L('Laboratories','Laboratoriyalar','Лаборатории')],['pill',L('Pharmacies','Dorixonalar','Аптеки')]].map(([i,t])=>`<button class="svc" data-a="soon">${ic(i,'','color:#5A9E43')}<b>${t}</b></button>`).join('')}</div>
@@ -2803,13 +2805,13 @@ function scanArt(){return `<span class="scanbtn big"><span class="scanring"></sp
 /* health */
 const WK={walk:{ic:'walk',col:'#5A9E43',bg:'#F3FAEF',t:()=>L('Walking','Yurish','Ходьба')},run:{ic:'run',col:'#0E9BB5',bg:'#E3F6FA',t:()=>L('Running','Yugurish','Бег')},hike:{ic:'hike',col:'#E5407A',bg:'#FDE8F0',t:()=>'Hiking'},bike:{ic:'bike',col:'#F08A24',bg:'#FFF0E0',t:()=>L('Cycling','Velosiped','Велосипед')},marathon:{ic:'medal',col:'#D9A520',bg:'#FFF6DC',t:()=>L('Marathon','Marafon','Марафон')}};
 IC.medal='<path d="M8 3h3l1 5-2.6 1.5zM16 3h-3l-1 5 2.6 1.5z"/><circle cx="12" cy="15" r="6"/><path d="m12 12 .9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.2z"/>';
-const WKAUTO=t=>t!=='marathon';
+const WKAUTO=t=>false;
 SC.health=()=>`<div class="pg">
   <h1 class="h1">${L('Health','Salomatlik','Здоровье')}</h1>
-  <button class="bandban" data-go="devices"><span><b>${L('Track your health all the time','Sogʻligʻingizni doimiy kuzatib boring','Следите за здоровьем постоянно')}</b><span>${bandOK()?L(`Actimed Band connected · ${S.band.battery}%`,`Actimed Band ulangan · ${S.band.battery}%`,`Actimed Band подключён · ${S.band.battery}%`):L('Connect your band','Brasletingizni ulang','Подключите браслет')} ›</span></span><span class="bandart">${bandSVG(70)}</span></button>
+  <button class="bandban medban" data-a="tab" data-v="remind"><span><b>${L('Medicines and injections','Dori va ukollar','Лекарства и уколы')}</b><span>${medBanTxt()} ›</span></span><span class="bandart">${objArt('pill',64)}</span></button>
   <div class="between"><h2 class="h2">${L('Workouts','Mashgʻulotlar','Тренировки')}</h2><span class="small">${L('Swipe','Suring','Листайте')} ›</span></div>
-  <div class="wkrow">${Object.entries(WK).map(([k,w])=>`<button class="wkcard wkp" data-a="workout" data-v="${k}"><span class="wksc">${wkScene(k)}</span><span class="wki">${ic(w.ic)}</span><b>${w.t()}</b><small>${k==='marathon'?L('Tap to start','Boshlash','Начать'):L('Auto-tracked','Avtomatik','Авто')}</small></button>`).join('')}</div>
-  ${GRPS().map(([g,gt])=>`<h2 class="h2" style="margin-top:6px">${gt}</h2>${g==='heart'?ecgEntry():''}${Object.entries(MET).filter(([,m])=>m.grp===g).map(([k,m])=>{const v=metNow(k);return `<button class="mcard" data-a="metric" data-v="${k}"><span class="between" style="width:100%"><span class="mt" style="color:${m.col}">${ic(m.ic)}${m.t()} ${m.src==='band'||m.src==='cgm'?ic('bt','','width:13px;height:13px;color:#9AA3B5'):ic('edit','','width:13px;height:13px;color:#9AA3B5')}</span>${ic('chevR','','color:#9AA3B5')}</span><span class="between" style="width:100%;align-items:flex-end"><span class="mbig tnum ${v==null?'none':''}">${v==null?L('No data','Maʼlumot yoʻq','Нет данных'):`${k==='bp'?'120/80':fmtV(k,v)} <small>${m.unit()}</small>`}</span>${v==null?'':k==='hr'?ecgMon({w:120,h:44,beats:2,mini:true}):spark(k)}</span></button>`}).join('')}`).join('')}
+  <div class="wkrow">${Object.entries(WK).map(([k,w])=>`<button class="wkcard wkp" data-a="workout" data-v="${k}"><span class="wksc">${wkScene(k)}</span><span class="wki">${ic(w.ic)}</span><b>${w.t()}</b><small>${true?L('Tap to start','Boshlash','Начать'):L('Auto-tracked','Avtomatik','Авто')}</small></button>`).join('')}</div>
+  ${GRPS().map(([g,gt])=>`<h2 class="h2" style="margin-top:6px">${gt}</h2>${Object.entries(MET).filter(([,m])=>m.grp===g&&m.src!=='band').map(([k,m])=>{const v=metNow(k);return `<button class="mcard" data-a="metric" data-v="${k}"><span class="between" style="width:100%"><span class="mt" style="color:${m.col}">${ic(m.ic)}${m.t()} ${m.src==='band'||m.src==='cgm'?ic('bt','','width:13px;height:13px;color:#9AA3B5'):ic('edit','','width:13px;height:13px;color:#9AA3B5')}</span>${ic('chevR','','color:#9AA3B5')}</span><span class="between" style="width:100%;align-items:flex-end"><span class="mbig tnum ${v==null?'none':''}">${v==null?L('No data','Maʼlumot yoʻq','Нет данных'):`${k==='bp'?'120/80':fmtV(k,v)} <small>${m.unit()}</small>`}</span>${v==null?'':k==='hr'?ecgMon({w:120,h:44,beats:2,mini:true}):spark(k)}</span></button>`}).join('')}`).join('')}
  </div>`;
 
 /* metric detail */
@@ -2833,12 +2835,12 @@ SC.metric=()=>{const k=S.mk||'hr',m=MET[k],per=S.mper||'day';const pts=metSeries
 SC.workout=()=>{const w=WK[S.wk.type]||WK.walk;const R=S.wk;const bike=S.wk.type==='bike';
  const tiles=bike?[['gauge',L('Avg speed','Oʻrt. tezlik','Ср. скорость'),'wSpd',L('km/h','km/soat','км/ч'),'#E5407A'],['flame',L('Calories','Kaloriya','Калории'),'wKcal',L('kcal','kkal','ккал'),'#F2652F'],['pin',L('Distance','Masofa','Дистанция'),'wDist','km','#0E9BB5'],['gauge',L('Speed','Tezlik','Скорость'),'wSpd2',L('km/h','km/soat','км/ч'),'#E5407A'],['clock',L('Time','Vaqt','Время'),'wTime','','#0E9BB5'],['up',L('Elevation','Koʻtarilish','Подъём'),'wEl','m','#8A55E0']]
   :[['steps',L('Steps','Qadam','Шаги'),'wSteps','','#5A9E43'],['flame',L('Calories','Kaloriya','Калории'),'wKcal',L('kcal','kkal','ккал'),'#F2652F'],['pin',L('Distance','Masofa','Дистанция'),'wDist','km','#0E9BB5'],['gauge',L('Pace','Surʼat','Темп'),'wPace','/km','#E5407A'],['clock',L('Time','Vaqt','Время'),'wTime','','#0E9BB5'],['up',L('Elevation','Koʻtarilish','Подъём'),'wEl','m','#8A55E0']];
- return `<div class="wkpage"><div class="map">${mapSVG()}<div class="maptop"><button class="iconbtn" data-a="wkBack" aria-label="${L('Back','Orqaga','Назад')}">${ic('chevL')}</button><span class="gpspill"><i class="${R.on?'on':''}"></i>${R.auto?L('Detected automatically','Avtomatik aniqlandi','Определено автоматически'):R.on?L('GPS active (simulated)','GPS faol (simulyatsiya)','GPS активен (симуляция)'):L('Waiting for GPS','GPS kutilmoqda','Ожидание GPS')}</span></div>${R.on||R.t?'<span class="me-dot"></span>':''}</div>
+ return `<div class="wkpage"><div class="map">${mapSVG()}<div class="maptop"><button class="iconbtn" data-a="wkBack" aria-label="${L('Back','Orqaga','Назад')}">${ic('chevL')}</button><span class="gpspill"><i class="${R.on?'on':''}"></i>${R.auto?L('Detected automatically','Avtomatik aniqlandi','Определено автоматически'):R.on?gpsTxt():L('Waiting for GPS','GPS kutilmoqda','Ожидание GPS')}</span></div>${R.on||R.t?'<span class="me-dot"></span>':''}</div>
   <div class="wksheet"><span class="wki big" style="background:${w.bg};color:${w.col}">${ic(w.ic)}</span><h1 class="h2" style="font-size:1.35em;text-align:center">${w.t()}</h1>
    ${wkCoinStrip()}
    <div class="grid2">${tiles.map(([i,t,id,u,c])=>`<div class="wtile"><span class="small">${ic(i,'',`color:${c};width:16px;height:16px;vertical-align:-3px`)} ${t}</span><b class="tnum"><span id="${id}">${wkVal(id)}</span> <small>${u}</small></b></div>`).join('')}</div>
-   ${R.auto?`<div class="autonote"><i></i><span>${L('Counting automatically. Actimed Band recognises walking and running by itself, no Start needed.','Avtomatik sanalmoqda. Actimed Band yurish va yugurishni oʻzi taniydi, Boshlash shart emas.','Считается автоматически. Actimed Band сам распознаёт ходьбу и бег.')}</span></div>`:R.on?`<div class="grid2"><button class="btn s lg pillbtn" data-a="wkPause">${L('Pause','Pauza','Пауза')}</button><button class="btn d lg pillbtn" data-a="wkStop">${L('Finish','Tugatish','Завершить')}</button></div>`:`<button class="btn p lg block pillbtn" data-a="wkStart">${R.t?L('Resume','Davom ettirish','Продолжить'):L('Start the marathon','Marafonni boshlash','Начать марафон')}</button>${R.t?`<button class="btn g block pillbtn" data-a="wkStop">${L('Finish and save','Tugatib saqlash','Завершить и сохранить')}</button>`:''}`}
-   ${bandOK()?'':`<div class="note warn">${ic('btoff')}<span>${L('Band not connected: steps and heart rate will not be recorded.','Braslet ulanmagan: qadam va yurak urishi yozilmaydi.','Браслет не подключён: шаги и пульс не записываются.')}</span></div>`}
+   ${R.auto?`<div class="autonote"><i></i><span>${L('Counting automatically. Actimed Band recognises walking and running by itself, no Start needed.','Avtomatik sanalmoqda. Actimed Band yurish va yugurishni oʻzi taniydi, Boshlash shart emas.','Считается автоматически. Actimed Band сам распознаёт ходьбу и бег.')}</span></div>`:R.on?`<div class="grid2"><button class="btn s lg pillbtn" data-a="wkPause">${L('Pause','Pauza','Пауза')}</button><button class="btn d lg pillbtn" data-a="wkStop">${L('Finish','Tugatish','Завершить')}</button></div>`:`<button class="btn p lg block pillbtn" data-a="wkStart">${R.t?L('Resume','Davom ettirish','Продолжить'):(S.wk.type==='marathon'?L('Start the marathon','Marafonni boshlash','Начать марафон'):L('Start','Boshlash','Начать'))}</button>${R.t?`<button class="btn g block pillbtn" data-a="wkStop">${L('Finish and save','Tugatib saqlash','Завершить и сохранить')}</button>`:''}`}
+   ${wkSensorNote()}
   </div></div>`};
 function wkVal(id){const R=S.wk,t=R.t,typ=R.type;const sp={walk:5,run:9.5,hike:4,bike:18,marathon:10.5}[typ]||5;const km=sp*t/3600;
  const f={wSteps:nf(Math.round(t*({walk:1.8,run:2.8,hike:1.6,marathon:2.9}[typ]||0))),wKcal:Math.round(t*({walk:.07,run:.17,hike:.1,bike:.12,marathon:.18}[typ])),wDist:km.toFixed(2),wPace:t&&km?(()=>{const p=t/60/km;return `${Math.floor(p)}:${String(Math.round((p%1)*60)).padStart(2,'0')}`})():'0:00',wTime:new Date(t*1000).toISOString().substr(11,8),wEl:Math.round(t*({hike:.12,bike:.03,walk:.01,run:.02,marathon:.02}[typ])),wSpd:t?sp.toFixed(1):'0',wSpd2:t?(sp+(Math.sin(t/7)*1.5)).toFixed(1):'0'};return f[id]}
@@ -2857,18 +2859,19 @@ function mapSVG(){return `<svg viewBox="0 0 390 300" preserveAspectRatio="xMidYM
  ${S.wk.t?`<path d="M120 230 C140 200 170 190 190 170 S220 140 206 120" stroke="#5A9E43" stroke-width="5" fill="none" stroke-linecap="round"/>`:''}</svg>`}
 
 /* reminders */
-SC.remind=()=>{const sel=S.rday??0;const days=[];for(let i=-3;i<=3;i++)days.push(new Date(2026,9,22+i));const d=days[sel+3];const today=sel===0;
+SC.remind=()=>{const sel=S.rday??0;const days=[];for(let i=-3;i<=3;i++)days.push(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()+i));const d=days[sel+3];const today=sel===0;
  const items=[...S.meds.map(m=>({t:m.snz||m.time,k:'med',m})),...S.rems.map(r=>({t:r.t,k:r.k,r}))].sort((a,b)=>a.t.localeCompare(b.t));
  const kin={water:['water','#53B040',L('Drink water','Suv ichish','Выпить воды')],bp:['gauge','#F08A24',L('Measure blood pressure','Qon bosimini oʻlchash','Измерить давление')],glu:['drop','#4BA73C',L('Check glucose','Qandni tekshirish','Проверить глюкозу')],walk:['walk','#5A9E43',L('Walk','Yurish','Прогулка')],sleep:['moon','#8A55E0',L('Go to bed','Uxlash vaqti','Время сна')]};
  return `<div class="pg">
-  <h1 class="h1">${L('Reminders','Eslatmalar','Напоминания')}</h1>
+  <h1 class="h1">${L('Medicines & reminders','Dori va eslatmalar','Лекарства и напоминания')}</h1>
   <div class="h2" style="color:#5A9E43">${today?L('Today','Bugun','Сегодня')+', ':''}${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}</div>
   <div class="daystrip">${days.map((x,i)=>`<button class="day ${i-3===sel?'on':''}" data-a="rDay" data-v="${i-3}" aria-pressed="${i-3===sel}"><b class="tnum">${x.getDate()}</b><span>${DOW[S.lang][x.getDay()]}</span></button>`).join('')}</div>
   ${S.lockWarn?`<div class="lockwarn">${ic('alert')}<span>${L('Reminders may not show on the lock screen','Eslatma qulflangan ekranda chiqmasligi mumkin','Напоминания могут не появляться на экране блокировки')}</span><button class="btn s" data-a="lockFix">${L('Settings','Sozlash','Настроить')}</button><button class="iconbtn" style="width:32px;height:32px" data-a="lockX" aria-label="${L('Dismiss','Yopish','Закрыть')}">${ic('x')}</button></div>`:''}
-  ${items.length?`<div class="card" style="padding:6px 14px">${items.map(x=>{if(x.k==='med'){const m=x.m;const st=sel<0?'ok':sel>0?'up':m.status;return `<div class="li remi"><span class="tm tnum">${tm(x.t)}</span><span class="objtile">${objArt(/statin|lisino/i.test(m.name)?'tablet':'pill')}</span><span class="grow"><span class="t" style="display:block">${m.name} · ${m.dose}</span><span class="d" style="display:block">${instrTxt(m.instr)}</span></span>${st==='ok'?`<span class="pill ok">${ic('check')}${L('Taken','Ichildi','Принято')}</span>`:st==='due'&&today?`<button class="btn ok pillbtn" style="min-height:40px;padding:0 14px" data-a="takeMed" data-v="${m.id}">${L('Take','Ichdim','Принял')}</button>`:st==='skip'?`<span class="pill warn">${L('Skipped','Oʻtkazildi','Пропущено')}</span>`:`<span class="pill mut">${L('Later','Keyin','Позже')}</span>`}</div>`}
+  ${items.length?`<div class="card" style="padding:6px 14px">${items.map(x=>{if(x.k==='med'){const m=x.m;const st=sel<0?'ok':sel>0?'up':m.status;return `<div class="li remi"><span class="tm tnum">${tm(x.t)}</span><span class="objtile">${medArt(m)}</span><span class="grow"><span class="t" style="display:block">${m.name} · ${m.dose}${m.call!==false?` <span class="callchip" title="AI">${ic('phone','','width:12px;height:12px')} AI</span>`:''}</span><span class="d" style="display:block">${instrTxt(m.instr)}</span></span>${st==='ok'?`<span class="pill ok">${ic('check')}${L('Taken','Ichildi','Принято')}</span>`:st==='due'&&today?`<button class="btn ok pillbtn" style="min-height:40px;padding:0 14px" data-a="takeMed" data-v="${m.id}">${L('Take','Ichdim','Принял')}</button>`:st==='skip'?`<span class="pill warn">${L('Skipped','Oʻtkazildi','Пропущено')}</span>`:`<span class="pill mut">${L('Later','Keyin','Позже')}</span>`}</div>`}
     const [i,c,t]=kin[x.k]||kin.water;const done=sel<0||(today&&x.r.done);return `<div class="li remi"><span class="tm tnum">${tm(x.t)}</span><span class="objtile">${objArt(x.k)}</span><span class="grow"><span class="t" style="display:block">${t}</span>${x.r.note?`<span class="d" style="display:block">${esc(x.r.note)}</span>`:''}</span>${done?`<span class="pill ok">${ic('check')}${L('Done','Bajarildi','Готово')}</span>`:today?`<button class="btn s pillbtn" style="min-height:40px;padding:0 14px" data-a="remDone" data-v="${x.r.id}">${L('Done','Bajardim','Готово')}</button>`:`<span class="pill mut">${L('Planned','Rejada','В плане')}</span>`}</div>`}).join('')}</div>`
   :`<div class="emptyrem"><span class="bellart">${ic('bellp','','width:60px;height:60px;color:#5A9E43')}<span class="bplus">${ic('plus','','width:20px;height:20px;stroke-width:3')}</span></span><h2 class="h2">${L('No reminders yet','Eslatmalar hali qoʻshilmagan','Напоминаний пока нет')}</h2><p class="sub">${L('Add a reminder for medicine, water, exercise or sleep.','Dori, suv ichish, mashq yoki uyqu uchun eslatma qoʻshing.','Добавьте напоминание о лекарстве, воде, тренировке или сне.')}</p></div>`}
   <button class="btn p lg block pillbtn" data-a="remAdd">${ic('plus')}${L('Add reminder','Eslatma qoʻshish','Добавить напоминание')}</button>
+  <button class="btn g block pillbtn" data-a="testCall">${ic('phone')}${L('Test the AI call','AI qoʻngʻiroqni sinab koʻrish','Проверить звонок ИИ')}</button>
   <button class="link" data-go="meds" style="align-self:center">${L('Medicine schedule and history','Dori jadvali va tarixi','Расписание и история лекарств')} ›</button>
  </div>`};
 
@@ -3517,6 +3520,287 @@ window.__S=()=>S;window.__jump=jump;
 .fsrow .seg button:nth-child(2){font-size:1.05em}.fsrow .seg button:nth-child(3){font-size:1.2em}
 @media (prefers-reduced-motion:reduce){.btn,.tab{transition:none}}
 </style>
+<style id="v2-css">
+.medban{background:linear-gradient(135deg,#7C6CF0,#5A4BD6)}
+.medban .bandart{transform:rotate(-14deg);margin:-6px 4px -8px 0}
+.callchip{display:inline-flex;align-items:center;gap:3px;font-size:.72em;font-weight:650;color:#3F8F2E;background:#EAF6E4;border-radius:999px;padding:2px 7px;vertical-align:2px}
+.injart{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#E3F2FF,#C9E4FF);color:#2F6FE0}
+.injart svg{width:26px;height:26px;stroke-width:2}
+.aitip{display:flex;gap:8px;align-items:flex-start;background:#FFF7E6;border-radius:14px;padding:10px 12px;font-size:.9em;line-height:1.45;color:#5C4A1E}
+.aitip svg{flex:none;margin-top:2px}
+.aicall{position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 56px) 24px calc(env(safe-area-inset-bottom,0px) + 34px);color:#fff;overflow:auto}
+.aicall .callbg{position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 0%,#3B7A2C 0%,#1E3A19 45%,#0E1A0C 100%)}
+.callhead{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.callhead b{font-size:1.6em;letter-spacing:-.01em;margin-top:10px}.callhead>span:last-child{opacity:.75}
+.callav{position:relative;display:grid;place-items:center;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+.callav i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(160,208,133,.6);opacity:0}
+.ringing .callav i{animation:callring 2s ease-out infinite}.ringing .callav i+i{animation-delay:1s}
+@keyframes callring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.callcard{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);border-radius:22px;padding:14px 16px}
+.callcard b{display:block;font-size:1.1em}.callcard span{font-size:.88em;opacity:.8}
+.callcard .objtile{background:rgba(255,255,255,.9);border-radius:16px}
+.callbtns{display:flex;justify-content:space-around;align-items:center}
+.callsub{display:flex;justify-content:space-around;font-size:.85em;opacity:.8;margin-top:-6px}
+.cb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cb svg{width:32px;height:32px}.cb.acc{background:#34C759;animation:accpulse 1.4s ease-in-out infinite}.cb.dec{background:#FF3B30}
+.cb.sm{width:60px;height:60px;align-self:center;margin-top:4px}.cb.sm svg{width:26px;height:26px}
+@keyframes accpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.calltxt{margin:0;font-size:1.08em;line-height:1.55;background:rgba(255,255,255,.08);border-radius:18px;padding:14px 16px}
+.callacts{display:flex;flex-direction:column;gap:10px}
+.callacts .btn.g{color:#fff;background:rgba(255,255,255,.12)}
+.app.dark:not(.nodarkf) .aicall{filter:invert(1) hue-rotate(180deg)}
+.app.dark:not(.nodarkf) .aicall :is(img,.objart,.logoimg,.applogo){filter:none!important}
+.grid2>.field{min-width:0}.grid2>.field .inp{min-width:0;width:100%}
+</style>
+<script id="v2-core">
+/* ================= ACTIMED v2: real sensors, medicines & AI call, AI backend =================
+   Everything here works on top of the prototype: it reads and writes the same global state S. */
+(function(){
+const NAT=()=>window.ActimedNative||null;               // Android bridge (MainActivity.java)
+const CAP=()=>window.Capacitor&&window.Capacitor.Plugins||null; // iOS (Capacitor)
+const LSK='actimed.v2.';
+const LS={get(k,d){try{const v=localStorage.getItem(LSK+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(LSK+k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hhmm=(d=new Date())=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+window.ACTIMED_V2={LS,dayKey};
+
+IC.syringe='<path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/>';
+IC.phoneDown='<path d="M10.7 13.3a16 16 0 0 0 3.4 2.4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2 3.2 2 2 0 0 1 4 1h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8 8.9"/><path d="M22 2 2 22"/>';
+
+/* ---------- metrics now come from the phone, not the band ---------- */
+['steps','dist','act'].forEach(k=>{if(MET[k])MET[k].src='phone'});
+const _metOK=metOK;metOK=function(m){return m&&m.src==='phone'?true:_metOK(m)};
+
+/* ================= Pedometer =================
+   Android app: hardware step counter through the native bridge (counts in background too).
+   Browser / iPhone: accelerometer peak detection while the app is open. */
+const PED={st:LS.get('steps',{d:dayKey(),n:0}),hist:LS.get('stepHist',{}),src:'none',lastT:0,f:9.8,avg:9.8,up:false,armed:false};
+function pedRoll(){const k=dayKey();if(PED.st.d!==k){if(PED.st.n)PED.hist[PED.st.d]=PED.st.n;const ks=Object.keys(PED.hist).sort();while(ks.length>60)delete PED.hist[ks.shift()];LS.set('stepHist',PED.hist);PED.st={d:k,n:0};LS.set('steps',PED.st)}}
+function pedSave(){LS.set('steps',PED.st)}
+function pedMotion(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+  const m=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);PED.f=PED.f*.75+m*.25;PED.avg=PED.avg*.98+PED.f*.02;
+  const now=e.timeStamp||performance.now(),hi=PED.avg+1.15,lo=PED.avg+.25;
+  if(!PED.up&&PED.f>hi&&now-PED.lastT>280){PED.up=true;PED.lastT=now;pedRoll();PED.st.n++;if(PED.st.n%10===0)pedSave();pedLive()}
+  else if(PED.up&&PED.f<lo)PED.up=false}
+function pedStartWeb(){if(PED.src!=='none')return;
+  if(!('DeviceMotionEvent' in window))return;
+  const go=()=>{window.addEventListener('devicemotion',pedMotion);PED.src='motion'};
+  if(typeof DeviceMotionEvent.requestPermission==='function'){ // iOS needs a tap first
+    if(PED.armed)return;PED.armed=true;
+    const once=()=>{document.removeEventListener('click',once,true);DeviceMotionEvent.requestPermission().then(r=>{if(r==='granted')go()}).catch(()=>{})};
+    document.addEventListener('click',once,true)}
+  else go()}
+function pedStart(){const n=NAT();
+  if(n&&n.stepsToday){PED.src='native';const poll=()=>{try{const v=+n.stepsToday();if(v>=0){pedRoll();PED.st.n=v;pedSave();pedLive()}}catch(e){}};poll();setInterval(poll,4000);return}
+  pedStartWeb()}
+function pedLive(){const e=document.querySelector('[data-live="steps"]');if(e)e.textContent=nf(PED.st.n)}
+function stepsToday(){pedRoll();return PED.st.n}
+todaySteps=function(){return stepsToday()};
+const stride=()=>((+S.prof.height||170)*0.414)/100; // metres per step
+window.ACTIMED_V2.PED=PED;
+
+const _metNow=metNow;metNow=function(k){
+  if(k==='steps')return stepsToday();
+  if(k==='dist')return +(stepsToday()*stride()/1000).toFixed(2);
+  if(k==='act')return Math.round(stepsToday()/100)+wkMinutesToday();
+  return _metNow(k)};
+function wkMinutesToday(){const k=dayKey();return Math.round((S.workouts||[]).filter(w=>w.at&&dayKey(new Date(w.at))===k).reduce((a,w)=>a+(w.t||0),0)/60)}
+
+/* ================= GPS workouts ================= */
+const GEO={id:null,pts:0,dist:0,last:null,el:0,lastAlt:null,spd:0,err:null,acc:null,s0:0};
+const KMPH_MAX={walk:12,hike:12,run:30,marathon:30,bike:70};
+function hav(a,b){const R=6371000,r=x=>x*Math.PI/180;const dLa=r(b.latitude-a.latitude),dLo=r(b.longitude-a.longitude);const h=Math.sin(dLa/2)**2+Math.cos(r(a.latitude))*Math.cos(r(b.latitude))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function geoStart(){if(GEO.id!=null||!navigator.geolocation)return;GEO.err=null;
+  GEO.id=navigator.geolocation.watchPosition(p=>{const c=p.coords;GEO.acc=c.accuracy;GEO.err=null;
+    if(!S.wk.on){GEO.last=null;return}
+    if(c.accuracy>35){gpsPill();return}
+    if(GEO.last){const d=hav(GEO.last.c,c),dt=(p.timestamp-GEO.last.t)/1000;
+      if(dt>0){const kmh=d/dt*3.6;if(kmh<=(KMPH_MAX[S.wk.type]||30)&&d>=2){GEO.dist+=d;GEO.spd=c.speed!=null&&c.speed>=0?c.speed*3.6:kmh;GEO.pts++}}}
+    if(c.altitude!=null){if(GEO.lastAlt!=null&&c.altitude-GEO.lastAlt>1.5)GEO.el+=c.altitude-GEO.lastAlt;GEO.lastAlt=c.altitude}
+    GEO.last={c:{latitude:c.latitude,longitude:c.longitude},t:p.timestamp};gpsPill()},
+   e=>{GEO.err=e.code===1?'denied':'na';gpsPill()},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
+function geoStop(){if(GEO.id!=null){try{navigator.geolocation.clearWatch(GEO.id)}catch(e){}}GEO.id=null}
+function geoReset(){geoStop();Object.assign(GEO,{pts:0,dist:0,last:null,el:0,lastAlt:null,spd:0,err:null,acc:null,s0:stepsToday()})}
+function gpsPill(){const e=document.querySelector('.gpspill');if(e){const i=e.querySelector('i');e.innerHTML='';if(i)e.appendChild(i);e.appendChild(document.createTextNode(gpsTxt()))}}
+window.gpsTxt=function(){if(GEO.err==='denied')return L('Location permission is off','Joylashuv ruxsati oʻchiq','Нет доступа к геолокации');
+  if(GEO.err)return L('GPS unavailable, counting steps','GPS yoʻq, qadamlar sanalmoqda','GPS недоступен, считаем шаги');
+  if(GEO.acc==null)return L('Searching for GPS…','GPS qidirilmoqda…','Поиск GPS…');
+  return L(`GPS active · ±${Math.round(GEO.acc)} m`,`GPS faol · ±${Math.round(GEO.acc)} m`,`GPS активен · ±${Math.round(GEO.acc)} м`)};
+window.wkSensorNote=function(){const bits=[];
+  if(PED.src==='none'&&S.wk.type!=='bike')bits.push(L('Step sensor is not available here, steps are estimated from distance.','Bu qurilmada qadam sensori yoʻq, qadamlar masofadan hisoblanadi.','Датчик шагов недоступен, шаги считаются по расстоянию.'));
+  if(GEO.err==='denied')bits.push(L('Allow location in settings to measure distance and pace.','Masofa va surʼatni oʻlchash uchun sozlamalarda joylashuvga ruxsat bering.','Разрешите геолокацию, чтобы измерять дистанцию и темп.'));
+  return bits.length?`<div class="note">${ic('info')}<span>${bits.join(' ')}</span></div>`:''};
+const MET_WK={walk:3.5,hike:6,run:9.8,marathon:10.5,bike:7.5};
+function wkData(){const R=S.wk,t=R.t,typ=R.type;let steps=typ==='bike'?0:Math.max(0,stepsToday()-GEO.s0);
+  let km=GEO.dist/1000;if(km<.01&&steps>0)km=steps*stride()/1000;if(!steps&&typ!=='bike'&&km>0)steps=Math.round(km*1000/stride());
+  const kg=+S.prof.weight||75;let met=MET_WK[typ]||3.5;if(t>60&&km>0){const v=km/(t/3600);if(typ==='run'||typ==='marathon')met=Math.max(6,Math.min(16,v*1.0));else if(typ==='walk')met=v<3.2?2.8:v<4.8?3.5:v<6?4.3:5}
+  const kcal=Math.round(met*kg*t/3600);return{t,steps,km,kcal,spd:t?km/(t/3600):0}}
+window.ACTIMED_V2.wkData=wkData;
+wkVal=function(id){const d=wkData(),t=d.t;
+  const pace=t&&d.km>.02?(()=>{const p=t/60/d.km;return `${Math.floor(p)}:${pad(Math.round((p%1)*60)%60)}`})():'0:00';
+  return {wSteps:nf(d.steps),wKcal:d.kcal,wDist:d.km.toFixed(2),wPace:pace,wTime:new Date(t*1000).toISOString().substr(11,8),wEl:Math.round(GEO.el),wSpd:d.spd.toFixed(1),wSpd2:(GEO.spd||0).toFixed(1)}[id]};
+wkUnits=function(){const d=wkData();return S.wk.type==='bike'?d.km*100:d.steps/COIN.steps};
+const _wkStart=A.wkStart,_wkPause=A.wkPause,_wkStop=A.wkStop,_wkBack=A.wkBack;
+function natWk(on){const n=NAT();try{n&&n.workout&&n.workout(on)}catch(e){}}
+A.wkStart=function(){natWk(true);if(!S.wk.t)geoReset();if(S.wk.type!=='bike')pedStart();geoStart();_wkStart()};
+A.wkPause=function(){natWk(false);GEO.last=null;_wkPause()};
+A.wkStop=function(){natWk(false);const had=S.wk.t>0,n=(S.workouts||[]).length,d=wkData();_wkStop();
+  if(had&&S.workouts.length>n){const w=S.workouts[S.workouts.length-1];w.on=false;w.at=new Date();w.km=+d.km.toFixed(2);w.kcal=d.kcal;w.steps=d.steps;LS.set('workouts',S.workouts.slice(-100))}
+  const cs=S.coin;if(had&&cs&&cs.hist[0]&&cs.hist[0].k==='earn')cs.hist[0].d=new Date();geoReset()};
+A.wkBack=function(){if(!S.wk.on&&!S.wk.t)geoStop();_wkBack()};
+
+/* ================= Medicines: real clock, persistence, AI call ================= */
+const savedMeds=LS.get('meds',null);
+if(Array.isArray(savedMeds)&&savedMeds.length)S.meds=savedMeds;
+S.meds.forEach(m=>{if(m.type==null)m.type='tab';if(m.call==null)m.call=true;if(m.at&&!(m.at instanceof Date))m.at=new Date(m.at)});
+function medNorm(){const k=dayKey(),now=hhmm();let ch=false;
+  if(LS.get('medDay','')!==k){S.meds.forEach(m=>{m.status=m.time<=now?'due':'up';m.at=null;delete m.snz;delete m.reason});LS.set('medDay',k);ch=true}
+  S.meds.forEach(m=>{if(m.status==='up'&&m.time<=now){m.status='due';ch=true}if(m.status==='snz'&&m.snz&&m.snz<=now){m.status='due';ch=true}});
+  return ch}
+let lastSig='';
+function medIds(){let mx=S.meds.reduce((a,m)=>m.id<1e6?Math.max(a,m.id):a,0);S.meds.forEach(m=>{if(!(m.id<1e6))m.id=++mx})}
+function medPersist(){medIds();const sig=JSON.stringify(S.meds);if(sig===lastSig)return;lastSig=sig;LS.set('meds',S.meds);nativeSchedule()}
+window.medArt=function(m){return m&&m.type==='inj'?`<span class="injart">${ic('syringe')}</span>`:objArt(m&&m.type==='syr'?'tablet':m&&/statin|lisino/i.test(m.name||'')?'tablet':'pill')};
+window.medBanTxt=function(){const due=S.meds.filter(m=>m.status==='due').length,left=S.meds.filter(m=>m.status!=='ok'&&m.status!=='skip').length;
+  return due?L(`${due} due now · AI will call you`,`${due} tasi hozir · AI qoʻngʻiroq qiladi`,`${due} сейчас · ИИ позвонит`):left?L(`${left} left today · next ${tm((nextMed()||{}).time||'08:00')}`,`Bugun yana ${left} ta · keyingisi ${tm((nextMed()||{}).time||'08:00')}`,`Осталось ${left} · след. ${tm((nextMed()||{}).time||'08:00')}`):L('All taken today','Bugun hammasi qabul qilindi','Сегодня всё принято')};
+A.medType=v=>{S.draft=S.draft||{};S.draft.type=v;render()};
+function verb(m){return({tab:['take your tablet','tabletkasini ichish','принять таблетку'],inj:['have your injection','ukolini qilish','сделать укол'],syr:['take your syrup','siropini ichish','выпить сироп'],drop:['use your drops','tomchisini tomizish','закапать капли']})[m.type||'tab']}
+function callText(m){const v=verb(m),nm=S.prof.name||'',t=m.snz||m.time,ins=instrTxt(m.instr);
+  return L(`Dear customer ${nm}! It is ${t}. Time to ${v[0]}: ${m.name}, ${m.dose}. ${ins}. Press “Taken” when done. Stay healthy!`,
+   `Hurmatli mijoz ${nm}! Soat ${t}. ${m.name} ${m.dose} ${v[1]} vaqti keldi. ${ins}. Qabul qilganingizdan soʻng “Qabul qildim” tugmasini bosing. Sogʻ boʻling!`,
+   `Уважаемый клиент ${nm}! Сейчас ${t}. Пора ${v[2]}: ${m.name}, ${m.dose}. ${ins}. Нажмите «Принял», когда сделаете. Будьте здоровы!`)}
+window.ACTIMED_V2.callText=callText;
+
+/* speech: native TTS on Android, best available voice elsewhere */
+function pickVoice(lang){try{const vs=speechSynthesis.getVoices();const want=lang==='uz'?['uz','tr','ru']:lang==='ru'?['ru']:['en'];for(const w of want){const v=vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith(w));if(v)return v}}catch(e){}return null}
+speak=function(text){const n=NAT();if(n&&n.speak){try{n.speak(text,S.lang);return}catch(e){}}
+  try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.9;u.volume=(S.nset.volume||70)/100;const v=pickVoice(S.lang);if(v){u.voice=v;u.lang=v.lang}else u.lang=S.lang==='uz'?'uz-UZ':S.lang==='ru'?'ru-RU':'en-US';speechSynthesis.speak(u)}catch(e){}};
+function hush(){const n=NAT();try{n&&n.stopSpeak&&n.stopSpeak()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+
+let RING=0;
+function ringStart(){ringStop();let k=0;const ring=()=>{if(S.nset.sound!==false){beep(660,.35,0,.35);beep(880,.35,.4,.35)}if(S.nset.vib!==false&&navigator.vibrate)navigator.vibrate([400,200,400]);if(++k>20)ringStop()};ring();RING=setInterval(ring,2200)}
+function ringStop(){clearInterval(RING);RING=0;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+function openCall(m,test){S.call={id:m.id,ph:'ring',test:!!test,t0:Date.now()};S.remId=m.id;S.modal='aicall';renderOverlays();ringStart();
+  if(!document.hasFocus()&&'Notification' in window&&Notification.permission==='granted'){try{new Notification('ACTIMED',{body:callText(m),tag:'med'+m.id,requireInteraction:true})}catch(e){}}}
+window.ACTIMED_V2.openCall=openCall;
+A.testCall=()=>{const m=nextMed()||S.meds[0];if(!m){toast(L('Add a medicine first','Avval dori qoʻshing','Сначала добавьте лекарство'));return}
+  if('Notification' in window&&Notification.permission==='default'){try{Notification.requestPermission()}catch(e){}}openCall(m,true)};
+A.callAccept=()=>{ringStop();const m=S.meds.find(x=>x.id===S.call.id);if(!m)return A.callEnd();S.call.ph='talk';renderOverlays();speak(callText(m))};
+A.callTaken=()=>{const id=S.call&&S.call.id;ringStop();hush();S.call=null;S.modal=null;if(id!=null)A.takeMed(id);else render()};
+A.callSnooze=()=>{ringStop();hush();S.call=null;S.modal=null;A.snooze(10)};
+A.callEnd=()=>{ringStop();hush();const c=S.call;S.call=null;S.modal=null;renderOverlays();
+  if(c&&!c.test){const m=S.meds.find(x=>x.id===c.id);if(m&&m.status!=='ok'){m.status='snz';const d=new Date(Date.now()+15*60000);m.snz=hhmm(d);render();toast(L(`Missed call. We’ll call again at ${tm(m.snz)}`,`Qoʻngʻiroq javobsiz qoldi. ${tm(m.snz)} da yana qoʻngʻiroq qilamiz`,`Пропущенный звонок. Позвоним снова в ${tm(m.snz)}`))}}};
+function callScreen(){const c=S.call,m=c&&S.meds.find(x=>x.id===c.id);if(!m)return '';const ring=c.ph==='ring';
+  return `<div class="ovl aicall ${ring?'ringing':''}" role="dialog" aria-modal="true" aria-label="${L('AI call','AI qoʻngʻiroq','Звонок ИИ')}"><div class="callbg"></div>
+   <div class="callhead"><span class="callav">${logo(64)}<i></i><i></i></span><b>ACTIMED AI</b><span>${ring?L('Incoming call…','Kiruvchi qoʻngʻiroq…','Входящий звонок…'):L('On call','Suhbat davom etmoqda','Идёт разговор')}</span></div>
+   <div class="callcard"><span class="objtile">${medArt(m)}</span><div><b>${m.name} · ${m.dose}</b><span>${tm(m.snz||m.time)} · ${instrTxt(m.instr)}</span></div></div>
+   ${ring?`<div class="callbtns"><button class="cb dec" data-a="callEnd" aria-label="${L('Decline','Rad etish','Отклонить')}">${ic('phoneDown')}</button><button class="cb acc" data-a="callAccept" aria-label="${L('Answer','Javob berish','Ответить')}">${ic('phone')}</button></div>
+     <div class="callsub"><span>${L('Decline','Rad etish','Отклонить')}</span><span>${L('Answer','Javob berish','Ответить')}</span></div>`
+   :`<p class="calltxt">“${callText(m)}”</p>
+     <div class="callacts"><button class="btn ok lg block pillbtn" data-a="callTaken">${ic('check')}${m.type==='inj'?L('Done','Qildim','Сделал'):L('Taken','Qabul qildim','Принял')}</button>
+     <button class="btn s lg block pillbtn" data-a="callSnooze">${ic('clock')}${L('In 10 minutes','10 daqiqadan keyin','Через 10 минут')}</button>
+     <button class="btn g block pillbtn" data-a="callAccept">${ic('volume')}${L('Repeat','Qayta eshitish','Повторить')}</button>
+     <button class="cb dec sm" data-a="callEnd" aria-label="${L('Hang up','Tugatish','Завершить')}">${ic('phoneDown')}</button></div>`}
+   ${c.test?`<span class="pill sim" style="align-self:center">${L('Test call','Sinov qoʻngʻirogʻi','Тестовый звонок')}</span>`:''}</div>`}
+const _ovl=overlays;overlays=function(){let h=_ovl();if(S.modal==='aicall'&&S.call)h+=callScreen();return h};
+
+/* real times for taken / snoozed / skipped */
+const _take=A.takeMed;A.takeMed=v=>{_take(v);const m=S.meds.find(x=>x.id==v);if(m){m.at=new Date();m.takenDay=dayKey()}medPersist()};
+A.snooze=v=>{const m=S.meds.find(x=>x.id===S.remId)||nextMed();if(!m)return;const d=new Date(Date.now()+(+v||10)*60000);m.status='snz';m.snz=hhmm(d);S.modal=null;S.remStep='main';render();toast(L(`We’ll call you at ${tm(m.snz)}`,`${tm(m.snz)} da qoʻngʻiroq qilamiz`,`Позвоним в ${tm(m.snz)}`))};
+const _skip=A.skipMed;if(_skip)A.skipMed=v=>{_skip(v);const m=S.meds.find(x=>x.id===S.remId);if(m)m.at=new Date()};
+
+/* the clock: every 15 s check what is due and ring (in the browser / iPhone; Android rings natively) */
+function called(){const c=LS.get('called',{});const k=dayKey();if(c.d!==k)return{d:k,ids:{}};return c}
+function tick(){const ch=medNorm();const n=NAT();
+  if(!(n&&n.schedule)&&S.modal!=='aicall'&&S.screen!=='splash'){const now=hhmm(),c=called();
+    const due=S.meds.find(m=>m.call!==false&&m.status!=='ok'&&m.status!=='skip'&&(m.snz||m.time)<=now&&!c.ids[m.id+'@'+(m.snz||m.time)]&&minsAgo(m.snz||m.time)<=30);
+    if(due){c.ids[due.id+'@'+(due.snz||due.time)]=1;LS.set('called',c);openCall(due)}}
+  if(ch)render();medPersist()}
+function minsAgo(t){const [h,mi]=t.split(':').map(Number),d=new Date();return d.getHours()*60+d.getMinutes()-(h*60+mi)}
+
+/* Android: hand the schedule to AlarmManager so the call comes even when the app is closed */
+function nativeSchedule(){const list=S.meds.filter(m=>m.call!==false).map(m=>({id:m.id,time:m.time,snz:m.status==='snz'?m.snz:null,done:m.status==='ok'||m.status==='skip',day:dayKey(),title:`${m.name} · ${m.dose}`,text:callText(m),lang:S.lang}));
+  const n=NAT();if(n&&n.schedule){try{n.schedule(JSON.stringify(list))}catch(e){}return}
+  const LN=CAP()&&CAP().LocalNotifications;if(LN){try{LN.cancel({notifications:(LS.get('lnIds',[])).map(id=>({id}))}).catch(()=>{});const ns=list.filter(x=>!x.done||true).map(x=>{const [h,mi]=x.time.split(':').map(Number);return{id:1000+x.id,title:'ACTIMED AI',body:x.text,schedule:{on:{hour:h,minute:mi},allowWhileIdle:true},sound:null}});LS.set('lnIds',ns.map(x=>x.id));LN.requestPermissions().then(()=>LN.schedule({notifications:ns})).catch(()=>{})}catch(e){}}}
+/* events coming back from the native call screen (taken / snoozed while the app was closed) */
+window.actimedNativeEvents=function(evs){try{(typeof evs==='string'?JSON.parse(evs):evs||[]).forEach(e=>{const m=S.meds.find(x=>x.id==e.id);if(!m)return;
+  if(e.type==='taken'&&e.day===dayKey()){m.status='ok';m.at=new Date(e.at||Date.now());m.takenDay=e.day}
+  if(e.type==='snooze'&&e.day===dayKey()){m.status='snz';m.snz=e.snz}});render();medPersist()}catch(e){}};
+window.actimedOpenCall=function(id){const m=S.meds.find(x=>x.id==id);if(m)openCall(m)};
+
+/* ================= AI backend (calorie scanner, daily insight, AI doctor) =================
+   Inside the Claude artifact the built-in "sample" capability is used.
+   In the apps, requests go to the ACTIMED server (server/), which calls the Claude API. */
+const apiBase=()=>(LS.get('api','')||window.ACTIMED_API||'').replace(/\/+$/,'');
+const apiKey=()=>LS.get('apiToken','')||window.ACTIMED_API_TOKEN||'';
+async function post(path,body,signal){const r=await fetch(apiBase()+path,{method:'POST',headers:{'Content-Type':'application/json','X-Actimed-Token':apiKey()},body:JSON.stringify(body),signal});
+  if(!r.ok)throw new Error('api '+r.status);return r.json()}
+function shrink(file,max=1280){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.85).split(',')[1])};img.onerror=rej;img.src=u})}
+function makeSample(){const f=async(turns,o={})=>{const r=await post('/v1/chat',{messages:turns.map(t=>({role:t.role,content:String(t.content)})),tier:o.modelTier||'default',lang:S.lang},o.signal);const text=String(r.text||'');try{o.onText&&o.onText({text})}catch(e){}return{text}};
+  f.json=async(prompt,o={})=>{const imgs=o.images?(Array.isArray(o.images)?o.images:[o.images]):[];const data=[];for(const im of imgs)data.push(await shrink(im));const r=await post('/v1/json',{prompt,images:data.map(d=>({media_type:'image/jpeg',data:d}))},o.signal);return r.json};
+  f.limits=async()=>({images:true});f.server=true;return f}
+function wireApi(){if(window.claude&&window.claude.use)return; // artifact: keep the built-in capability
+  if(apiBase()){SAMPLE=makeSample();SAMPLE_IMG=true}else{SAMPLE=null;SAMPLE_IMG=false}}
+window.ACTIMED_V2.wireApi=wireApi;
+
+/* ================= Daily AI summary ================= */
+const TIPS=[['Short walks after meals help keep glucose steady.','Ovqatdan keyin 10–15 daqiqa yurish qandni barqaror ushlaydi.','Короткая прогулка после еды помогает держать глюкозу ровной.'],
+ ['Drink water through the day, not all at once.','Suvni bir marta koʻp emas, kun davomida ozdan iching.','Пейте воду в течение дня, понемногу.'],
+ ['Take medicines at the same time every day.','Dorilarni har kuni bir xil vaqtda iching.','Принимайте лекарства в одно и то же время.'],
+ ['Fill half the plate with vegetables.','Likopchaning yarmini sabzavot bilan toʻldiring.','Половина тарелки — овощи.'],
+ ['7–8 hours of sleep helps blood pressure.','7–8 soat uyqu qon bosimiga foydali.','Сон 7–8 часов полезен для давления.'],
+ ['Check your feet daily if you have diabetes.','Diabetda oyoqlarni har kuni koʻzdan kechiring.','При диабете осматривайте стопы ежедневно.'],
+ ['Less salt and bread at dinner helps the morning numbers.','Kechki ovqatda tuz va nonni kamaytirish ertalabki koʻrsatkichlarga yordam beradi.','Меньше соли и хлеба на ужин — лучше утренние показатели.']];
+function dayFacts(){const st=stepsToday(),goal=MET.steps.goal||6000,ft=foodTotals(),taken=S.meds.filter(m=>m.status==='ok').length,tot=S.meds.length,due=S.meds.filter(m=>m.status==='due');
+  return{st,goal,kcal:ft.kcal,carbs:ft.c,kgoal:MET.kcal.goal||1800,taken,tot,due,water:S.water||0,wk:wkMinutesToday(),c:cur()}}
+function localSummary(){const f=dayFacts(),out=[];
+  out.push(f.st>=f.goal?L(`Great: ${nf(f.st)} steps, goal reached.`,`Ajoyib: ${nf(f.st)} qadam, maqsad bajarildi.`,`Отлично: ${nf(f.st)} шагов, цель выполнена.`):L(`${nf(f.st)} of ${nf(f.goal)} steps so far.`,`Hozircha ${nf(f.st)} / ${nf(f.goal)} qadam.`,`Пока ${nf(f.st)} из ${nf(f.goal)} шагов.`));
+  out.push(f.due.length?L(`${f.due.length} medicine due now.`,`${f.due.length} ta dori hozir qabul qilinishi kerak.`,`${f.due.length} лекарство нужно принять сейчас.`):L(`Medicines: ${f.taken}/${f.tot} taken.`,`Dorilar: ${f.taken}/${f.tot} qabul qilindi.`,`Лекарства: ${f.taken}/${f.tot}.`));
+  out.push(f.kcal?L(`${nf(f.kcal)} kcal eaten.`,`${nf(f.kcal)} kkal isteʼmol qilindi.`,`Съедено ${nf(f.kcal)} ккал.`):L('No meals logged yet.','Hali ovqat kiritilmagan.','Приёмы пищи ещё не внесены.'));
+  if(f.water<4)out.push(L('Drink more water today.','Bugun koʻproq suv iching.','Пейте больше воды.'));
+  return out.join(' ')}
+function tipOfDay(){const d=new Date(),i=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%TIPS.length;return L(...TIPS[i])}
+const AIS=LS.get('aiDaily',null);let aiBusy=false;
+async function aiRefresh(force){if(aiBusy||!SAMPLE)return;const k=dayKey(),c=LS.get('aiDaily',null);
+  if(!force&&c&&c.d===k&&c.lang===S.lang&&Date.now()-c.at<3*3600e3)return;aiBusy=true;const el=document.getElementById('aiDailyT');if(el&&force)el.textContent=L('Analysing…','Tahlil qilinmoqda…','Анализ…');
+  try{const f=dayFacts();const meals=S.food.log.filter(m=>!m.t||dayKey(new Date(m.t))===k).map(m=>{const t=mealTotals(m.items);return `${m.name&&m.name.en||m.name||''}: ${t.kcal} kcal, carbs ${t.c} g`}).join('; ');
+   const {text}=await SAMPLE([{role:'user',content:`You are the daily health assistant in the ACTIMED app. The user has ${condSummary()}. Today so far: steps ${f.st} (goal ${f.goal}), workout minutes ${f.wk}, food ${f.kcal} kcal (${meals||'no meals logged'}), carbs ${f.carbs} g, water ${f.water} glasses, medicines taken ${f.taken} of ${f.tot}${f.due.length?`, due now: ${f.due.map(m=>m.name).join(', ')}`:''}${f.c?`, glucose ${f.c.v} mmol/L`:''}. Time now ${hhmm()}.
+Write in ${S.lang==='uz'?'Uzbek (Latin script)':S.lang==='ru'?'Russian':'English'}: first a 2-sentence summary of the day so far, then one line starting with "${L('Tip','Maslahat','Совет')}:" with one practical, specific suggestion for the rest of today. Plain text, no markdown, under 70 words. Do not diagnose and never suggest changing medicine doses.`}],{modelTier:'quick'});
+   if(text&&text.trim()){LS.set('aiDaily',{d:k,at:Date.now(),lang:S.lang,text:text.trim()});if(S.screen==='home')render()}}
+  catch(e){if(force)toast(L('AI is not reachable right now','AI hozir mavjud emas','ИИ сейчас недоступен'))}finally{aiBusy=false}}
+A.aiDaily=()=>{if(!SAMPLE){toast(L('AI server is not set up yet','AI server hali ulanmagan','Сервер ИИ ещё не подключён'));return}aiRefresh(true)};
+window.aiDailyHTML=function(){const c=LS.get('aiDaily',null),k=dayKey();const ai=c&&c.d===k&&c.lang===S.lang?c.text:null;setTimeout(()=>aiRefresh(false),400);
+  return `<p class="sub" id="aiDailyT" style="margin:0;white-space:pre-line">${esc(ai||localSummary())}</p>
+   <div class="aitip">${ic('spark','','width:15px;height:15px;color:#F5A524')}<span><b>${L('Tip of the day','Kun maslahati','Совет дня')}:</b> ${tipOfDay()}</span></div>
+   <div class="between small"><span>${ai?L('AI analysis','AI tahlili','Анализ ИИ'):L('Based on today’s data','Bugungi maʼlumotlar asosida','По данным за сегодня')} · ${hhmm(ai?new Date(c.at):new Date())}</span><button class="link" data-a="aiDaily">${L('Refresh','Yangilash','Обновить')}</button></div>`};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+aiScore=function(){let s=60;const c=cur();if(c)s+=(c.v>=TGT[0]&&c.v<=TGT[1])?10:-12;s+=Math.min(1,stepsToday()/(MET.steps.goal||6000))*15;const tot=S.meds.length||1;s+=S.meds.filter(m=>m.status==='ok').length/tot*15;return Math.max(5,Math.min(98,Math.round(s)))};
+window.homeGauges=function(){const f=dayFacts();const sp=Math.min(1,f.st/f.goal),kp=Math.min(1,f.kcal/f.kgoal),mp=f.tot?f.taken/f.tot:0;
+  return gauge(sp,'#5A9E43','steps',f.st>=1000?(f.st/1000).toFixed(1)+'k':String(f.st),L('Steps','Qadam','Шаги'))+gauge(kp,'#F2652F','flame',nf(f.kcal),L('Calories','Kaloriya','Калории'))+gauge(mp,'#8A55E0','pill',`${f.taken}/${f.tot}`,L('Medicines','Dorilar','Лекарства'))};
+
+/* ================= AI server settings (profile → settings) ================= */
+A.apiSet=()=>{const u=document.getElementById('apiUrl'),t=document.getElementById('apiTok');if(u)LS.set('api',u.value.trim());if(t)LS.set('apiToken',t.value.trim());wireApi();toast(SAMPLE?L('AI server connected','AI server ulandi','Сервер ИИ подключён'):L('AI server removed','AI server oʻchirildi','Сервер ИИ отключён'));render()};
+window.apiCard=function(){if(window.claude&&window.claude.use)return '';return `<div class="card stack"><h2 class="h2">${ic('spark','','color:#F5A524;vertical-align:-3px')} ${L('AI server','AI server','Сервер ИИ')}</h2>
+  <p class="small" style="margin:0">${L('Needed for the calorie scanner, daily AI analysis and the AI doctor.','Kaloriya skaneri, kunlik AI tahlil va AI shifokor uchun kerak.','Нужен для сканера калорий, анализа дня и ИИ‑врача.')}</p>
+  <div class="field"><label for="apiUrl">URL</label><input id="apiUrl" inputmode="url" placeholder="https://api.actimed.uz" value="${esc(LS.get('api','')||window.ACTIMED_API||'')}"></div>
+  <div class="field"><label for="apiTok">${L('App token','Ilova tokeni','Токен приложения')}</label><input id="apiTok" type="password" value="${esc(LS.get('apiToken','')||'')}"></div>
+  <button class="btn p block pillbtn" data-a="apiSet">${L('Save','Saqlash','Сохранить')}</button>
+  <span class="small">${SAMPLE?'● '+L('Connected','Ulangan','Подключено'):'○ '+L('Not connected: scanner shows a sample result','Ulanmagan: skaner namunaviy natija koʻrsatadi','Не подключено: сканер показывает пример')}</span></div>`};
+
+/* ================= render hook: persist + keep things in sync ================= */
+const _render=render;render=function(n){_render(n);try{medPersist();if(S.screen==='workout'&&!S.wk.on)gpsPill()}catch(e){}};
+const _wkStore=LS.get('workouts',null);if(Array.isArray(_wkStore)&&_wkStore.length){S.workouts=_wkStore.map(w=>({...w,at:new Date(w.at)}))}
+
+const _prof=SC.profile;SC.profile=function(){const h=_prof.apply(this,arguments);const i=h.lastIndexOf('</div>');return i>0?h.slice(0,i)+apiCard()+h.slice(i):h+apiCard()};
+/* hide the band everywhere (next version) */
+S.band.paired=false;S.band.connected=false;
+
+wireApi();medNorm();pedStart();lastSig='';
+setInterval(tick,15000);setTimeout(tick,1500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+})();
+</script>
 
 <style id="app-mode">
 /* Native app mode: drop the presenter stage, run the phone screen full-bleed */

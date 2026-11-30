@@ -1,3 +1,7 @@
-node_modules/
+node_modules/*
+!node_modules/@capacitor/
+node_modules/@capacitor/*
+!node_modules/@capacitor/local-notifications/
+node_modules/@capacitor/local-notifications/android/
 build/
 .DS_Store

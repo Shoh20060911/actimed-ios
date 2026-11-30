@@ -66,6 +66,10 @@
 	<false/>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleDarkContent</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>ACTIMED yurish va yugurishda masofa va sur'atni o'lchash uchun joylashuvdan foydalanadi.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>ACTIMED qadamlaringizni sanash uchun harakat sensoridan foydalanadi.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>ACTIMED ovqat suratini olib, kaloriyasini hisoblash uchun kameradan foydalanadi.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
