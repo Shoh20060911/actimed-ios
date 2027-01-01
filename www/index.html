@@ -3524,7 +3524,7 @@ function geoStart(){if(GEO.id!=null||!navigator.geolocation)return;GEO.err=null;
     if(!S.wk.on){GEO.last=null;return}
     if(c.accuracy>35){gpsPill();return}
     if(GEO.last){const d=hav(GEO.last.c,c),dt=(p.timestamp-GEO.last.t)/1000;
-      if(dt>0){const kmh=d/dt*3.6;const mx=KMPH_MAX[S.wk.type]||30;if(kmh<=mx&&d<Math.max(3,Math.min(10,c.accuracy*.4))){gpsPill();return}if(kmh<=mx){GEO.dist+=d;if(!GEO.trk.length)GEO.trk.push([GEO.last.c.latitude,GEO.last.c.longitude]);GEO.trk.push([c.latitude,c.longitude]);if(GEO.trk.length>2000)GEO.trk=GEO.trk.filter((_,i)=>i%2===0);GEO.spd=c.speed!=null&&c.speed>=0?c.speed*3.6:kmh;GEO.pts++}}}
+      if(dt>0){const kmh=d/dt*3.6;const mx=KMPH_MAX[S.wk.type]||30;if(kmh<=mx&&d<Math.max(3,Math.min(10,c.accuracy*.4))){gpsPill();return}if(kmh<=mx){GEO.dist+=d;if(!GEO.trk.length)GEO.trk.push([GEO.last.c.latitude,GEO.last.c.longitude,GEO.last.t]);GEO.trk.push([c.latitude,c.longitude,p.timestamp]);if(GEO.trk.length>2000)GEO.trk=GEO.trk.filter((_,i)=>i%2===0);GEO.spd=c.speed!=null&&c.speed>=0?c.speed*3.6:kmh;GEO.pts++}}}
     if(c.altitude!=null){if(GEO.lastAlt!=null&&c.altitude-GEO.lastAlt>1.5)GEO.el+=c.altitude-GEO.lastAlt;GEO.lastAlt=c.altitude}
     GEO.last={c:{latitude:c.latitude,longitude:c.longitude},t:p.timestamp};gpsPill()},
    e=>{GEO.err=e.code===1?'denied':'na';gpsPill()},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
@@ -3861,6 +3861,15 @@ button.hero.xh{cursor:pointer}.xh>*:not(.krp){position:relative}.xh .gnum{font-s
 @media screen{.app:has(.tabbar)>.scroll{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 92px),rgba(0,0,0,.3) calc(100% - 48px),transparent calc(100% - 16px));mask-image:linear-gradient(180deg,#000 calc(100% - 92px),rgba(0,0,0,.3) calc(100% - 48px),transparent calc(100% - 16px))}}
 .krp{overflow:hidden;border-radius:inherit}
 .wkbig{flex-wrap:wrap}.app.fs-xl .wkbig b,.app.fs-l .wkbig b{font-size:2.5em}.app.fs-xl .wkbig span+span b,.app.fs-l .wkbig span+span b{font-size:1.5em}
+/* race-track map */
+.trk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:4px 10px;width:100%;margin-top:12px;padding:10px 14px 10px 8px;border-radius:22px;color:#fff;text-align:left;background:linear-gradient(118deg,rgba(255,255,255,.08) 0 26%,transparent 26.2%),repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 15px),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 15px),linear-gradient(160deg,#18221C,#090D0B);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.trk>svg{display:block;width:100%;height:auto;overflow:visible}.trt{display:grid;gap:3px;min-width:0}.trt b{font-size:1.65em;letter-spacing:-.035em;line-height:1.1}.trt b i{font-style:normal;font-size:.5em;opacity:.7;letter-spacing:0}.trt small{font-size:.8em;opacity:.78;line-height:1.35}.trt small .ico{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
+.trl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.72em;opacity:.85;padding-left:8px}.trl span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;background:var(--d);margin-right:5px;vertical-align:2px}
+.trk.none .trt b{font-size:1.05em;letter-spacing:-.01em}.mcard .trk{margin-top:2px}.trkp .trk{margin:0;border-radius:26px;padding:14px 16px 12px 10px}
+.trkm{width:64px;height:52px;flex:none;border-radius:14px;background:linear-gradient(160deg,#1B261F,#0B100D)}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 1.5s ease-out infinite}@keyframes ping{to{transform:scale(2.6);opacity:0}}
+.app.dark:not(.nodarkf) :is(.mcard .trk,.trkp .trk,.trkm){filter:invert(1) hue-rotate(180deg)}
+.app.fs-xl .trk{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.app.fs-xl .trt b{font-size:1.35em}.app.fs-xl .trt small{font-size:.72em}.app.fs-xl .trk.none .trt b{font-size:.95em}
 </style>
 <style id="app-mode">
 /* Native app mode: drop the presenter stage, run the phone screen full-bleed */
@@ -3879,7 +3888,7 @@ html,body{margin:0!important;padding:0!important;height:100%;overflow:hidden;bac
    Overrides the prototype screens with versions that only show what the person entered or the phone measured. */
 (function(){
 const V2=ACTIMED_V2,{LS,dayKey,PED}=V2,NAT=()=>window.ActimedNative||null,CAP=window.Capacitor;
-const VERSION='1.6.0',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
+const VERSION='1.7.0',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
 const el=id=>document.getElementById(id),val=id=>(el(id)?el(id).value:'').trim();
 const num=(v,a,b)=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=a&&n<=b?n:null};
 const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -4208,6 +4217,7 @@ SC.metric=()=>{const k=MET[S.mk]?S.mk:'steps',m=MET[k],per=['week','month','year
  return `<div class="pg"><div class="mhead"><button class="iconbtn" data-a="back" aria-label="${L('Back','Orqaga','Назад')}">${ic('chevL')}</button><h1 class="h2" style="flex:1;font-size:1.25em">${m.t()}</h1>${m.manual?`<button class="iconbtn" data-a="mAdd" aria-label="${L('Add entry','Qoʻshish','Добавить')}">${ic('plus')}</button>`:''}</div>
   <div class="card kr" style="${krv(m.col)}">${krp(m.ic,m.col)}<div class="between"><span class="small">${k==='weight'?L('Latest','Oxirgisi','Последний'):L('Today','Bugun','Сегодня')}</span>${trP(trend(k))}</div><div style="font-size:2.8em;font-weight:700;letter-spacing:-.03em" class="tnum">${fmtV(k,metNow(k))} <small style="font-size:.36em;font-weight:600;letter-spacing:0">${m.unit()}</small></div>${trend(k)?`<div class="small">${trend(k).n}</div>`:''}${goalP(k)!=null?`<span class="mgb" style="margin-top:12px"><i style="width:${Math.min(100,goalP(k))}%"></i></span>`:''}
    ${k==='water'?`<div class="rowbtns" style="margin-top:10px"><button class="btn g" data-a="waterM">−1</button><button class="btn p" data-a="waterP">${ic('plus')}1 ${L('glass','stakan','стакан')}</button></div>`:k==='weight'?`<button class="btn p block" style="margin-top:10px" data-a="mAdd">${ic('plus')}${L('Enter weight','Vazn kiritish','Внести вес')}</button>`:''}</div>
+  ${k==='steps'||k==='dist'?`<div class="trkp">${trkBox(k)}</div><button class="btn p block pillbtn" data-a="workout" data-v="walk">${ic('walk')}${L('Start a walk','Yurishni boshlash','Начать прогулку')}</button>`:''}
   <div class="seg pillseg" role="tablist">${PERS().filter(([v])=>v!=='day').map(([v,l])=>`<button role="tab" aria-selected="${v===per}" class="${v===per?'on':''}" data-a="mPer" data-v="${v}">${l}</button>`).join('')}</div>
   <div class="card stack mchartc">${metChart(k,pts,per)}${m.goal?`<div class="row small"><span><i class="lg dash" style="border-color:${m.col}"></i>${L('Goal','Maqsad','Цель')}: ${fmtV(k,m.goal)} ${m.unit()}</span></div>`:''}</div>
   ${statX(k,st)}
@@ -4251,7 +4261,7 @@ SC.health=()=>{const ws=[...(S.workouts||[])].sort((a,b)=>b.at-a.at).slice(0,5);
   <button class="bandban medban" data-a="tab" data-v="remind"><span><b>${L('Medicines and injections','Dori va ukollar','Лекарства и уколы')}</b><span>${S.meds.length?medBanTxt():L('Not added yet','Hali qoʻshilmagan','Пока не добавлены')} ›</span></span><span class="bandart">${objArt('pill',64)}</span></button>
   <div class="between"><h2 class="h2">${L('Workouts','Mashgʻulotlar','Тренировки')}</h2><span class="small">${L('Swipe','Suring','Листайте')} ›</span></div>
   <div class="wkrow">${Object.entries(WK).map(([k,w])=>`<button class="wkcard wkp" data-a="workout" data-v="${k}"><span class="wksc">${wkScene(k)}</span><span class="wki">${ic(w.ic)}</span><b>${w.t()}</b><small>${L('Tap to start','Boshlash','Начать')}</small></button>`).join('')}</div>
-  ${wkWeek()}${ws.length?`<div class="card">${ws.map(w=>`<div class="li"><span class="badge-ic bi-green">${ic(wkT(w).ic)}</span><div class="grow"><div class="t">${wkT(w).t()} · ${(w.km||0).toFixed(2)} km</div><div class="d">${fmtDT(new Date(w.at))} · ${Math.max(1,Math.round((w.t||0)/60))} ${L('min','daq','мин')} · ${w.kcal||0} ${L('kcal','kkal','ккал')}</div></div></div>`).join('')}</div>`:''}
+  ${wkWeek()}${ws.length?`<div class="card">${ws.map(w=>`<div class="li"><span class="badge-ic bi-green">${ic(wkT(w).ic)}</span><div class="grow"><div class="t">${wkT(w).t()} · ${(w.km||0).toFixed(2)} km</div><div class="d">${fmtDT(new Date(w.at))} · ${Math.max(1,Math.round((w.t||0)/60))} ${L('min','daq','мин')} · ${w.kcal||0} ${L('kcal','kkal','ккал')}</div></div>${trkMini(w)}</div>`).join('')}</div>`:''}
   ${[['act',L('Activity','Faollik','Активность')],['body',L('Food and body','Ovqat va tana','Питание и тело')]].map(([g,t])=>`<h2 class="h2" style="margin-top:6px">${t}</h2>${Object.entries(MET).filter(([,m])=>m.grp===g).map(([k])=>mcardX(k)).join('')}`).join('')}</div>`};
 /* weight has gaps between days, so its line joins the days that exist */
 spark=function(k){const m=MET[k],pts=metSeries(k,k==='weight'?'month':'week').filter(p=>k!=='weight'||p.v!=null),v=pts.map(p=>p.v).filter(x=>x!=null),W=86,H=34;if(!v.length||!Math.max(...v)||m.kind!=='bar'&&v.length<2)return '';const lo=Math.min(...v),hi=Math.max(...v);
@@ -4386,9 +4396,8 @@ Object.assign(A,{
    S.kexText=String(text||'').trim().slice(0,800)||null;S.kexDay=d}catch(e){S.kexText=null;toast(errTxt(e))}if(S.screen==='kcal')softRender()}});
 
 /* ================= workouts: the real route instead of a drawn map ================= */
-mapSVG=function(){const t=V2.GEO.trk||[];let p='';if(t.length>1){const c=Math.cos(t[0][0]*Math.PI/180),xs=t.map(a=>a[1]*c),ys=t.map(a=>-a[0]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min(290/Math.max(x1-x0,2e-4),105/Math.max(y1-y0,2e-4)),q=i=>[((xs[i]-(x0+x1)/2)*k+195).toFixed(1),((ys[i]-(y0+y1)/2)*k+165).toFixed(1)],a=q(0),z=q(t.length-1);
-   p=`<path d="M${t.map((_,i)=>q(i).join(' ')).join('L')}" fill="none" stroke="#A6E36B" stroke-width="12" opacity=".22" stroke-linecap="round" stroke-linejoin="round"/><path d="M${t.map((_,i)=>q(i).join(' ')).join('L')}" fill="none" stroke="#A6E36B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${a[0]}" cy="${a[1]}" r="6" fill="#fff" stroke="#5A9E43" stroke-width="3"/><circle cx="${z[0]}" cy="${z[1]}" r="8" fill="#5A9E43" stroke="#fff" stroke-width="3"/>`}
-  return `<svg class="route" viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${L('Route','Yoʻl chizmasi','Маршрут')}"><defs><pattern id="rg" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#1E2C23"/></pattern></defs><rect width="390" height="300" fill="#0F1612"/><rect width="390" height="300" fill="url(#rg)"/><g id="rtG">${p||`<text x="195" y="165" text-anchor="middle" font-size="14" fill="#9DB3A2">${S.lang==='uz'&&S.cyr?cyrT('Yoʻlingiz shu yerda chiziladi'):L('Your route is drawn here','Yoʻlingiz shu yerda chiziladi','Здесь появится ваш маршрут')}</text>`}</g></svg>`};
+mapSVG=function(){const t=trkRel(V2.GEO.trk||[]);
+  return `<svg class="route" viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${L('Route','Yoʻl chizmasi','Маршрут')}"><defs><pattern id="rg" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#1E2C23"/></pattern></defs><rect width="390" height="300" fill="#0F1612"/><rect width="390" height="300" fill="url(#rg)"/><g id="rtG">${t.length>1?circuit(t,{x:60,y:112,w:270,h:96,live:S.wk.on||S.wk.t>0}):`<text x="195" y="165" text-anchor="middle" font-size="14" fill="#9DB3A2">${L('Your route is drawn here','Yoʻlingiz shu yerda chiziladi','Здесь появится ваш маршрут')}</text>`}</g></svg>`};
 setInterval(()=>{if(S.screen!=='workout'||!S.wk.on||(V2.GEO.trk||[]).length<2)return;const g=el('rtG');if(g){const d=document.createElement('div');d.innerHTML=mapSVG();g.innerHTML=d.querySelector('#rtG').innerHTML}},3000);
 
 /* ================= coins: counted from the stored steps, 1 step = 1 coin, cycling 10 m = 1 coin ================= */
@@ -4441,7 +4450,7 @@ Object.assign(A,{
  aiOff:()=>{LS.set('aiok',0);LS.set('aiDaily',null);render();toast(L('AI analysis is off','AI tahlili oʻchirildi','Анализ ИИ отключён'))},
  pdf:()=>{const n=NAT();if(n&&n.print){n.print('Actimed');return}if(PH){PH.print({title:'Actimed'});return}window.print()},
  repShare:()=>share('ACTIMED',`ACTIMED · ${S.prof.name||''} · ${new Date().toLocaleDateString('ru-RU')}\n`+repRows().map(x=>`${x[0]}: ${x[1]} (7) / ${x[2]} (30)`).join('\n')+(S.meds.length?`\n${L('Medicines','Dorilar','Лекарства')}: `+S.meds.map(m=>`${medWhen(m)} ${m.name} ${m.dose}`).join('; '):'')),
- exportData:()=>{const t=JSON.stringify(collect(false),null,1),n=NAT(),nm='actimed-data.json';if(n&&n.shareFile){n.shareFile(nm,t);return}if(PH){PH.shareFile({name:nm,text:t});return}
+ exportData:()=>{const t=JSON.stringify({...collect(false),routes:TRK},null,1),n=NAT(),nm='actimed-data.json';if(n&&n.shareFile){n.shareFile(nm,t);return}if(PH){PH.shareFile({name:nm,text:t});return}
    const f=new File([t],nm,{type:'application/json'});if(IOS&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}
    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=nm;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
 });
@@ -4508,7 +4517,7 @@ const goalP=k=>{const m=MET[k],v=metNow(k)||0;return m.goal?Math.round(v/m.goal*
 function mcardX(k){const m=MET[k],v=metNow(k),g=goalP(k),t=trend(k),ch=isBar(k)?xb(metSeries(k,'week'),{col:m.col,goal:m.goal,h:84,neutral:k==='kcal',aria:m.t()}):lineX(metSeries(k,'month'),m.col,76);
   return `<button class="mcard kr krc" style="${krv(m.col)}" data-a="metric" data-v="${k}">${krp(m.ic,m.col)}<span class="between" style="width:100%"><span class="mt"><span class="mti">${ic(m.ic)}</span>${m.t()}</span>${trP(t)||ic('chevR')}</span>
    <span class="mrow"><span class="mbig tnum ${v==null?'none':''}">${v==null?L('No data','Maʼlumot yoʻq','Нет данных'):`${fmtV(k,v)} <small>${m.unit()}</small>`}</span>${g!=null?`<span class="mgoal tnum">${L('goal','maqsad','цель')} ${fmtV(k,m.goal)} · <b>${g}%</b></span>`:''}</span>
-   ${g!=null?`<span class="mgb"><i style="width:${Math.min(100,g)}%"></i></span>`:''}${ch}</button>`}
+   ${g!=null?`<span class="mgb"><i style="width:${Math.min(100,g)}%"></i></span>`:''}${ch}${k==='steps'||k==='dist'?trkBox(k):''}</button>`}
 /* workouts of this week against the last one */
 function wkWeek(){const ds=lastDays(14),of=d=>(S.workouts||[]).filter(w=>dayKey(new Date(w.at))===d),sum=(a,f)=>a.reduce((x,d)=>x+of(d).reduce((y,w)=>y+(f(w)||0),0),0),A1=ds.slice(7),A0=ds.slice(0,7),km=sum(A1,w=>w.km),k0=sum(A0,w=>w.km);if(!km&&!k0)return '';
   const q=k0?Math.round((km/k0-1)*100):null,t=q==null?null:{up:q>0,z:!q,t:`${q>0?'+':''}${q}%`,c:q>=0?'#A6E36B':'#FF8B8B',n:''},W=320,H=120,mx=Math.max(1,...A1.map(d=>of(d).reduce((a,w)=>a+(w.km||0),0))),sw=W/7;let s='';
@@ -4523,6 +4532,7 @@ function heroSteps(){const st=todaySteps(),g=GOAL.steps,p=Math.min(1,st/g),c=2*M
    <span class="between" style="margin:8px 0 12px"><span><b class="gnum tnum" data-live="steps">${nf(st)}</b><span class="meta" style="display:block;margin-top:5px">${st>=g?L('Goal reached','Maqsad bajarildi','Цель достигнута'):L(`${nf(g-st)} to your goal of ${nf(g)}`,`${nf(g)} maqsadgacha ${nf(g-st)} qoldi`,`До цели ${nf(g)} осталось ${nf(g-st)}`)}</span></span>
    <span class="hring"><svg viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="hrg"><stop offset="0" stop-color="#6FB04C"/><stop offset="1" stop-color="#D4F59A"/></linearGradient></defs><circle cx="40" cy="40" r="33" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="9"/><circle cx="40" cy="40" r="33" fill="none" stroke="url(#hrg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${p*c} ${c}" transform="rotate(-90 40 40)"/></svg><b class="tnum">${Math.round(st/g*100)}%</b></span></span>
    ${xb(metSeries('steps','week'),{col:'#5A9E43',col2:'#C9F089',goal:g,h:104,dark:1,aria:L('Steps, 7 days','Qadamlar, 7 kun','Шаги, 7 дней')})}
+   ${trkBox('steps')}
    <span class="hk3x">${k('pin','#4FC3DC',fmtV('dist',metNow('dist')||0),L('km','km','км'))}${k('flame','#FF9A5C',nf(BURNED),L('kcal','kkal','ккал'))}${k('zap','#FFD15C',metNow('act')||0,L('min','daqiqa','мин'))}</span>
    ${PED.src==='none'?`<span class="meta" style="display:block;margin-top:10px">${NAT()?L('This phone has no step sensor.','Bu telefonda qadam sensori topilmadi.','На телефоне нет датчика шагов.'):L('Steps are counted by your phone while the app is open.','Qadamlarni telefoningiz ilova ochiq turganda sanaydi.','Шаги считает телефон, пока приложение открыто.')}</span>`:''}</button>`}
 const gaugeX=(p,c,i,v,l,to)=>`<button class="gx kr" style="${krv(c)}" data-a="${to[0]}" data-v="${to[1]}">${krp(i,c)}${gauge(p,c,i,v,l)}</button>`;
@@ -4531,6 +4541,30 @@ const mtileX=k=>{const m=MET[k],v=metNow(k);return `<button class="mtile kr" sty
 /* metric page */
 const _mChart=metChart;metChart=function(k,pts,per){return isBar(k)&&per==='week'?xb(pts,{col:MET[k].col,goal:MET[k].goal,h:180,neutral:k==='kcal',aria:MET[k].t()}):_mChart(k,pts,per)};
 const statX=(k,st)=>`<div class="stx">${[['wave',L('Average','Oʻrtacha','Среднее'),'avg','#3F8FD9'],['up',L('Highest','Eng yuqori','Максимум'),'max',GUP],['arrow',L('Lowest','Eng past','Минимум'),'min','#E5484D']].map(([i,t,f,c])=>`<div class="kr" style="${krv(c)}">${krp(i==='arrow'?'up':i,c)}<span>${t}</span><b class="tnum">${st?fmtV(k,st[f]):'—'}</b><small>${st?MET[k].unit():''}</small></div>`).join('')}</div>`;
+
+/* ---- the route as a small race-track map. Only its shape (metres from the start) is kept, and only on this phone ---- */
+let TRK=LS.get('trk',{});
+function trkRel(t){if(!t.length)return[];const [a,b]=t[0],k=Math.cos(a*Math.PI/180)*111320;return t.map(p=>[(p[1]-b)*k,(a-p[0])*111320,p[2]||0])}
+function trkPack(t){const r=trkRel(t),n=Math.ceil(r.length/150),t0=r[0][2];return r.filter((_,i)=>i%n===0||i===r.length-1).map(p=>[Math.round(p[0]),Math.round(p[1]),Math.round((p[2]-t0)/1000)])}
+const PUR='#C77DFF',GRN='#7FE05A',YEL='#FFD23F';
+/* twelve mini-sectors: purple = the fastest, green = faster than the average, yellow = slower */
+function circuit(p,o){const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min(o.w/Math.max(x1-x0,20),o.h/Math.max(y1-y0,20)),X=a=>+((a[0]-(x0+x1)/2)*k+o.x+o.w/2).toFixed(1),Y=a=>+((a[1]-(y0+y1)/2)*k+o.y+o.h/2).toFixed(1),q=p.map(a=>[X(a),Y(a)]),n=q.length,s=o.s||1;
+  const cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const len=cum[n-1]||1,N=Math.min(12,n-1),cut=[0];for(let j=1;j<N;j++){let i=cut[j-1]+1;while(i<n-1&&cum[i]<len*j/N)i++;if(i<n-1)cut.push(i)}cut.push(n-1);
+  const sg=cut.slice(1).map((b,j)=>{const a=cut[j],dt=p[b][2]-p[a][2];return{a,b,v:dt>0?(cum[b]-cum[a])/dt:0}}).filter(z=>z.b>z.a),tt=p[n-1][2]-p[0][2],av=tt>0?len/tt:0,best=Math.max(...sg.map(z=>z.v));
+  const line=(a,b)=>'M'+q.slice(a,b+1).map(z=>z.join(' ')).join('L'),d=line(0,n-1),col=z=>!av||!z.v?GRN:sg.length>2&&z.v===best?PUR:z.v>=av?GRN:YEL,e=q[n-1],dx=q[Math.min(n-1,3)][0]-q[0][0],dy=q[Math.min(n-1,3)][1]-q[0][1],ang=Math.atan2(dy,dx)*180/Math.PI;
+  const P=`fill="none" stroke-linecap="round" stroke-linejoin="round"`,flag=`<g transform="translate(${q[0]}) rotate(${ang.toFixed(0)}) scale(${s})"><rect x="-3" y="-9" width="6" height="18" fill="#fff"/>${[0,1,2,3,4,5].map(i=>`<rect x="${i%2?0:-3}" y="${-9+i*3}" width="3" height="3" fill="#111"/>`).join('')}</g>`;
+  const car=o.live||calm()?`<circle cx="${e[0]}" cy="${e[1]}" r="${7*s}" fill="#FF3B30" stroke="#fff" stroke-width="${2.5*s}"/>${o.live&&!calm()?`<circle class="ping" cx="${e[0]}" cy="${e[1]}" r="${7*s}" fill="none" stroke="#FF3B30" stroke-width="2"/>`:''}`:o.still?'':`<circle r="${6*s}" fill="#FF3B30" stroke="#fff" stroke-width="${2.3*s}"><animateMotion dur="9s" repeatCount="indefinite" path="${d}"/></circle>`;
+  return `<path d="${d}" ${P} stroke="rgba(255,255,255,.16)" stroke-width="${15*s}"/><path d="${d}" ${P} stroke="#070B09" stroke-width="${11*s}"/>${sg.map(z=>`<path d="${line(z.a,z.b)}" ${P} stroke="${col(z)}" stroke-width="${5*s}"/>`).join('')}${flag}${car}`}
+const lastTrk=k=>[...(S.workouts||[])].filter(w=>TRK[w.id]&&(k!=='steps'||w.type!=='bike')).sort((a,b)=>b.at-a.at)[0];
+const trkMini=w=>TRK[w.id]?`<svg class="trkm" viewBox="0 0 64 52" aria-hidden="true">${circuit(TRK[w.id],{x:9,y:9,w:46,h:34,s:.5,still:1})}</svg>`:'';
+function trkBox(k){const w=lastTrk(k);
+  if(!w)return `<span class="trk none"><svg viewBox="0 0 150 100" aria-hidden="true"><path d="M26 66C14 46 34 20 60 26s30 22 48 10 34 10 24 30-34 6-50 14-44 8-56-14z" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/></svg><span class="trt"><b>${L('Your route map','Yoʻlingiz xaritasi','Карта маршрута')}</b><small>${L('Start a walk or a run, and your route appears here.','Yurish yoki yugurishni boshlang, yoʻlingiz shu yerda chiziladi.','Начните прогулку или пробежку, и маршрут появится здесь.')}</small></span></span>`;
+  const km=w.km||0,sec=w.t||0,pc=km>=.05&&sec?sec/60/km:0;
+  return `<span class="trk"><svg viewBox="0 0 190 130" role="img" aria-label="${L('Route','Yoʻl chizmasi','Маршрут')}">${circuit(TRK[w.id],{x:18,y:16,w:154,h:98,s:.8})}</svg><span class="trt"><small>${ic(wkT(w).ic)}${wkT(w).t()}</small><b class="tnum">${km.toFixed(2)} <i>km</i></b><small class="tnum">${Math.floor(sec/60)}:${String(Math.round(sec%60)).padStart(2,'0')}${pc&&w.type!=='bike'?` · ${Math.floor(pc)}:${String(Math.floor(pc%1*60)).padStart(2,'0')} /km`:''}</small><small>${fmtDT(new Date(w.at))}</small></span>
+   <span class="trl"><span style="--d:${PUR}">${L('fastest','eng tez','быстрее всего')}</span><span style="--d:${GRN}">${L('fast','tez','быстро')}</span><span style="--d:${YEL}">${L('slow','sekin','медленно')}</span></span></span>`}
+const _wkStop4=A.wkStop;A.wkStop=function(){const t=(V2.GEO.trk||[]).slice(),n=(S.workouts||[]).length;_wkStop4();const w=S.workouts[S.workouts.length-1];
+  if(t.length>2&&w&&S.workouts.length>n){TRK[w.id]=trkPack(t);const ids=new Set(S.workouts.slice(-120).map(x=>x.id));TRK=Object.fromEntries(Object.entries(TRK).filter(([i])=>ids.has(i)));LS.set('trk',TRK);render()}};
+const _wipe4=wipe;wipe=function(){_wipe4();TRK={};LS.set('trk',{})};
 
 /* live workout: speed every 5 s, green when faster than the average so far, red when slower */
 const WL={s:[],d:0,n:0,t:0};
