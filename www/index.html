@@ -2290,7 +2290,7 @@ const CYX=new Set('coin Coin COIN Fito Diabetic DIABETIC FITO Kids KIDS Collagen
 const CYM={a:'а',b:'б',d:'д',e:'е',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з',c:'с',w:'в'};
 const AP="ʻʼ'‘’`";
 const CYW={Alex:'Алекс',ALEX:'АЛЕКС',Maria:'Мария',Morgan:'Морган',MORGAN:'МОРГАН'};
-function cyrW(w){if(CYW[w])return CYW[w];if(CYX.has(w)||CYX.has(w.replace(/[ʻʼ'‘’`]+$/,'')))return w;let o='';const lw=w.toLowerCase();
+function cyrW(w){const bm=/^(Google|Gemini|Actimed|Bluetooth|iPhone|Email|email|Gmail|Spam|Uzcard|Anthropic|Claude|Apple|Xiaomi|Samsung|Huawei|Face)(.*)$/.exec(w);if(bm)return bm[1]+(bm[2]?cyrW(bm[2]):'');if(CYW[w])return CYW[w];if(CYX.has(w)||CYX.has(w.replace(/[ʻʼ'‘’`]+$/,'')))return w;let o='';const lw=w.toLowerCase();
  for(let i=0;i<w.length;i++){const c=lw[i],n=lw[i+1],up=w[i]!==lw[i],U=x=>up?(w[i+1]&&w[i+1]!==lw[i+1]||w.length===1||i+1>=w.length?x.toUpperCase():x[0].toUpperCase()+x.slice(1)):x;
   let r,adv=0;
   if((c==='o'||c==='g')&&n&&AP.includes(n)){r=c==='o'?'ў':'ғ';adv=1}
@@ -3720,7 +3720,24 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 .ck input{width:24px;height:24px;margin:0;flex:none;accent-color:#3F8A3C}
 .ck a{color:var(--teal-d);font-weight:600}
 .err2{color:var(--red-d);font-weight:600;font-size:.9em;min-height:1.4em;margin:0;text-align:center}
-.otpin{letter-spacing:.5em;text-align:center;font-size:1.7em!important;font-weight:700;padding-left:.5em!important}
+.authpg{gap:14px!important}.authpg .brandrow{margin-top:14px}
+.stepb{display:flex;gap:6px;justify-content:center;margin-top:6px}.stepb i{width:34px;height:5px;border-radius:3px;background:#DADFD6}.stepb i.on{background:#5A9E43}
+.auhd{text-align:center;display:grid;justify-items:center;gap:8px;margin:10px 0 4px}.auhd .h1,.auhd .sub{margin:0}.auhd .sub{line-height:1.45}
+.auic{width:64px;height:64px;border-radius:50%;background:#EAF4E4;color:#3F8A3C;display:grid;place-items:center}.auic .ico{width:28px;height:28px}
+.aulb{font-weight:600;font-size:.9em;margin-bottom:-4px}
+.auph{display:flex;align-items:center;min-height:60px;border:1.5px solid #CDD7E0;border-radius:18px;background:#fff;overflow:hidden}.auph:focus-within{border-color:#5A9E43;box-shadow:0 0 0 3px rgba(90,158,67,.18)}
+.aupc{display:flex;align-items:center;gap:8px;padding:0 12px 0 14px;font-weight:600;font-size:1.15em;border-right:1px solid #E1E6DE;align-self:stretch}.phf{width:24px;height:24px;display:block}.phf svg{width:24px;height:24px;display:block}
+.auph input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:1.15em;font-weight:600;letter-spacing:.02em;padding:0 12px;min-height:58px;color:var(--ink)}.auph input::placeholder{color:#A3ABA0;font-weight:500}
+.auor{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.9em}.auor::before,.auor::after{content:"";flex:1;height:1px;background:#DADFD6}
+.app.dark:not(.nodarkf) .gg{filter:invert(1) hue-rotate(180deg)}.app.fs-xl .kcalban .kt{max-width:72%}.app.fs-xl .kcalban b{font-size:1em}.app.fs-xl .kcalban .kart{flex:0 1 84px;min-width:0}
+.aualt{display:grid;gap:10px}.gg{width:22px;height:22px;flex:none}
+.ck{padding:10px 12px;margin:0 -2px;border-radius:14px;border:1.5px solid transparent}.ck.bad{border-color:#D64545;background:#FDF0EF}
+.auguest{margin-top:auto;text-align:center}.auguest .small{margin:0}
+.authpg .err2:empty{display:none}
+.otpb{position:relative}.otpc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.otpc i{font-style:normal;height:62px;border-radius:16px;border:1.5px solid #CDD7E0;background:#fff;display:grid;place-items:center;font-size:1.7em;font-weight:700}.otpc i.has{border-color:#9DBF8E}
+.otpb:focus-within .otpc i.cur{border-color:#5A9E43;box-shadow:0 0 0 3px rgba(90,158,67,.18)}
+.otpb input{position:absolute;inset:0;width:100%;height:100%;opacity:.01;border:0;font-size:16px;cursor:text}
+.aulinks{display:flex;flex-direction:column;align-items:center;gap:2px}.aulinks .link{min-height:44px}.aulinks .link:disabled{color:var(--muted);font-weight:500}
 .herost{cursor:pointer;text-align:left;width:100%;display:block}
 .herost .gnum{font-size:3em;font-weight:700;letter-spacing:-.03em;line-height:1}
 .herost .hb{display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.16);overflow:hidden;margin:14px 0 12px}
@@ -3764,7 +3781,7 @@ html,body{margin:0!important;padding:0!important;height:100%;overflow:hidden;bac
    Overrides the prototype screens with versions that only show what the person entered or the phone measured. */
 (function(){
 const V2=ACTIMED_V2,{LS,dayKey,PED}=V2,NAT=()=>window.ActimedNative||null,CAP=window.Capacitor;
-const VERSION='1.4.1',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
+const VERSION='1.4.2',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
 const el=id=>document.getElementById(id),val=id=>(el(id)?el(id).value:'').trim();
 const num=(v,a,b)=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=a&&n<=b?n:null};
 const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -3913,41 +3930,51 @@ const brand=()=>`<div class="brandrow">${logo(52)}<b class="bigwm">${actimedWM()
 const url=p=>`${api()}${p}?lang=${S.lang}`;
 const lnk=(p,t)=>`<a href="${esc(url(p))}" target="_blank" rel="noopener">${t}</a>`;
 function srvCard(){return `<div class="card stack"><div class="h3">${L('Server address','Server manzili','Адрес сервера')}</div><p class="small" style="margin:0">${L('This test build has no server built in. Enter the address of your ACTIMED server.','Bu sinov nusxasiga server hali ulanmagan. ACTIMED serveringiz manzilini kiriting.','В этой тестовой сборке сервер не задан. Введите адрес вашего сервера ACTIMED.')}</p><input class="inp" id="srvU" inputmode="url" autocapitalize="none" placeholder="https://" value="${esc(LS.get('api',''))}" aria-label="URL"><button class="btn p block pillbtn" data-a="srvSave">${L('Connect','Ulash','Подключить')}</button></div>`}
+const GG='<svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.8-3.8h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8L20 3.1A12 12 0 0 0 1.3 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8z"/></svg>';
+/* +998 is fixed; a pasted foreign number is left as typed, so a code never goes to somebody else's number */
+const foreign=v=>{const d=v.replace(/\D/g,'').slice(0,3);return /^\s*\+/.test(v)&&!'998'.startsWith(d)};
+function phFmt(v){if(foreign(v))return v;let d=v.replace(/\D/g,'');if(d.startsWith('998')&&(d.length>9||/^\s*\+/.test(v)))d=d.slice(3);d=d.slice(0,9);return[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7)].filter(Boolean).join(' ')}
+const phFull=v=>foreign(v)?v:'+998'+phFmt(v).replace(/\D/g,'');
+const phShow=v=>/^\+998\d{9}$/.test(v)?'+998 '+phFmt(v):v;
+const stepBar=n=>`<div class="stepb" role="img" aria-label="${n} / 3">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
 SC.auth=()=>{const m=methods(),none=CFG&&!m.sms&&!m.email&&!m.google;
- const ck=()=>`<label class="ck"><input type="checkbox" id="auOk" ${AU.consent?'checked':''}><span>${L(`I accept the ${lnk('/terms','terms of use')} and ${lnk('/privacy','privacy policy')} and agree to my health data being processed for this service.`,`${lnk('/terms','Foydalanish shartlari')} va ${lnk('/privacy','maxfiylik siyosati')}ga hamda sogʻliq maʼlumotlarim xizmat uchun qayta ishlanishiga roziman.`,`Я принимаю ${lnk('/terms','условия')} и ${lnk('/privacy','политику конфиденциальности')} и согласен на обработку данных о здоровье.`)}</span></label>`;
- return `<div class="pg notab authpg">${brand()}
-  <div style="text-align:center;margin-top:34px"><h1 class="h1">${L('Welcome!','Xush kelibsiz!','Добро пожаловать!')}</h1><p class="sub" style="margin-top:8px">${L('Sign in or create an account. Your data is kept when you change phones.','Kiring yoki roʻyxatdan oʻting. Telefon almashtirsangiz ham maʼlumotlaringiz saqlanib qoladi.','Войдите или зарегистрируйтесь. Данные сохранятся при смене телефона.')}</p></div>
-  ${!api()?srvCard():CFG&&!none?`${ck()}
-   ${m.sms?`<button class="btn p lg block pillbtn" data-a="auGo" data-v="sms">${ic('phone')}${L('Phone number (SMS code)','Telefon raqam (SMS kod)','Номер телефона (SMS)')}</button>`:''}
-   ${m.google?`<button class="btn s lg block pillbtn" data-a="auGoogle">${ic('google')}${L('Continue with Google','Google orqali kirish','Войти через Google')}</button>`:''}
-   ${m.email?`<button class="btn s lg block pillbtn" data-a="auGo" data-v="email">${ic('mail')}${L('Email code','Email orqali kirish','Войти по email')}</button>`:''}`
-  :CFGE||none?`<div class="note warn">${ic('info')}<span>${none?L('No sign-in method is switched on on the server yet.','Serverda hali birorta kirish usuli yoqilmagan.','На сервере пока не включён ни один способ входа.'):errTxt(CFGE)}</span></div><button class="btn s lg block pillbtn" data-a="auRetry">${ic('refresh')}${L('Try again','Qayta urinish','Повторить')}</button>${window.ACTIMED_API?'':srvCard()}`
-  :`<p class="small" style="text-align:center">${L('Connecting…','Ulanmoqda…','Подключение…')}</p>`}
-  <p class="err2" id="auErr" role="alert">${esc(AU.err)}</p>
-  <div style="margin-top:auto;text-align:center"><button class="link" data-a="guest">${L('Continue without an account','Hisobsiz davom etish','Продолжить без аккаунта')}</button><p class="small" style="margin:0">${L('Reminders and steps work. Data stays only on this phone, AI needs an account.','Eslatma va qadamlar ishlaydi. Maʼlumot faqat shu telefonda qoladi, AI uchun hisob kerak.','Напоминания и шаги работают. Данные останутся только на телефоне, для ИИ нужен аккаунт.')}</p></div>
+ const ck=`<label class="ck" id="auCk"><input type="checkbox" id="auOk" ${AU.consent?'checked':''}><span>${L(`I accept the ${lnk('/terms','terms of use')} and ${lnk('/privacy','privacy policy')} and agree to my health data being processed for this service.`,`${lnk('/terms','Foydalanish shartlari')} va ${lnk('/privacy','maxfiylik siyosati')}ga hamda sogʻliq maʼlumotlarim xizmat uchun qayta ishlanishiga roziman.`,`Я принимаю ${lnk('/terms','условия')} и ${lnk('/privacy','политику конфиденциальности')} и согласен на обработку данных о здоровье.`)}</span></label>`;
+ const err=`<p class="err2" id="auErr" role="alert">${esc(AU.err)}</p>`;
+ return `<div class="pg notab authpg">${stepBar(1)}${brand()}
+  <div class="auhd"><h1 class="h1">${L('Sign in or register','Kirish yoki roʻyxatdan oʻtish','Вход или регистрация')}</h1><p class="sub">${L('Your data is kept when you change phones.','Telefon almashtirsangiz ham maʼlumotlaringiz saqlanib qoladi.','Данные сохранятся при смене телефона.')}</p></div>
+  ${!api()?srvCard()+err:CFG&&!none?`
+   ${m.sms?`<form class="stack" data-form="auSend" novalidate><label class="aulb" for="auTo">${L('Phone number','Telefon raqamingiz','Номер телефона')}</label><div class="auph"><span class="aupc"><span class="flag phf">${FLAG.uz.replace(/fc1/g,'fc9')}</span>+998</span><input id="auTo" type="tel" inputmode="tel" autocomplete="tel" placeholder="90 123 45 67" value="${esc(AU.ch!=='email'?phFmt(AU.to):'')}"></div>${err}<button class="btn p lg block pillbtn" type="submit" id="auBtn">${L('Get the code by SMS','SMS kod olish','Получить код по SMS')}</button></form>`:err}
+   ${m.sms&&(m.google||m.email)?`<div class="auor"><span>${L('or','yoki','или')}</span></div>`:''}
+   ${m.google||m.email?`<div class="aualt">${m.google?`<button class="btn s lg block pillbtn" data-a="auGoogle">${GG}${L('Continue with Google','Google orqali davom etish','Продолжить с Google')}</button>`:''}${m.email?`<button class="btn s lg block pillbtn" data-a="auGo" data-v="email">${ic('mail')}${L('Continue with email','Email orqali davom etish','Продолжить с email')}</button>`:''}</div>`:''}
+   ${ck}`
+  :CFGE||none?`<div class="note warn">${ic('info')}<span>${none?L('No sign-in method is switched on on the server yet.','Serverda hali birorta kirish usuli yoqilmagan.','На сервере пока не включён ни один способ входа.'):errTxt(CFGE)}</span></div><button class="btn s lg block pillbtn" data-a="auRetry">${ic('refresh')}${L('Try again','Qayta urinish','Повторить')}</button>${window.ACTIMED_API?'':srvCard()}${err}`
+  :`<p class="small" style="text-align:center">${L('Connecting…','Ulanmoqda…','Подключение…')}</p>${err}`}
+  <div class="auguest"><button class="link" data-a="guest">${L('Continue without an account','Hisobsiz davom etish','Продолжить без аккаунта')}</button><p class="small">${L('Data stays only on this phone, and AI does not work.','Maʼlumot faqat shu telefonda qoladi, AI ishlamaydi.','Данные останутся только на телефоне, ИИ не работает.')}</p></div>
  </div>`};
-SC.signin=()=>{const sms=AU.ch==='sms';return `<div class="pg notab authpg">${brand()}
-  <div style="text-align:center;margin-top:30px"><h1 class="h1">${sms?L('Your phone number','Telefon raqamingiz','Ваш номер телефона'):L('Your email','Email manzilingiz','Ваш email')}</h1><p class="sub" style="margin-top:6px">${sms?L('We will send a 6-digit code by SMS.','SMS orqali 6 xonali kod yuboramiz.','Отправим код из 6 цифр по SMS.'):L('We will send a 6-digit code to your email.','Emailingizga 6 xonali kod yuboramiz.','Отправим код из 6 цифр на email.')}</p></div>
-  <form class="stack" data-form="auSend" novalidate><input class="inp big" id="auTo" ${sms?'type="tel" inputmode="tel" autocomplete="tel"':'type="email" inputmode="email" autocomplete="email" autocapitalize="none"'} placeholder="${sms?'+998 90 123 45 67':'ism@gmail.com'}" value="${esc(AU.to||(sms?'+998 ':''))}" aria-label="${sms?L('Phone number','Telefon raqam','Номер телефона'):'Email'}">
+SC.signin=()=>`<div class="pg notab authpg"><button class="backbtn" data-a="back" style="align-self:flex-start">${ic('chevL')}${L('Back','Orqaga','Назад')}</button>${stepBar(1)}
+  <div class="auhd"><span class="auic">${ic('mail')}</span><h1 class="h1">${L('Your email','Email manzilingiz','Ваш email')}</h1><p class="sub">${L('We will send a 6-digit code to this address.','Shu manzilga 6 xonali kod yuboramiz.','Отправим на этот адрес код из 6 цифр.')}</p></div>
+  <form class="stack" data-form="auSend" novalidate><input class="inp big" id="auTo" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="ism@gmail.com" value="${esc(AU.to)}" aria-label="Email">
   <p class="err2" id="auErr" role="alert">${esc(AU.err)}</p>
-  <button class="btn p lg block pillbtn" type="submit" id="auBtn">${L('Send code','Kod yuborish','Отправить код')}</button></form>
-  <button class="btn g lg block pillbtn" data-a="back">${L('Another way to sign in','Boshqa usul bilan kirish','Другой способ входа')}</button></div>`};
-SC.otp=()=>`<div class="pg notab authpg">${topbar(L('Enter the code','Kodni kiriting','Введите код'),{sub:L(`A 6-digit code was sent to <b class="nocyr">${esc(AU.to)}</b>.`,`<b class="nocyr">${esc(AU.to)}</b> ga 6 xonali kod yuborildi.`,`Код из 6 цифр отправлен на <b>${esc(AU.to)}</b>.`)})}
-  <form class="stack" data-form="auCode" novalidate><input class="inp big otpin tnum" id="auCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="${L('Code','Kod','Код')}">
+  <button class="btn p lg block pillbtn" type="submit" id="auBtn">${L('Get the code','Kod olish','Получить код')}</button></form></div>`;
+const otpCells=v=>[0,1,2,3,4,5].map(i=>`<i class="${i===Math.min(v.length,5)?'cur':''}${v[i]?' has':''}">${v[i]||''}</i>`).join('');
+function otpDraw(){const i=el('auCode'),c=el('auCells');if(i&&c)c.innerHTML=otpCells(i.value)}
+SC.otp=()=>{const sms=AU.ch!=='email',to=`<b class="nocyr" style="white-space:nowrap">${esc(sms?phShow(AU.to):AU.to)}</b>`;return `<div class="pg notab authpg"><button class="backbtn" data-a="back" style="align-self:flex-start">${ic('chevL')}${L('Back','Orqaga','Назад')}</button>${stepBar(2)}
+  <div class="auhd"><span class="auic">${ic(sms?'phone':'mail')}</span><h1 class="h1">${L('Enter the code','Kodni kiriting','Введите код')}</h1><p class="sub">${L(`We sent a 6-digit code to ${to}`,`${to} ${sms?'raqamiga':'manziliga'} 6 xonali kod yubordik`,`Мы отправили код из 6 цифр на ${to}`)}</p></div>
+  <form class="stack" data-form="auCode" novalidate><div class="otpb"><div id="auCells" class="otpc tnum" aria-hidden="true">${otpCells('')}</div><input id="auCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="${L('6-digit code','6 xonali kod','Код из 6 цифр')}"></div>
   <p class="err2" id="auErr" role="alert">${esc(AU.err)}</p>
   <button class="btn p lg block pillbtn" type="submit" id="auBtn">${L('Confirm','Tasdiqlash','Подтвердить')}</button></form>
-  <button class="link" id="auRe" data-a="auResend" style="align-self:center"></button>
-  ${AU.ch==='email'?`<p class="small" style="text-align:center">${L('If it does not arrive, check the spam folder.','Xat kelmasa, “Spam” papkasini tekshiring.','Если письма нет, проверьте «Спам».')}</p>`:''}</div>`;
+  <div class="aulinks"><button class="link" id="auRe" data-a="auResend"></button><button class="link" data-a="back">${sms?L('Change the number','Raqamni oʻzgartirish','Изменить номер'):L('Change the email','Email manzilni oʻzgartirish','Изменить email')}</button></div>
+  ${sms?'':`<p class="small" style="text-align:center">${L('If it does not arrive, check the spam folder.','Xat kelmasa, “Spam” papkasini tekshiring.','Если письма нет, проверьте «Спам».')}</p>`}</div>`};
 function reTick(){const b=el('auRe');if(!b)return;const s=Math.ceil((AU.until-Date.now())/1000),t=s>0?L(`New code in ${s} s`,`Yangi kod: ${s} soniyadan keyin`,`Новый код через ${s} с`):L('Send a new code','Kodni qayta yuborish','Отправить код ещё раз');b.disabled=s>0;if(b.dataset.t!==t){b.dataset.t=t;b.textContent=t}}
 setInterval(reTick,500);
 const auErr=t=>{AU.err=t||'';const e=el('auErr');if(e)e.textContent=AU.err};
 const busy=b=>{AU.busy=b;const x=el('auBtn');if(x)x.disabled=b};
-const consentOk=()=>{AU.consent=!!(el('auOk')&&el('auOk').checked);if(!AU.consent)auErr(L('Please accept the terms first.','Avval rozilik belgisini qoʻying.','Сначала отметьте согласие с условиями.'));return AU.consent};
+const consentOk=()=>{AU.consent=!!(el('auOk')&&el('auOk').checked);const ck=el('auCk');if(ck){ck.classList.toggle('bad',!AU.consent);if(!AU.consent)ck.scrollIntoView({block:'nearest'})}if(!AU.consent)auErr(L('Please accept the terms first.','Avval rozilik belgisini qoʻying.','Сначала отметьте согласие с условиями.'));return AU.consent};
 async function auSend(to){if(AU.busy)return;auErr('');busy(true);
   try{const r=await call('POST','/v1/auth/code',{channel:AU.ch,to,lang:S.lang,consent:true});Object.assign(AU,{id:r.id,to:r.to||to,until:Date.now()+(r.resendIn||60)*1000});busy(false);if(S.screen!=='otp')go('otp');else render();reTick();const i=el('auCode');if(i)i.focus()}
   catch(e){busy(false);auErr(errTxt(e))}}
 async function auCode(){const c=val('auCode').replace(/\D/g,'');if(AU.busy)return;if(c.length!==6){auErr(L('Enter all 6 digits.','6 ta raqamni toʻliq kiriting.','Введите все 6 цифр.'));return}
-  auErr('');busy(true);try{const r=await call('POST','/v1/auth/verify',{id:AU.id,code:c});await signedIn(r)}catch(e){auErr(errTxt(e));const i=el('auCode');if(i){i.value='';i.focus()}}finally{busy(false)}}
+  auErr('');busy(true);try{const r=await call('POST','/v1/auth/verify',{id:AU.id,code:c});await signedIn(r)}catch(e){auErr(errTxt(e));const i=el('auCode');if(i){i.value='';otpDraw();i.focus()}}finally{busy(false)}}
 async function signedIn(r){const prev=LS.get('owner',null);
   if(prev&&prev!==r.user.id){const a=LS.get('api','');booted=false;wipe();if(a)LS.set('api',a);booted=true} // another person's data must not leak into this account
   joining=!prev;TOKEN=r.token;ACC=r.user;LS.set('token',TOKEN);LS.set('acc',ACC);LS.set('owner',ACC.id);LS.set('guest',0);LS.set('onb',1);Object.assign(AU,{id:'',err:''});wire();persist();
@@ -4013,7 +4040,7 @@ const baseFields=()=>{const P=S.prof;return `${fld('pName',L('Name','Ism','Им�
   <div class="field"><label>${L('Sex','Jins','Пол')}</label>${sexBtns()}</div>
   ${fld('pYear',L('Year of birth','Tugʻilgan yil','Год рождения'),P.year,'inputmode="numeric" maxlength="4" placeholder="1985"')}
   <div class="grid2">${fld('pH',L('Height, cm','Boʻy, sm','Рост, см'),P.height,'inputmode="decimal" maxlength="5"')}${fld('pW',L('Weight, kg','Vazn, kg','Вес, кг'),P.weight,'inputmode="decimal" maxlength="5"')}</div>`};
-SC.verify=()=>`<div class="pg notab authpg"><div style="text-align:center;margin-top:20px"><h1 class="h1">${L('A little about you','Siz haqingizda','Немного о вас')}</h1><p class="sub" style="margin-top:6px">${L('Needed to work out your daily calories and distance.','Kunlik kaloriya va masofani hisoblash uchun kerak.','Нужно для расчёта калорий и дистанции.')}</p></div>
+SC.verify=()=>`<div class="pg notab authpg">${stepBar(3)}<div style="text-align:center;margin-top:20px"><h1 class="h1">${L('A little about you','Siz haqingizda','Немного о вас')}</h1><p class="sub" style="margin-top:6px">${L('Needed to work out your daily calories and distance.','Kunlik kaloriya va masofani hisoblash uchun kerak.','Нужно для расчёта калорий и дистанции.')}</p></div>
   ${baseFields()}<p class="err2" id="pErr" role="alert"></p>
   <button class="btn p lg block pillbtn" data-a="verifyDone">${L('Finish','Yakunlash','Завершить')}</button></div>`;
 let GD=null; // goal fields being edited
@@ -4327,9 +4354,10 @@ let tT=0;toast=function(msg){S.toast=msg;const o=el('ovl');if(o){o.querySelector
   clearTimeout(tT);tT=setTimeout(()=>{S.toast=null;const x=el('ovl');if(x)x.querySelectorAll('.toast').forEach(y=>y.remove())},3200)};
 Object.keys(TABOF).forEach(k=>{if(!SC[k])delete TABOF[k]});Object.assign(TABOF,{coins:'profile',shop:'profile',product:'profile',report:'profile',timeline:'profile',learn:'profile',notifs:'home'});
 NOTAB.push('signin');TABS[3][2]=()=>L('Medicines','Dorilar','Лекарства');
-scr.addEventListener('submit',e=>{const f=e.target.dataset.form;if(f==='auSend'){const v=val('auTo');AU.to=v;if(v)auSend(v)}if(f==='auCode')auCode();if(f==='addmed4')saveMed()});
-scr.addEventListener('input',e=>{if(e.target.id==='auCode'){const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;if(c.length===6)auCode()}});
-scr.addEventListener('change',e=>{if(e.target.dataset.ch==='freq'){saveDraft();render()}if(e.target.id==='auOk'){AU.consent=e.target.checked;if(AU.consent)auErr('')}});
+scr.addEventListener('submit',e=>{const f=e.target.dataset.form;if(f==='auSend'){let v=val('auTo');if(S.screen==='auth'){if(!consentOk())return;AU.ch='sms';v=phFull(v);if(!foreign(v)&&v.length!==13){auErr(errTxt({code:'bad_phone'}));const i=el('auTo');if(i)i.focus();return}}else if(!v){auErr(errTxt({code:'bad_email'}));return}AU.to=v;auSend(v)}if(f==='auCode')auCode();if(f==='addmed4')saveMed()});
+scr.addEventListener('input',e=>{if(e.target.id==='auCode'){const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;otpDraw();if(c.length===6)auCode()}
+ if(e.target.id==='auTo'&&S.screen==='auth'){const t=e.target;AU.ch='sms';if(t.selectionEnd===t.value.length){const f=phFmt(t.value);if(f!==t.value)t.value=f}AU.to=foreign(t.value)?t.value:'+998'+t.value;if(AU.err)auErr('')}});
+scr.addEventListener('change',e=>{if(e.target.dataset.ch==='freq'){saveDraft();render()}if(e.target.id==='auOk'){AU.consent=e.target.checked;if(AU.consent){auErr('');const ck=el('auCk');if(ck)ck.classList.remove('bad')}}});
 let pT=0,thm=null;
 function theme(){if(thm===!!S.dark)return;thm=!!S.dark;try{const n=NAT();if(n&&n.theme)n.theme(thm);else if(PH)PH.theme({dark:thm})}catch(e){}}
 const _r=render;render=function(n){if(!SC[S.screen]&&S.screen!=='splash')S.screen='home';if(S.screen!=='setup')GD=null;goals();theme();_r(n);clearTimeout(pT);pT=setTimeout(persist,400);if(S.screen==='otp')reTick();
