@@ -3905,6 +3905,7 @@ button.hero.xh{cursor:pointer}.xh>*:not(.krp){position:relative}.xh .gnum{font-s
 @media screen{.app:has(.tabbar)>.scroll{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 76px),rgba(0,0,0,.3) calc(100% - 40px),transparent calc(100% - 12px));mask-image:linear-gradient(180deg,#000 calc(100% - 76px),rgba(0,0,0,.3) calc(100% - 40px),transparent calc(100% - 12px))}}
 .app:is(.fs-l,.fs-xl) .tab{letter-spacing:-.035em}.app:is(.fs-l,.fs-xl) .tabbar{left:12px!important;right:12px!important}
 .app.fs-xl .tab{min-height:50px!important}.app.fs-xl .tab .ti{height:26px!important}.app.fs-xl .tab .ti .ico,.app.fs-xl .tab .ti svg{width:25px!important;height:25px!important}
+.app.dark:not(.nodarkf) .scrim{background:rgba(255,255,255,.62)}
 .scroll{overflow-anchor:none}
 </style>
 <style id="app-mode">
@@ -3924,7 +3925,7 @@ html,body{margin:0!important;padding:0!important;height:100%;overflow:hidden;bac
    Overrides the prototype screens with versions that only show what the person entered or the phone measured. */
 (function(){
 const V2=ACTIMED_V2,{LS,dayKey,PED}=V2,NAT=()=>window.ActimedNative||null,CAP=window.Capacitor;
-const VERSION='1.8.5',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
+const VERSION='1.8.6',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
 const el=id=>document.getElementById(id),val=id=>(el(id)?el(id).value:'').trim();
 const num=(v,a,b)=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=a&&n<=b?n:null};
 const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
