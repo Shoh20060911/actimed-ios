@@ -63,9 +63,20 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
-	<false/>
+	<true/>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleDarkContent</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>uz.actimed.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>uz.actimed.app</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>ACTIMED yurish va yugurishda masofa va sur'atni o'lchash uchun joylashuvdan foydalanadi.</string>
 	<key>NSMotionUsageDescription</key>
