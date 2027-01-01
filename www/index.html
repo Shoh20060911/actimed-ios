@@ -3861,15 +3861,25 @@ button.hero.xh{cursor:pointer}.xh>*:not(.krp){position:relative}.xh .gnum{font-s
 @media screen{.app:has(.tabbar)>.scroll{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 92px),rgba(0,0,0,.3) calc(100% - 48px),transparent calc(100% - 16px));mask-image:linear-gradient(180deg,#000 calc(100% - 92px),rgba(0,0,0,.3) calc(100% - 48px),transparent calc(100% - 16px))}}
 .krp{overflow:hidden;border-radius:inherit}
 .wkbig{flex-wrap:wrap}.app.fs-xl .wkbig b,.app.fs-l .wkbig b{font-size:2.5em}.app.fs-xl .wkbig span+span b,.app.fs-l .wkbig span+span b{font-size:1.5em}
-/* race-track map */
-.trk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:4px 10px;width:100%;margin-top:12px;padding:10px 14px 10px 8px;border-radius:22px;color:#fff;text-align:left;background:linear-gradient(118deg,rgba(255,255,255,.08) 0 26%,transparent 26.2%),repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 15px),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 15px),linear-gradient(160deg,#18221C,#090D0B);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.trk>svg{display:block;width:100%;height:auto;overflow:visible}.trt{display:grid;gap:3px;min-width:0}.trt b{font-size:1.65em;letter-spacing:-.035em;line-height:1.1}.trt b i{font-style:normal;font-size:.5em;opacity:.7;letter-spacing:0}.trt small{font-size:.8em;opacity:.78;line-height:1.35}.trt small .ico{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
-.trl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.72em;opacity:.85;padding-left:8px}.trl span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;background:var(--d);margin-right:5px;vertical-align:2px}
-.trk.none .trt b{font-size:1.05em;letter-spacing:-.01em}.mcard .trk{margin-top:2px}.trkp .trk{margin:0;border-radius:26px;padding:14px 16px 12px 10px}
-.trkm{width:64px;height:52px;flex:none;border-radius:14px;background:linear-gradient(160deg,#1B261F,#0B100D)}
+/* satellite route map */
+.sat{display:block;width:100%;height:100%}.sat image{image-rendering:auto}
+.trk{position:relative;display:block;width:100%;margin-top:12px;aspect-ratio:340/216;min-height:180px;border:0;padding:0;border-radius:22px;overflow:hidden;color:#142019;text-align:left;background:#CBD6BF;box-shadow:0 0 0 1px rgba(255,255,255,.65),0 8px 22px rgba(20,40,26,.2);font:inherit;cursor:pointer}
+.trk>.sat{position:absolute;inset:0}
+.trt{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;gap:4px 14px;padding:9px 14px;border-radius:17px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 1px 0 #fff}
+.trt>span{display:grid;gap:1px;min-width:0}.trt b{font-size:1.55em;letter-spacing:-.035em;line-height:1.1;white-space:nowrap}.trt b i{font-style:normal;font-size:.55em;letter-spacing:0}.trt small{font-size:.8em;line-height:1.35;color:#37463C}.trt small .ico{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
+.tro{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#142019;background:rgba(255,255,255,.88)}.tro .ico{width:18px;height:18px}
+.satc{position:absolute;left:10px;top:8px;font-size:9.5px;line-height:1.3;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000;pointer-events:none}.satc:empty{display:none}
+.trk.none{aspect-ratio:340/150;min-height:150px;cursor:default}.trk.none .trt{display:grid}.trk.none .trt b{font-size:1.05em;letter-spacing:-.01em;white-space:normal}.mcard .trk{margin-top:2px}.trkp .trk{margin:0;border-radius:26px}
+.trl{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.85em}.trl span::before{content:"";display:inline-block;width:14px;height:5px;border-radius:3px;background:var(--d);margin-right:6px;vertical-align:2px}
+.trkm{width:80px;height:64px;flex:none;border-radius:14px}button.wkr{width:100%;border-left:0;border-right:0;border-top:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.wkr .t,.wkr .d{display:block}
+.wkx,.wkx .map{background:#CBD6BF}.wkx .map{height:290px;position:relative}.wkx .map .satc{left:auto;right:12px;top:auto;bottom:30px}
+.wkx .wksheet{position:relative}.rtp .map{height:min(54vh,460px)}.rtp .map .sat{touch-action:none;cursor:grab;position:absolute;inset:0}.rtp .map .sat:active{cursor:grabbing}.rtp .gpspill .ico{width:17px;height:17px}
+.mapz{position:absolute;right:12px;bottom:52px;display:grid;gap:8px}.wkx .mapz .iconbtn{width:44px;height:44px;font-size:24px;font-weight:600;line-height:1;background:rgba(255,255,255,.92)!important;color:#142019}
+.rth{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}.rth>b{font-size:2.5em;letter-spacing:-.04em;line-height:1.1}.rth small{font-size:.45em;letter-spacing:0}.rtse{display:flex;gap:12px;font-size:.88em}.rtse i{display:inline-block;width:13px;height:13px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(20,32,25,.3);border-radius:50%;margin-right:5px;vertical-align:-1px}.rtsp{display:grid;gap:10px}
 .ping{transform-box:fill-box;transform-origin:center;animation:ping 1.5s ease-out infinite}@keyframes ping{to{transform:scale(2.6);opacity:0}}
-.app.dark:not(.nodarkf) :is(.mcard .trk,.trkp .trk,.trkm){filter:invert(1) hue-rotate(180deg)}
-.app.fs-xl .trk{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.app.fs-xl .trt b{font-size:1.35em}.app.fs-xl .trt small{font-size:.72em}.app.fs-xl .trk.none .trt b{font-size:.95em}
+.app.dark:not(.nodarkf) :is(.mcard .trk,.trkp .trk,.trkm,.rtsp svg rect,.rtse i,.trl span::before){filter:invert(1) hue-rotate(180deg)}
+.app.dark .trt{background:rgba(16,24,19,.78);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}.app.dark .trt small{color:#D5E0D8}
+.app.fs-xl .trt{flex-wrap:wrap}.app.fs-xl .trk{aspect-ratio:1}.app.fs-xl .trk.none{aspect-ratio:auto;height:230px}
 .scroll{overflow-anchor:none}
 </style>
 <style id="app-mode">
@@ -3889,7 +3899,7 @@ html,body{margin:0!important;padding:0!important;height:100%;overflow:hidden;bac
    Overrides the prototype screens with versions that only show what the person entered or the phone measured. */
 (function(){
 const V2=ACTIMED_V2,{LS,dayKey,PED}=V2,NAT=()=>window.ActimedNative||null,CAP=window.Capacitor;
-const VERSION='1.7.0',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
+const VERSION='1.8.0',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
 const el=id=>document.getElementById(id),val=id=>(el(id)?el(id).value:'').trim();
 const num=(v,a,b)=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=a&&n<=b?n:null};
 const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -4032,7 +4042,7 @@ function wire(){if(TOKEN&&api()){SAMPLE=V2.makeSample();SAMPLE_IMG=true}else{SAM
 /* ================= sign-in ================= */
 const AU={ch:null,to:'',id:'',until:0,consent:false,busy:false,err:''};
 let CFG=null,CFGE=null;
-async function loadCfg(){CFGE=null;if(!api())return;try{CFG=await call('GET','/v1/config',null,{timeout:12000})}catch(e){CFG=null;CFGE=e}if(S.screen==='auth'&&!typing())render()}
+async function loadCfg(){CFGE=null;if(!api())return;try{CFG=await call('GET','/v1/config',null,{timeout:12000});LS.set('map',CFG&&CFG.map||null)}catch(e){CFG=null;CFGE=e}if(S.screen==='auth'&&!typing())render()}
 function methods(){const m=(CFG&&CFG.methods)||{};let g=IOS?m.googleIos:m.google;if(WEB&&api()!==location.origin)g=false;return{sms:m.sms,email:m.email,google:g}}
 const brand=()=>`<div class="brandrow">${logo(52)}<b class="bigwm">${actimedWM()}</b></div>`;
 const url=p=>`${api()}${p}?lang=${S.lang}`;
@@ -4218,7 +4228,7 @@ SC.metric=()=>{const k=MET[S.mk]?S.mk:'steps',m=MET[k],per=['week','month','year
  return `<div class="pg"><div class="mhead"><button class="iconbtn" data-a="back" aria-label="${L('Back','Orqaga','Назад')}">${ic('chevL')}</button><h1 class="h2" style="flex:1;font-size:1.25em">${m.t()}</h1>${m.manual?`<button class="iconbtn" data-a="mAdd" aria-label="${L('Add entry','Qoʻshish','Добавить')}">${ic('plus')}</button>`:''}</div>
   <div class="card kr" style="${krv(m.col)}">${krp(m.ic,m.col)}<div class="between"><span class="small">${k==='weight'?L('Latest','Oxirgisi','Последний'):L('Today','Bugun','Сегодня')}</span>${trP(trend(k))}</div><div style="font-size:2.8em;font-weight:700;letter-spacing:-.03em" class="tnum">${fmtV(k,metNow(k))} <small style="font-size:.36em;font-weight:600;letter-spacing:0">${m.unit()}</small></div>${trend(k)?`<div class="small">${trend(k).n}</div>`:''}${goalP(k)!=null?`<span class="mgb" style="margin-top:12px"><i style="width:${Math.min(100,goalP(k))}%"></i></span>`:''}
    ${k==='water'?`<div class="rowbtns" style="margin-top:10px"><button class="btn g" data-a="waterM">−1</button><button class="btn p" data-a="waterP">${ic('plus')}1 ${L('glass','stakan','стакан')}</button></div>`:k==='weight'?`<button class="btn p block" style="margin-top:10px" data-a="mAdd">${ic('plus')}${L('Enter weight','Vazn kiritish','Внести вес')}</button>`:''}</div>
-  ${k==='steps'||k==='dist'?`<div class="trkp">${trkBox(k)}</div><button class="btn p block pillbtn" data-a="workout" data-v="walk">${ic('walk')}${L('Start a walk','Yurishni boshlash','Начать прогулку')}</button>`:''}
+  ${k==='steps'||k==='dist'?`<div class="trkp">${trkBox(k,'button')}</div><button class="btn p block pillbtn" data-a="workout" data-v="walk">${ic('walk')}${L('Start a walk','Yurishni boshlash','Начать прогулку')}</button>`:''}
   <div class="seg pillseg" role="tablist">${PERS().filter(([v])=>v!=='day').map(([v,l])=>`<button role="tab" aria-selected="${v===per}" class="${v===per?'on':''}" data-a="mPer" data-v="${v}">${l}</button>`).join('')}</div>
   <div class="card stack mchartc">${metChart(k,pts,per)}${m.goal?`<div class="row small"><span><i class="lg dash" style="border-color:${m.col}"></i>${L('Goal','Maqsad','Цель')}: ${fmtV(k,m.goal)} ${m.unit()}</span></div>`:''}</div>
   ${statX(k,st)}
@@ -4262,7 +4272,7 @@ SC.health=()=>{const ws=[...(S.workouts||[])].sort((a,b)=>b.at-a.at).slice(0,5);
   <button class="bandban medban" data-a="tab" data-v="remind"><span><b>${L('Medicines and injections','Dori va ukollar','Лекарства и уколы')}</b><span>${S.meds.length?medBanTxt():L('Not added yet','Hali qoʻshilmagan','Пока не добавлены')} ›</span></span><span class="bandart">${objArt('pill',64)}</span></button>
   <div class="between"><h2 class="h2">${L('Workouts','Mashgʻulotlar','Тренировки')}</h2><span class="small">${L('Swipe','Suring','Листайте')} ›</span></div>
   <div class="wkrow">${Object.entries(WK).map(([k,w])=>`<button class="wkcard wkp" data-a="workout" data-v="${k}"><span class="wksc">${wkScene(k)}</span><span class="wki">${ic(w.ic)}</span><b>${w.t()}</b><small>${L('Tap to start','Boshlash','Начать')}</small></button>`).join('')}</div>
-  ${wkWeek()}${ws.length?`<div class="card">${ws.map(w=>`<div class="li"><span class="badge-ic bi-green">${ic(wkT(w).ic)}</span><div class="grow"><div class="t">${wkT(w).t()} · ${(w.km||0).toFixed(2)} km</div><div class="d">${fmtDT(new Date(w.at))} · ${Math.max(1,Math.round((w.t||0)/60))} ${L('min','daq','мин')} · ${w.kcal||0} ${L('kcal','kkal','ккал')}</div></div>${trkMini(w)}</div>`).join('')}</div>`:''}
+  ${wkWeek()}${ws.length?`<div class="card">${ws.map(wkRow).join('')}</div>`:''}
   ${[['act',L('Activity','Faollik','Активность')],['body',L('Food and body','Ovqat va tana','Питание и тело')]].map(([g,t])=>`<h2 class="h2" style="margin-top:6px">${t}</h2>${Object.entries(MET).filter(([,m])=>m.grp===g).map(([k])=>mcardX(k)).join('')}`).join('')}</div>`};
 /* weight has gaps between days, so its line joins the days that exist */
 spark=function(k){const m=MET[k],pts=metSeries(k,k==='weight'?'month':'week').filter(p=>k!=='weight'||p.v!=null),v=pts.map(p=>p.v).filter(x=>x!=null),W=86,H=34;if(!v.length||!Math.max(...v)||m.kind!=='bar'&&v.length<2)return '';const lo=Math.min(...v),hi=Math.max(...v);
@@ -4396,11 +4406,6 @@ Object.assign(A,{
    const {text}=await SAMPLE([{role:'user',content:`You are a careful nutrition assistant inside a health app. Long-term conditions: ${condSummary()}. Meals of the day (estimates):\n${list}\nGoal ${KCAL_GOAL} kcal, protein ${MACRO_GOAL.p} g, carbs ${MACRO_GOAL.c} g, fat ${MACRO_GOAL.f} g. Write 3 short sentences in ${S.lang==='uz'?'Uzbek (Latin script)':S.lang==='ru'?'Russian':'English'}: totals vs goal, macro balance, one practical food suggestion. No medical advice, never mention medicine doses. Plain text.`}],{modelTier:'quick'});
    S.kexText=String(text||'').trim().slice(0,800)||null;S.kexDay=d}catch(e){S.kexText=null;toast(errTxt(e))}if(S.screen==='kcal')softRender()}});
 
-/* ================= workouts: the real route instead of a drawn map ================= */
-mapSVG=function(){const t=trkRel(V2.GEO.trk||[]);
-  return `<svg class="route" viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${L('Route','Yoʻl chizmasi','Маршрут')}"><defs><pattern id="rg" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#1E2C23"/></pattern></defs><rect width="390" height="300" fill="#0F1612"/><rect width="390" height="300" fill="url(#rg)"/><g id="rtG">${t.length>1?circuit(t,{x:60,y:112,w:270,h:96,live:S.wk.on||S.wk.t>0}):`<text x="195" y="165" text-anchor="middle" font-size="14" fill="#9DB3A2">${L('Your route is drawn here','Yoʻlingiz shu yerda chiziladi','Здесь появится ваш маршрут')}</text>`}</g></svg>`};
-setInterval(()=>{if(S.screen!=='workout'||!S.wk.on||(V2.GEO.trk||[]).length<2)return;const g=el('rtG');if(g){const d=document.createElement('div');d.innerHTML=mapSVG();g.innerHTML=d.querySelector('#rtG').innerHTML}},3000);
-
 /* ================= coins: counted from the stored steps, 1 step = 1 coin, cycling 10 m = 1 coin ================= */
 CS=function(){const h=[];let bal=0;const all={...PED.hist,[dayKey()]:todaySteps()};Object.keys(all).sort().forEach(d=>{const c=Math.floor(all[d]/COIN.steps);if(c>0){bal+=c;h.push({d:dOf(d),st:all[d],c})}});
   (S.workouts||[]).forEach(w=>{if(w.type==='bike'){const c=Math.floor((w.km||0)*100);if(c>0){bal+=c;h.push({d:new Date(w.at),km:w.km,c})}}});return{bal,hist:h.sort((a,b)=>b.d-a.d)}};
@@ -4488,7 +4493,7 @@ window.addEventListener('online',()=>{if(TOKEN&&LS.get('dirty',0))sync()});
 window.actimedBack=function(){if(S.modal==='aicall')return true;if(S.sheet||S.modal){S.sheet=null;S.modal=null;renderOverlays();return true}if(S.stack.length){if(S.screen==='workout')A.wkBack();else back();return true}if(TABOF[S.screen]&&S.screen!=='home'){tab('home');return true}return false};
 function start(){if(start.done)return;start.done=true;
   if(location.hash.startsWith('#auth')){const h=new URLSearchParams(location.hash.slice(1));history.replaceState(null,'',location.pathname);S.screen='auth';render(true);loadCfg();actimedAuthReturn(h.get('auth'),h.get('autherr'));return}
-  S.screen=TOKEN||LS.get('guest',0)?(S.prof.setup?'home':'verify'):LS.get('onb',0)?'auth':'lang';render(true);if(S.screen==='auth')loadCfg();if(TOKEN)sync(true)}
+  S.screen=TOKEN||LS.get('guest',0)?(S.prof.setup?'home':'verify'):LS.get('onb',0)?'auth':'lang';render(true);loadCfg();if(TOKEN)sync(true)}
 
 /* ================= crystal panels, charts with rise and fall, liquid tab bar ================= */
 Object.assign(CYW,{km:'км',g:'г',COIN:'COIN'});
@@ -4543,29 +4548,85 @@ const mtileX=k=>{const m=MET[k],v=metNow(k);return `<button class="mtile kr" sty
 const _mChart=metChart;metChart=function(k,pts,per){return isBar(k)&&per==='week'?xb(pts,{col:MET[k].col,goal:MET[k].goal,h:180,neutral:k==='kcal',aria:MET[k].t()}):_mChart(k,pts,per)};
 const statX=(k,st)=>`<div class="stx">${[['wave',L('Average','Oʻrtacha','Среднее'),'avg','#3F8FD9'],['up',L('Highest','Eng yuqori','Максимум'),'max',GUP],['arrow',L('Lowest','Eng past','Минимум'),'min','#E5484D']].map(([i,t,f,c])=>`<div class="kr" style="${krv(c)}">${krp(i==='arrow'?'up':i,c)}<span>${t}</span><b class="tnum">${st?fmtV(k,st[f]):'—'}</b><small>${st?MET[k].unit():''}</small></div>`).join('')}</div>`;
 
-/* ---- the route as a small race-track map. Only its shape (metres from the start) is kept, and only on this phone ---- */
-let TRK=LS.get('trk',{});
-function trkRel(t){if(!t.length)return[];const [a,b]=t[0],k=Math.cos(a*Math.PI/180)*111320;return t.map(p=>[(p[1]-b)*k,(a-p[0])*111320,p[2]||0])}
-function trkPack(t){const r=trkRel(t),n=Math.ceil(r.length/150),t0=r[0][2];return r.filter((_,i)=>i%n===0||i===r.length-1).map(p=>[Math.round(p[0]),Math.round(p[1]),Math.round((p[2]-t0)/1000)])}
-const PUR='#C77DFF',GRN='#7FE05A',YEL='#FFD23F';
-/* twelve mini-sectors: purple = the fastest, green = faster than the average, yellow = slower */
-function circuit(p,o){const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min(o.w/Math.max(x1-x0,20),o.h/Math.max(y1-y0,20)),X=a=>+((a[0]-(x0+x1)/2)*k+o.x+o.w/2).toFixed(1),Y=a=>+((a[1]-(y0+y1)/2)*k+o.y+o.h/2).toFixed(1),q=p.map(a=>[X(a),Y(a)]),n=q.length,s=o.s||1;
-  const cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const len=cum[n-1]||1,N=Math.min(12,n-1),cut=[0];for(let j=1;j<N;j++){let i=cut[j-1]+1;while(i<n-1&&cum[i]<len*j/N)i++;if(i<n-1)cut.push(i)}cut.push(n-1);
-  const sg=cut.slice(1).map((b,j)=>{const a=cut[j],dt=p[b][2]-p[a][2];return{a,b,v:dt>0?(cum[b]-cum[a])/dt:0}}).filter(z=>z.b>z.a),tt=p[n-1][2]-p[0][2],av=tt>0?len/tt:0,best=Math.max(...sg.map(z=>z.v));
-  const line=(a,b)=>'M'+q.slice(a,b+1).map(z=>z.join(' ')).join('L'),d=line(0,n-1),col=z=>!av||!z.v?GRN:sg.length>2&&z.v===best?PUR:z.v>=av?GRN:YEL,e=q[n-1],dx=q[Math.min(n-1,3)][0]-q[0][0],dy=q[Math.min(n-1,3)][1]-q[0][1],ang=Math.atan2(dy,dx)*180/Math.PI;
-  const P=`fill="none" stroke-linecap="round" stroke-linejoin="round"`,flag=`<g transform="translate(${q[0]}) rotate(${ang.toFixed(0)}) scale(${s})"><rect x="-3" y="-9" width="6" height="18" fill="#fff"/>${[0,1,2,3,4,5].map(i=>`<rect x="${i%2?0:-3}" y="${-9+i*3}" width="3" height="3" fill="#111"/>`).join('')}</g>`;
-  const car=o.live||calm()?`<circle cx="${e[0]}" cy="${e[1]}" r="${7*s}" fill="#FF3B30" stroke="#fff" stroke-width="${2.5*s}"/>${o.live&&!calm()?`<circle class="ping" cx="${e[0]}" cy="${e[1]}" r="${7*s}" fill="none" stroke="#FF3B30" stroke-width="2"/>`:''}`:o.still?'':`<circle r="${6*s}" fill="#FF3B30" stroke="#fff" stroke-width="${2.3*s}"><animateMotion dur="9s" repeatCount="indefinite" path="${d}"/></circle>`;
-  return `<path d="${d}" ${P} stroke="rgba(255,255,255,.16)" stroke-width="${15*s}"/><path d="${d}" ${P} stroke="#070B09" stroke-width="${11*s}"/>${sg.map(z=>`<path d="${line(z.a,z.b)}" ${P} stroke="${col(z)}" stroke-width="${5*s}"/>`).join('')}${flag}${car}`}
-const lastTrk=k=>[...(S.workouts||[])].filter(w=>TRK[w.id]&&(k!=='steps'||w.type!=='bike')).sort((a,b)=>b.at-a.at)[0];
-const trkMini=w=>TRK[w.id]?`<svg class="trkm" viewBox="0 0 64 52" aria-hidden="true">${circuit(TRK[w.id],{x:9,y:9,w:46,h:34,s:.5,still:1})}</svg>`:'';
-function trkBox(k){const w=lastTrk(k);
-  if(!w)return `<span class="trk none"><svg viewBox="0 0 150 100" aria-hidden="true"><path d="M26 66C14 46 34 20 60 26s30 22 48 10 34 10 24 30-34 6-50 14-44 8-56-14z" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/></svg><span class="trt"><b>${L('Your route map','Yoʻlingiz xaritasi','Карта маршрута')}</b><small>${L('Start a walk or a run, and your route appears here.','Yurish yoki yugurishni boshlang, yoʻlingiz shu yerda chiziladi.','Начните прогулку или пробежку, и маршрут появится здесь.')}</small></span></span>`;
-  const km=w.km||0,sec=w.t||0,pc=km>=.05&&sec?sec/60/km:0;
-  return `<span class="trk"><svg viewBox="0 0 190 130" role="img" aria-label="${L('Route','Yoʻl chizmasi','Маршрут')}">${circuit(TRK[w.id],{x:18,y:16,w:154,h:98,s:.8})}</svg><span class="trt"><small>${ic(wkT(w).ic)}${wkT(w).t()}</small><b class="tnum">${km.toFixed(2)} <i>km</i></b><small class="tnum">${Math.floor(sec/60)}:${String(Math.round(sec%60)).padStart(2,'0')}${pc&&w.type!=='bike'?` · ${Math.floor(pc)}:${String(Math.floor(pc%1*60)).padStart(2,'0')} /km`:''}</small><small>${fmtDT(new Date(w.at))}</small></span>
-   <span class="trl"><span style="--d:${PUR}">${L('fastest','eng tez','быстрее всего')}</span><span style="--d:${GRN}">${L('fast','tez','быстро')}</span><span style="--d:${YEL}">${L('slow','sekin','медленно')}</span></span></span>`}
+/* ---- routes on a real satellite map. Coordinates stay on this phone only (not synced, see the privacy page).
+   Built-in picture: Tashkent, free Copernicus Sentinel-2 data, files in sat/. With MAP_TILES_URL on the server a sharper map of any place is laid over it. ---- */
+let TRK=LS.get('geo',{});try{localStorage.removeItem('actimed.v4.trk')}catch(e){}
+function trkPack(t){const n=Math.ceil(t.length/180),t0=t[0][2]||0;return t.filter((_,i)=>i%n===0||i===t.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5),Math.round(((p[2]||0)-t0)/1000)])}
+const GRN='#1FD15B',BLU='#1E8BFF',RED='#FF3B30',SAT={x0:11336,x1:11351,y0:6116,y1:6131,z0:12,z:14},CITY=[41.3111,69.2797];
+const mapR=()=>{const m=LS.get('map',null);return m&&/^https:\/\//.test(m.url||'')&&navigator.onLine!==false?m:null};
+const wX=g=>(g+180)/360,wY=a=>(1-Math.asinh(Math.tan(a*Math.PI/180))/Math.PI)/2;
+const inSat=(x,y)=>{const n=2**SAT.z;return x*n>=SAT.x0&&x*n<SAT.x1+1&&y*n>=SAT.y0&&y*n<SAT.y1+1};
+const satU=(z,x,y)=>window.ACTIMED_SAT?window.ACTIMED_SAT[z+'/'+x+'/'+y]||'':`sat/${z}/${x}/${y}.jpg`;
+/* the view that shows every point; p are [lat,lng] */
+function mapFit(p,W,H,m){const xs=p.map(a=>wX(a[1])),ys=p.map(a=>wY(a[0])),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),[t,r,b,l]=m||[24,24,24,24];
+  const z=Math.max(3,Math.min(mapMax(),Math.log2(Math.min((W-l-r)/Math.max(x1-x0,1e-9),(H-t-b)/Math.max(y1-y0,1e-9))/256))),s=256*2**z;return{x:(x0+x1)/2+(r-l)/2/s,y:(y0+y1)/2+(b-t)/2/s,z,W,H}}
+const mapMax=()=>mapR()?17.5:14.9;
+try{NOTAB.push('route')}catch(e){}
+/* picture tiles of a view: [key, address, x, y, size] */
+function mapTiles(v){const o=[],S0=256*2**v.z,add=(iz,lim,u,k)=>{const n=2**iz,s=S0/n,ax=v.x*n-v.W/2/s,bx=v.x*n+v.W/2/s,ay=v.y*n-v.H/2/s,by=v.y*n+v.H/2/s,q=lim?SAT.z-iz:0;
+    for(let x=Math.max(Math.floor(ax),lim?SAT.x0>>q:0);x<=Math.min(Math.floor(bx),lim?SAT.x1>>q:n-1);x++)for(let y=Math.max(Math.floor(ay),lim?SAT.y0>>q:0);y<=Math.min(Math.floor(by),lim?SAT.y1>>q:n-1);y++){const h=u(iz,x,y);if(h)o.push([k+iz+'/'+x+'/'+y,h,+((x-ax)*s).toFixed(2),+((y-ay)*s).toFixed(2),+(s+.6).toFixed(2)])}};
+  const r=mapR(),iz=Math.max(SAT.z0,Math.min(SAT.z,Math.ceil(v.z+.3)));
+  if(v.z>9){add(SAT.z0,1,satU,'a');if(iz>SAT.z0)add(iz,1,satU,'b')}
+  if(r)add(Math.max(2,Math.min(r.max||18,Math.round(v.z+.4))),0,(z,x,y)=>r.url.replace('{z}',z).replace('{x}',x).replace('{y}',y),'r');return o}
+const mapAttr=v=>{const r=mapR();return r?r.attr||'':inSat(v.x,v.y)?'Copernicus Sentinel 2026':''};
+const geoM=(a,b)=>{const k=Math.PI/180,c=Math.cos(a[0]*k);return Math.hypot((b[0]-a[0])*111320,(b[1]-a[1])*111320*c)};
+/* up to sixteen parts, coloured like traffic on a street map: green = faster than the average, blue = usual, red = slower */
+function trkSeg(p){const n=p.length,cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]+geoM(p[i-1],p[i]));const len=cum[n-1]||1,N=Math.min(16,n-1),cut=[0];for(let j=1;j<N;j++){let i=cut[j-1]+1;while(i<n-1&&cum[i]<len*j/N)i++;if(i<n-1)cut.push(i)}cut.push(n-1);
+  const sg=cut.slice(1).map((b,j)=>{const a=cut[j],dt=p[b][2]-p[a][2];return{a,b,m:cum[b]-cum[a],v:dt>0?(cum[b]-cum[a])/dt:0}}).filter(z=>z.b>z.a),tt=p[n-1][2]-p[0][2],av=tt>0?len/tt:0;
+  sg.forEach(z=>z.c=!av||!z.v?BLU:z.v>=av*1.1?GRN:z.v<=av*.88?RED:BLU);return sg}
+function trkDraw(p,v,o={}){if(p.length<2)return '';const S0=256*2**v.z,s=o.s||1,q=p.map(a=>[+((wX(a[1])-v.x)*S0+v.W/2).toFixed(1),+((wY(a[0])-v.y)*S0+v.H/2).toFixed(1)]),line=(a,b)=>'M'+q.slice(a,b+1).map(z=>z.join(' ')).join('L'),d=line(0,q.length-1),P='fill="none" stroke-linecap="round" stroke-linejoin="round"',e=q[q.length-1],b=q[0];
+  return `<path d="${d}" ${P} stroke="#06130A" stroke-opacity=".5" stroke-width="${12*s}"/><path d="${d}" ${P} stroke="#fff" stroke-width="${8.5*s}"/>${trkSeg(p).map(z=>`<path d="${line(z.a,z.b)}" ${P} stroke="${z.c}" stroke-width="${5*s}"/>`).join('')}<circle cx="${b[0]}" cy="${b[1]}" r="${7*s}" fill="#fff" stroke="#06130A" stroke-opacity=".5" stroke-width="${1.5*s}"/><circle cx="${b[0]}" cy="${b[1]}" r="${4*s}" fill="#138A3E"/>${mapDot(e,s,o.live)}`}
+const mapDot=(e,s,live)=>`${live&&!calm()?`<circle class="ping" cx="${e[0]}" cy="${e[1]}" r="${8*s}" fill="none" stroke="#fff" stroke-width="2.500"/>`:''}<circle cx="${e[0]}" cy="${e[1]}" r="${8*s}" fill="#111814" stroke="#fff" stroke-width="${3*s}"/>`;
+const mapSvg=(v,inner,cls,lab)=>`<svg class="sat ${cls||''}" viewBox="0 0 ${v.W} ${v.H}" preserveAspectRatio="xMidYMid slice" ${lab?`role="img" aria-label="${lab}"`:'aria-hidden="true"'}><rect width="${v.W}" height="${v.H}" fill="#CBD6BF"/><g class="tl">${mapTiles(v).map(t=>`<image data-k="${t[0]}" href="${esc(t[1])}" x="${t[2]}" y="${t[3]}" width="${t[4]}" height="${t[4]}" preserveAspectRatio="none"/>`).join('')}</g><g class="rt">${inner}</g></svg>`;
+/* move an existing map without reloading the pictures that stay */
+function mapPaint(svg,v,inner){const g=svg.querySelector('.tl'),old=new Map([...g.children].map(e=>[e.dataset.k,e]));mapTiles(v).forEach(t=>{let e=old.get(t[0]);if(e)old.delete(t[0]);else{e=document.createElementNS('http://www.w3.org/2000/svg','image');e.dataset.k=t[0];e.setAttribute('preserveAspectRatio','none');e.setAttribute('href',t[1]);if(t[0][0]==='a')g.prepend(e);else g.append(e)}
+    [['x',2],['y',3],['width',4],['height',4]].forEach(([a,i])=>e.setAttribute(a,t[i]))});old.forEach(e=>e.remove());svg.querySelector('.rt').innerHTML=inner;const c=svg.parentNode.querySelector('.satc');if(c)c.textContent=mapAttr(v)}
+const rtLab=()=>L('Route on the satellite map','Sputnik xaritadagi yoʻl','Маршрут на спутниковой карте');
+const rtWk=()=>[...(S.workouts||[])].filter(w=>(TRK[w.id]||[]).length>1).sort((a,b)=>b.at-a.at);
+const lastTrk=k=>rtWk().find(w=>k!=='steps'||w.type!=='bike');
+const trkMini=w=>{const p=TRK[w.id];return p&&p.length>1?mapSvg(mapFit(p,80,64,[10,10,10,10]),trkDraw(p,mapFit(p,80,64,[10,10,10,10]),{s:.5}),'trkm'):''};
+const mmss=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`,paceOf=w=>(w.km||0)>=.05&&w.t&&w.type!=='bike'?mmss(Math.round(w.t/w.km)):'';
+function trkBox(k,tag){const w=lastTrk(k),big=S.fs==='xl',W=340,H=big?340:216;
+  if(!w){const v={x:wX(CITY[1]),y:wY(CITY[0]),z:13.2,W,H:150};return `<span class="trk none">${mapSvg(v,'')}<span class="trt"><b>${L('Your route map','Yoʻlingiz xaritasi','Карта маршрута')}</b><small>${L('Start a walk or a run, and your route appears here.','Yurish yoki yugurishni boshlang, yoʻlingiz shu yerda chiziladi.','Начните прогулку или пробежку, и маршрут появится здесь.')}</small></span></span>`}
+  const p=TRK[w.id],v=mapFit(p,W,H,[40,30,big?140:78,30]),pc=paceOf(w),T=tag||'span';
+  return `<${T} class="trk" data-a="route" data-v="${esc(String(w.id))}">${mapSvg(v,trkDraw(p,v),'',rtLab())}<span class="tro">${ic('chevR')}</span><span class="satc">${mapAttr(v)}</span><span class="trt"><b class="tnum">${(w.km||0).toFixed(2)} <i>km</i></b><span><small>${ic(wkT(w).ic)}${wkT(w).t()} · ${fmtDT(new Date(w.at))}</small><small class="tnum">${mmss(w.t||0)}${pc?` · ${pc} /km`:''}</small></span></span></${T}>`}
 const _wkStop4=A.wkStop;A.wkStop=function(){const t=(V2.GEO.trk||[]).slice(),n=(S.workouts||[]).length;_wkStop4();const w=S.workouts[S.workouts.length-1];
-  if(t.length>2&&w&&S.workouts.length>n){TRK[w.id]=trkPack(t);const ids=new Set(S.workouts.slice(-120).map(x=>x.id));TRK=Object.fromEntries(Object.entries(TRK).filter(([i])=>ids.has(i)));LS.set('trk',TRK);render()}};
-const _wipe4=wipe;wipe=function(){_wipe4();TRK={};LS.set('trk',{})};
+  if(t.length>2&&w&&S.workouts.length>n){TRK[w.id]=trkPack(t);const ids=new Set(S.workouts.slice(-120).map(x=>x.id));TRK=Object.fromEntries(Object.entries(TRK).filter(([i])=>ids.has(i)));LS.set('geo',TRK);render()}};
+const _wipe4=wipe;wipe=function(){_wipe4();TRK={};LS.set('geo',{})};
+
+/* live workout map: follows the person, never a black panel */
+function liveView(){const W=390,H=320,t=V2.GEO.trk||[],l=V2.GEO.last&&V2.GEO.last.c,lw=rtWk()[0],e=lw&&TRK[lw.id],at=l?[l.latitude,l.longitude]:e?e[e.length-1]:null;
+  if(t.length>1){const v=mapFit(t,W,H,[92,50,54,50]);return[v,trkDraw(t.map(p=>[p[0],p[1],(p[2]||0)/1000]),v,{live:1})]}
+  const c=at||CITY,z=at?Math.min(16.5,mapMax()-.5):13.2,v={x:wX(c[1]),y:wY(c[0])-16/(256*2**z),z,W,H};return[v,l?mapDot([W/2,H/2+16],1,1):'']}
+mapSVG=function(){const [v,r]=liveView();return mapSvg(v,r,'route',rtLab())+`<span class="satc">${mapAttr(v)}</span>`};
+setInterval(()=>{if(S.screen!=='workout'||!S.wk.on)return;const s=document.querySelector('.wkx .map svg.sat');if(s)mapPaint(s,...liveView())},2000);
+
+/* ---- the route's own page: drag, pinch, wheel and buttons ---- */
+const RT={v:null,id:null};
+const rtW=()=>(S.workouts||[]).find(w=>String(w.id)===String(S.rt)&&TRK[w.id])||rtWk()[0];
+const rtFit=()=>mapFit(TRK[RT.id],390,430,[92,84,62,40]);
+const rtPaint=()=>{const s=document.querySelector('#rtMap svg.sat');if(s&&RT.v)mapPaint(s,RT.v,trkDraw(TRK[RT.id],RT.v,{s:1.15}))};
+function rtZoom(d,px=195,py=215){const v=RT.v;if(!v)return;const z=Math.max(10,Math.min(mapMax()+.8,v.z+d)),a=256*2**v.z,b=256*2**z;v.x+=(px-195)*(1/a-1/b);v.y+=(py-215)*(1/a-1/b);v.z=z;rtPaint()}
+SC.route=()=>{const w=rtW();if(!w)return `<div class="pg">${trkBox('dist')}</div>`;if(RT.id!==w.id||!RT.v){RT.id=w.id;RT.v=rtFit()}
+  const p=TRK[w.id],sg=trkSeg(p),mx=Math.max(.1,...sg.map(z=>z.v)),pc=paceOf(w),kmh=w.t?(w.km||0)/(w.t/3600):0,u=L('km/h','km/soat','км/ч'),D=wkT(w);
+  const T=(i,t,x,un,c)=>`<div class="wtile kr" style="${krv(c)}">${krp(i,c)}<span class="mt">${ic(i)}${t}</span><b class="tnum">${x} <small>${un}</small></b></div>`,o=rtWk().filter(x=>x.id!==w.id).slice(0,8);
+  return `<div class="wkpage wkx rtp"><div class="map" id="rtMap">${mapSvg(RT.v,trkDraw(p,RT.v,{s:1.15}),'',rtLab())}<div class="maptop"><button class="iconbtn" data-a="back" aria-label="${L('Back','Orqaga','Назад')}">${ic('chevL')}</button><span class="gpspill">${ic(D.ic)}${D.t()} · ${fmtDT(new Date(w.at))}</span></div>
+    <div class="mapz"><button class="iconbtn" data-a="rtIn" aria-label="${L('Zoom in','Yaqinlashtirish','Приблизить')}">+</button><button class="iconbtn" data-a="rtOut" aria-label="${L('Zoom out','Uzoqlashtirish','Отдалить')}">−</button><button class="iconbtn" data-a="rtAll" aria-label="${L('Show the whole route','Butun yoʻlni koʻrsatish','Показать весь маршрут')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div><span class="satc">${mapAttr(RT.v)}</span></div>
+   <div class="wksheet"><div class="rth"><b class="tnum">${(w.km||0).toFixed(2)} <small>km</small></b><span class="rtse"><span><i style="background:#138A3E"></i>${L('Start','Boshlanish','Старт')}</span><span><i style="background:#111814"></i>${L('Finish','Tugash','Финиш')}</span></span></div>
+    <div class="grid2">${T('clock',L('Time','Vaqt','Время'),mmss(w.t||0),'','#3478F6')}${pc?T('gauge',L('Pace','Surʼat','Темп'),pc,'/km','#E5407A'):T('gauge',L('Avg speed','Oʻrt. tezlik','Ср. скорость'),kmh.toFixed(1),u,'#E5407A')}${w.steps?T('steps',L('Steps','Qadam','Шаги'),nf(w.steps),'','#0E9BB5'):T('up',L('Top speed','Eng yuqori tezlik','Макс. скорость'),(mx*3.6).toFixed(1),u,'#0E9BB5')}${T('flame',L('Calories','Kaloriya','Калории'),nf(w.kcal||0),L('kcal','kkal','ккал'),'#F2652F')}</div>
+    <div class="card pad rtsp"><h2 class="h3">${L('Speed along the route','Yoʻl boʻylab tezlik','Скорость на маршруте')}</h2><svg viewBox="0 0 320 120" width="100%" role="img" aria-label="${L('Speed along the route','Yoʻl boʻylab tezlik','Скорость на маршруте')}">${sg.map((z,i)=>{const bw=320/sg.length,h=Math.max(6,92*z.v/mx);return `<rect x="${(i*bw+2.5).toFixed(1)}" y="${(100-h).toFixed(1)}" width="${(bw-5).toFixed(1)}" height="${h.toFixed(1)}" rx="6" fill="${z.c}"/>`}).join('')}<text x="2" y="117" font-size="12" fill="#56615A">0 km</text><text x="318" y="117" text-anchor="end" font-size="12" fill="#56615A">${(w.km||0).toFixed(1)} km</text></svg>
+     <span class="trl"><span style="--d:${GRN}">${L('fast','tez','быстро')}</span><span style="--d:${BLU}">${L('usual','oʻrtacha','средне')}</span><span style="--d:${RED}">${L('slow','sekin','медленно')}</span></span></span></div>
+    ${o.length?`<h2 class="h2">${L('Other routes','Boshqa yoʻllar','Другие маршруты')}</h2><div class="card">${o.map(wkRow).join('')}</div>`:''}</div></div>`};
+const wkRow=w=>{const m=trkMini(w),t=m?'button':'div';return `<${t} class="li wkr" ${m?`data-a="route" data-v="${esc(String(w.id))}"`:''}><span class="badge-ic bi-green">${ic(wkT(w).ic)}</span><span class="grow"><span class="t">${wkT(w).t()} · ${(w.km||0).toFixed(2)} km</span><span class="d">${fmtDT(new Date(w.at))} · ${Math.max(1,Math.round((w.t||0)/60))} ${L('min','daq','мин')} · ${w.kcal||0} ${L('kcal','kkal','ккал')}</span></span>${m}</${t}>`};
+Object.assign(A,{route:v=>{S.rt=v;RT.v=null;if(S.screen==='route')render(true);else go('route')},rtIn:()=>rtZoom(.8),rtOut:()=>rtZoom(-.8),rtAll:()=>{RT.v=rtFit();rtPaint()}});
+{const P=new Map();let raf=0;const sv=()=>document.querySelector('#rtMap svg.sat'),U=e=>{const r=sv().getBoundingClientRect(),k=Math.max(r.width/390,r.height/430);return[195+(e.clientX-r.left-r.width/2)/k,215+(e.clientY-r.top-r.height/2)/k]};
+ const st=()=>{const a=[...P.values()],n=a.length;return{x:a.reduce((s,p)=>s+p[0],0)/n,y:a.reduce((s,p)=>s+p[1],0)/n,d:n>1?Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]):0}};
+ const draw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;rtPaint()})};
+ document.addEventListener('pointerdown',e=>{if(S.screen!=='route'||!e.target.closest('#rtMap svg.sat'))return;P.set(e.pointerId,U(e))});
+ document.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;if(!sv()||!RT.v){P.clear();return}const a=st();P.set(e.pointerId,U(e));const b=st(),v=RT.v,s=256*2**v.z;v.x-=(b.x-a.x)/s;v.y-=(b.y-a.y)/s;
+   if(a.d>10&&b.d>10){const z=Math.max(10,Math.min(mapMax()+.8,v.z+Math.log2(b.d/a.d))),n=256*2**z;v.x+=(b.x-195)*(1/s-1/n);v.y+=(b.y-215)*(1/s-1/n);v.z=z}draw()});
+ ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>P.delete(e.pointerId)));
+ document.addEventListener('wheel',e=>{if(S.screen!=='route'||!e.target.closest||!e.target.closest('#rtMap svg.sat'))return;e.preventDefault();const [x,y]=U(e);rtZoom(Math.max(-.5,Math.min(.5,-e.deltaY/300)),x,y)},{passive:false})}
 
 /* live workout: speed every 5 s, green when faster than the average so far, red when slower */
 const WL={s:[],d:0,n:0,t:0};
