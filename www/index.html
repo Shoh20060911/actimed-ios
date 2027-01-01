@@ -3872,7 +3872,7 @@ button.hero.xh{cursor:pointer}.xh>*:not(.krp){position:relative}.xh .gnum{font-s
 .trk.none{aspect-ratio:340/150;min-height:150px;cursor:default}.trk.none .trt{display:grid}.trk.none .trt b{font-size:1.05em;letter-spacing:-.01em;white-space:normal}.mcard .trk{margin-top:2px}.trkp .trk{margin:0;border-radius:26px}
 .trl{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.85em}.trl span::before{content:"";display:inline-block;width:14px;height:5px;border-radius:3px;background:var(--d);margin-right:6px;vertical-align:2px}
 .trkm{width:80px;height:64px;flex:none;border-radius:14px}button.wkr{width:100%;border-left:0;border-right:0;border-top:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.wkr .t,.wkr .d{display:block}
-.wkx,.wkx .map{background:#CBD6BF}.wkx .map{height:290px;position:relative}.wkx .map .satc{left:auto;right:12px;top:auto;bottom:30px}
+.wkx{background:var(--bg)}.wkx .map{background:#CBD6BF}.wkx .map{height:290px;position:relative}.wkx .map .satc{left:auto;right:12px;top:auto;bottom:30px}
 .wkx .wksheet{position:relative}.rtp .map{height:min(54vh,460px)}.rtp .map .sat{touch-action:none;cursor:grab;position:absolute;inset:0}.rtp .map .sat:active{cursor:grabbing}.rtp .gpspill .ico{width:17px;height:17px}
 .mapz{position:absolute;right:12px;bottom:52px;display:grid;gap:8px}.wkx .mapz .iconbtn{width:44px;height:44px;font-size:24px;font-weight:600;line-height:1;background:rgba(255,255,255,.92)!important;color:#142019}
 .rth{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}.rth>b{font-size:2.5em;letter-spacing:-.04em;line-height:1.1}.rth small{font-size:.45em;letter-spacing:0}.rtse{display:flex;gap:12px;font-size:.88em}.rtse i{display:inline-block;width:13px;height:13px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(20,32,25,.3);border-radius:50%;margin-right:5px;vertical-align:-1px}.rtsp{display:grid;gap:10px}
@@ -3880,6 +3880,12 @@ button.hero.xh{cursor:pointer}.xh>*:not(.krp){position:relative}.xh .gnum{font-s
 .app.dark:not(.nodarkf) :is(.mcard .trk,.trkp .trk,.trkm,.rtsp svg rect,.rtse i,.trl span::before){filter:invert(1) hue-rotate(180deg)}
 .app.dark .trt{background:rgba(16,24,19,.78);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}.app.dark .trt small{color:#D5E0D8}
 .app.fs-xl .trt{flex-wrap:wrap}.app.fs-xl .trk{aspect-ratio:1}.app.fs-xl .trk.none{aspect-ratio:auto;height:230px}
+/* workout panel: the satellite map is its background, the numbers stay on top */
+.wkx .wkm{height:auto;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;border-radius:0 0 32px 32px;overflow:hidden;isolation:isolate;box-shadow:0 18px 32px -22px rgba(10,26,16,.8)}
+.wkm>.sat{position:absolute;inset:0;z-index:-1}.wkx .wkm .satc{top:64px;bottom:auto;right:16px}
+.wkov{padding:110px 20px 20px;margin-top:210px;background:linear-gradient(180deg,transparent,rgba(6,16,10,.52) 84px,rgba(6,16,10,.66));pointer-events:none}
+.wkov .h2{font-size:1.45em;color:#fff}.wkov b,.wkov .h2,.wkov small,.wkov .lab,.wkov .xleg{text-shadow:0 1px 3px rgba(0,0,0,.55)}.wkov .wkbig small,.wkov .xleg{opacity:1}.wkov .lab{color:#fff;opacity:1}.wkov .wkon:not(.on){background:rgba(255,255,255,.9);color:#142019}
+.wkx .wkm+.wksheet{margin-top:0;border-radius:0;padding-top:18px}.app:is(.fs-l,.fs-xl) .wkm{min-height:640px}
 .scroll{overflow-anchor:none}
 </style>
 <style id="app-mode">
@@ -3899,7 +3905,7 @@ html,body{margin:0!important;padding:0!important;height:100%;overflow:hidden;bac
    Overrides the prototype screens with versions that only show what the person entered or the phone measured. */
 (function(){
 const V2=ACTIMED_V2,{LS,dayKey,PED}=V2,NAT=()=>window.ActimedNative||null,CAP=window.Capacitor;
-const VERSION='1.8.0',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
+const VERSION='1.8.1',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
 const el=id=>document.getElementById(id),val=id=>(el(id)?el(id).value:'').trim();
 const num=(v,a,b)=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=a&&n<=b?n:null};
 const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -4595,9 +4601,10 @@ const _wkStop4=A.wkStop;A.wkStop=function(){const t=(V2.GEO.trk||[]).slice(),n=(
 const _wipe4=wipe;wipe=function(){_wipe4();TRK={};LS.set('geo',{})};
 
 /* live workout map: follows the person, never a black panel */
-function liveView(){const W=390,H=320,t=V2.GEO.trk||[],l=V2.GEO.last&&V2.GEO.last.c,lw=rtWk()[0],e=lw&&TRK[lw.id],at=l?[l.latitude,l.longitude]:e?e[e.length-1]:null;
-  if(t.length>1){const v=mapFit(t,W,H,[92,50,54,50]);return[v,trkDraw(t.map(p=>[p[0],p[1],(p[2]||0)/1000]),v,{live:1})]}
-  const c=at||CITY,z=at?Math.min(16.5,mapMax()-.5):13.2,v={x:wX(c[1]),y:wY(c[0])-16/(256*2**z),z,W,H};return[v,l?mapDot([W/2,H/2+16],1,1):'']}
+/* the numbers lie over the lower part of the same map, so the route is fitted above them */
+function liveView(){const W=390,xl=S.fs==='xl'||S.fs==='l',H=xl?640:560,B=xl?370:310,t=V2.GEO.trk||[],l=V2.GEO.last&&V2.GEO.last.c,lw=rtWk()[0],e=lw&&TRK[lw.id],at=l?[l.latitude,l.longitude]:e?e[e.length-1]:null;
+  if(t.length>1){const v=mapFit(t,W,H,[92,56,B,56]);return[v,trkDraw(t.map(p=>[p[0],p[1],(p[2]||0)/1000]),v,{live:1})]}
+  const c=at||CITY,z=at?Math.min(16.5,mapMax()-.5):13.2,v={x:wX(c[1]),y:wY(c[0])+(H/2-(H-B+72)/2)/(256*2**z),z,W,H};return[v,l?mapDot([W/2,(H-B+72)/2],1,1):'']}
 mapSVG=function(){const [v,r]=liveView();return mapSvg(v,r,'route',rtLab())+`<span class="satc">${mapAttr(v)}</span>`};
 setInterval(()=>{if(S.screen!=='workout'||!S.wk.on)return;const s=document.querySelector('.wkx .map svg.sat');if(s)mapPaint(s,...liveView())},2000);
 
@@ -4641,12 +4648,12 @@ function wkLive(){const R=S.wk,w=WK[R.type]||WK.walk;
   return `<span class="between"><span class="lab">${L('Your last results, km','Oxirgi natijalaringiz, km','Последние результаты, км')}</span>${q==null?'':trP({up:q>0,z:!q,t:`${q>0?'+':''}${q}%`,c:q>=0?'#A6E36B':'#FF8B8B',n:''})}</span>${xb(Array.from({length:7},(_,i)=>{const x=l[i-(7-l.length)];return x?{v:+(x.km||0).toFixed(2),label:`${new Date(x.at).getDate()}.${String(new Date(x.at).getMonth()+1).padStart(2,'0')}`}:{v:0}}),{col:w.col,col2:'#fff',h:104,dark:1,done:1})}${l.length?'':`<span class="meta">${L('Your first result will be drawn here.','Birinchi natijangiz shu yerda chiziladi.','Здесь появится ваш первый результат.')}</span>`}`}
 SC.workout=()=>{const R=S.wk,w=WK[R.type]||WK.walk,bike=R.type==='bike',T=(i,t,id,u,c)=>`<div class="wtile kr" style="${krv(c)}">${krp(i,c)}<span class="mt">${ic(i)}${t}</span><b class="tnum"><span id="${id}">${wkVal(id)}</span> <small>${u}</small></b></div>`;
   const kmh=L('km/h','km/soat','км/ч');
-  return `<div class="wkpage wkx"><div class="map">${mapSVG()}<div class="maptop"><button class="iconbtn" data-a="wkBack" aria-label="${L('Back','Orqaga','Назад')}">${ic('chevL')}</button><span class="gpspill"><i class="${R.on?'on':''}"></i>${gpsTxt()}</span></div></div>
-   <div class="wksheet"><div class="hero xh wkh" style="--w:${w.col}">${krp(w.ic,w.col)}<div class="between"><h1 class="h2">${w.t()}</h1><span class="wkon ${R.on?'on':''}">${R.on?L('Live','Jonli','Идёт'):R.t?L('Paused','Pauza','Пауза'):L('Ready','Tayyor','Готово')}</span></div>
-     <div class="wkbig"><span><b class="tnum" id="wDist">${wkVal('wDist')}</b><small>km</small></span><span><b class="tnum" id="wTime">${wkVal('wTime')}</b><small>${L('time','vaqt','время')}</small></span></div><div id="wkLive">${wkLive()}</div></div>
+  return `<div class="wkpage wkx"><div class="map wkm">${mapSVG()}<div class="maptop"><button class="iconbtn" data-a="wkBack" aria-label="${L('Back','Orqaga','Назад')}">${ic('chevL')}</button><span class="gpspill"><i class="${R.on?'on':''}"></i>${gpsTxt()}</span></div><div class="wkov"><div class="between"><h1 class="h2">${w.t()}</h1><span class="wkon ${R.on?'on':''}">${R.on?L('Live','Jonli','Идёт'):R.t?L('Paused','Pauza','Пауза'):L('Ready','Tayyor','Готово')}</span></div>
+     <div class="wkbig"><span><b class="tnum" id="wDist">${wkVal('wDist')}</b><small>km</small></span><span><b class="tnum" id="wTime">${wkVal('wTime')}</b><small>${L('time','vaqt','время')}</small></span></div><div id="wkLive">${wkLive()}</div></div></div>
+   <div class="wksheet">
+    ${R.on?`<div class="grid2"><button class="btn s lg pillbtn" data-a="wkPause">${L('Pause','Pauza','Пауза')}</button><button class="btn d lg pillbtn" data-a="wkStop">${L('Finish','Tugatish','Завершить')}</button></div>`:`<button class="btn ok lg block pillbtn" data-a="wkStart">${R.t?L('Resume','Davom ettirish','Продолжить'):R.type==='marathon'?L('Start the marathon','Marafonni boshlash','Начать марафон'):L('Start','Boshlash','Начать')}</button>${R.t?`<button class="btn g block pillbtn" data-a="wkStop">${L('Finish and save','Tugatib saqlash','Завершить и сохранить')}</button>`:''}`}
     <div class="grid2">${bike?T('gauge',L('Speed','Tezlik','Скорость'),'wSpd2',kmh,'#E5407A')+T('wave',L('Avg speed','Oʻrt. tezlik','Ср. скорость'),'wSpd',kmh,'#0E9BB5'):T('steps',L('Steps','Qadam','Шаги'),'wSteps','','#3478F6')+T('gauge',L('Pace','Surʼat','Темп'),'wPace','/km','#E5407A')}${T('flame',L('Calories','Kaloriya','Калории'),'wKcal',L('kcal','kkal','ккал'),'#F2652F')}${T('up',L('Elevation','Koʻtarilish','Подъём'),'wEl','m','#8A55E0')}</div>
     ${wkCoinStrip()}
-    ${R.on?`<div class="grid2"><button class="btn s lg pillbtn" data-a="wkPause">${L('Pause','Pauza','Пауза')}</button><button class="btn d lg pillbtn" data-a="wkStop">${L('Finish','Tugatish','Завершить')}</button></div>`:`<button class="btn ok lg block pillbtn" data-a="wkStart">${R.t?L('Resume','Davom ettirish','Продолжить'):R.type==='marathon'?L('Start the marathon','Marafonni boshlash','Начать марафон'):L('Start','Boshlash','Начать')}</button>${R.t?`<button class="btn g block pillbtn" data-a="wkStop">${L('Finish and save','Tugatib saqlash','Завершить и сохранить')}</button>`:''}`}
     ${wkSensorNote()}</div></div>`};
 
 /* ================= liquid tab bar ================= */
