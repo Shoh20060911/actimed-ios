@@ -3886,12 +3886,14 @@ button.hero.xh{cursor:pointer}.xh>*:not(.krp){position:relative}.xh .gnum{font-s
 .wkov{padding:110px 20px 20px;margin-top:210px;background:linear-gradient(180deg,transparent,rgba(6,16,10,.52) 84px,rgba(6,16,10,.66));pointer-events:none}
 .wkov .h2{font-size:1.45em;color:#fff}.wkov b,.wkov .h2,.wkov small,.wkov .lab,.wkov .xleg{text-shadow:0 1px 3px rgba(0,0,0,.55)}.wkov .wkbig small,.wkov .xleg{opacity:1}.wkov .lab{color:#fff;opacity:1}.wkov .wkon:not(.on){background:rgba(255,255,255,.9);color:#142019}
 .wkx .wkm+.wksheet{margin-top:0;border-radius:0;padding-top:18px}.app:is(.fs-l,.fs-xl) .wkm{min-height:640px}
-/* route panel: same look as the workout panel */
-.trk{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:auto;min-height:350px;color:#fff;isolation:isolate}.trk.sh{min-height:250px}.trk>.sat{z-index:-1}.trk.none{aspect-ratio:auto;min-height:190px}
-.app:is(.fs-l,.fs-xl) .trk{min-height:430px;aspect-ratio:auto}.app:is(.fs-l,.fs-xl) .trk.sh{min-height:330px}.app:is(.fs-l,.fs-xl) .trk.none{min-height:230px;height:auto}
-.trk .wkov{display:block;margin:0;padding:56px 16px 14px;background:linear-gradient(180deg,transparent,rgba(6,16,10,.55) 50px,rgba(6,16,10,.72))}.trk .wkbig{margin:0}.trk .wkbig b{font-size:2.7em}.trk .wkbig span+span b{font-size:1.7em}
+/* route panel: same look as the workout panel, but low */
+.trk{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:auto;min-height:208px;color:#fff;isolation:isolate}.trk>.sat{z-index:-1}.trk.none{aspect-ratio:auto;min-height:150px}
+.app:is(.fs-l,.fs-xl) .trk{min-height:270px;aspect-ratio:auto}.app:is(.fs-l,.fs-xl) .trk.none{min-height:190px;height:auto}
+.trk .wkov{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2px 12px;margin:0;padding:34px 14px 11px;background:linear-gradient(180deg,transparent,rgba(6,16,10,.58) 34px,rgba(6,16,10,.74))}.trk.none .wkov{display:block}
+.app:is(.fs-l,.fs-xl) .trk .wkov{flex-direction:column;align-items:flex-start}.app:is(.fs-l,.fs-xl) .trm{text-align:left!important}
+.trn b{font-size:2.2em;line-height:1;letter-spacing:-.045em}.trm{text-align:right}.trm b,.trm small{display:block;line-height:1.3}.trm b{font-size:1em}.trm small{font-size:.82em}
 .mapn{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 13px 6px 9px;border-radius:999px;font-weight:650;color:#142019;background:rgba(255,255,255,.88)}.mapn .ico{width:19px;height:19px}
-.trk .mapd{display:block;margin:5px 0 0;font-size:.9em}.trs{display:block;width:100%;height:auto;margin:10px 0 8px}.trk .satc{left:auto;right:12px;top:50px}.trh{display:block;font-size:1.15em;margin-bottom:3px}.trk.none small{display:block;line-height:1.4}
+.trk .satc{left:auto;right:52px;top:20px}.trh{display:block;font-size:1.15em;margin-bottom:3px}.trk.none small{display:block;line-height:1.4}
 .scroll{overflow-anchor:none}
 </style>
 <style id="app-mode">
@@ -3911,7 +3913,7 @@ html,body{margin:0!important;padding:0!important;height:100%;overflow:hidden;bac
    Overrides the prototype screens with versions that only show what the person entered or the phone measured. */
 (function(){
 const V2=ACTIMED_V2,{LS,dayKey,PED}=V2,NAT=()=>window.ActimedNative||null,CAP=window.Capacitor;
-const VERSION='1.8.3',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
+const VERSION='1.8.4',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
 const el=id=>document.getElementById(id),val=id=>(el(id)?el(id).value:'').trim();
 const num=(v,a,b)=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=a&&n<=b?n:null};
 const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -4550,7 +4552,7 @@ function heroSteps(){const st=todaySteps(),g=GOAL.steps,p=Math.min(1,st/g),c=2*M
    <span class="between" style="margin:8px 0 12px"><span><b class="gnum tnum" data-live="steps">${nf(st)}</b><span class="meta" style="display:block;margin-top:5px">${st>=g?L('Goal reached','Maqsad bajarildi','Цель достигнута'):L(`${nf(g-st)} to your goal of ${nf(g)}`,`${nf(g)} maqsadgacha ${nf(g-st)} qoldi`,`До цели ${nf(g)} осталось ${nf(g-st)}`)}</span></span>
    <span class="hring"><svg viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="hrg"><stop offset="0" stop-color="#6FB04C"/><stop offset="1" stop-color="#D4F59A"/></linearGradient></defs><circle cx="40" cy="40" r="33" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="9"/><circle cx="40" cy="40" r="33" fill="none" stroke="url(#hrg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${p*c} ${c}" transform="rotate(-90 40 40)"/></svg><b class="tnum">${Math.round(st/g*100)}%</b></span></span>
    ${xb(metSeries('steps','week'),{col:'#5A9E43',col2:'#C9F089',goal:g,h:104,dark:1,aria:L('Steps, 7 days','Qadamlar, 7 kun','Шаги, 7 дней')})}
-   ${trkBox('steps','',1)}
+   ${trkBox('steps')}
    <span class="hk3x">${k('pin','#4FC3DC',fmtV('dist',metNow('dist')||0),L('km','km','км'))}${k('flame','#FF9A5C',nf(BURNED),L('kcal','kkal','ккал'))}${k('zap','#FFD15C',metNow('act')||0,L('min','daqiqa','мин'))}</span>
    ${PED.src==='none'?`<span class="meta" style="display:block;margin-top:10px">${NAT()?L('This phone has no step sensor.','Bu telefonda qadam sensori topilmadi.','На телефоне нет датчика шагов.'):L('Steps are counted by your phone while the app is open.','Qadamlarni telefoningiz ilova ochiq turganda sanaydi.','Шаги считает телефон, пока приложение открыто.')}</span>`:''}</button>`}
 const gaugeX=(p,c,i,v,l,to)=>`<button class="gx kr" style="${krv(c)}" data-a="${to[0]}" data-v="${to[1]}">${krp(i,c)}${gauge(p,c,i,v,l)}</button>`;
@@ -4599,12 +4601,12 @@ const rtWk=()=>[...(S.workouts||[])].filter(w=>(TRK[w.id]||[]).length>1).sort((a
 const lastTrk=k=>{const a=rtWk(),t=k==='steps'?['walk','hike']:['run','marathon'];return a.find(w=>t.includes(w.type))||a.find(w=>k!=='steps'||w.type!=='bike')};
 const trkMini=w=>{const p=TRK[w.id];return p&&p.length>1?mapSvg(mapFit(p,80,64,[10,10,10,10]),trkDraw(p,mapFit(p,80,64,[10,10,10,10]),{s:.5}),'trkm'):''};
 const mmss=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`,paceOf=w=>(w.km||0)>=.05&&w.t&&w.type!=='bike'?mmss(Math.round(w.t/w.km)):'';
-/* the map is the panel's background, the numbers and the speed bars stay on top of it; short = home page */
-function trkBox(k,tag,short){const w=lastTrk(k),T=tag||'span',big=S.fs==='xl'||S.fs==='l',W=340;
-  if(!w){const l=V2.GEO.last&&V2.GEO.last.c,c=l?[l.latitude,l.longitude]:CITY;return `<span class="trk none">${mapSvg({x:wX(c[1]),y:wY(c[0]),z:13.2,W,H:190},'')}<span class="wkov"><b class="trh">${L('Your route map','Yoʻlingiz xaritasi','Карта маршрута')}</b><small>${L('Start a walk or a run, and your route appears here.','Yurish yoki yugurishni boshlang, yoʻlingiz shu yerda chiziladi.','Начните прогулку или пробежку, и маршрут появится здесь.')}</small></span></span>`}
-  const H=short?(big?330:250):big?430:350,p=TRK[w.id],v=mapFit(p,W,H,[62,46,short?(big?150:104):big?252:200,46]),pc=paceOf(w),D=wkT(w),sg=trkSeg(p),mx=Math.max(.1,...sg.map(z=>z.v)),bw=308/sg.length;
-  return `<${T} class="trk${short?' sh':''}" data-a="route" data-v="${esc(String(w.id))}">${mapSvg(v,trkDraw(p,v),'',rtLab())}<span class="mapn">${ic(D.ic)}${D.t()}</span><span class="tro">${ic('chevR')}</span><span class="satc">${mapAttr(v)}</span>
-   <span class="wkov"><span class="wkbig"><span><b class="tnum">${(w.km||0).toFixed(2)}</b><small>km</small></span><span><b class="tnum">${mmss(w.t||0)}</b><small>${L('time','vaqt','время')}</small></span></span><small class="mapd tnum">${fmtDT(new Date(w.at))}${pc?` · ${pc} /km`:''}</small>${short?'':`<svg class="trs" viewBox="0 0 308 52" aria-hidden="true">${sg.map((z,i)=>{const h=Math.max(5,50*z.v/mx);return `<rect x="${(i*bw+2).toFixed(1)}" y="${(52-h).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${z.c}"/>`}).join('')}</svg><span class="trl"><span style="--d:${GRN}">${L('fast','tez','быстро')}</span><span style="--d:${BLU}">${L('usual','oʻrtacha','средне')}</span><span style="--d:${RED}">${L('slow','sekin','медленно')}</span></span>`}</span></${T}>`}
+/* the map is the panel's background, the numbers stay on top of it; the speed bars are on the route's own page */
+function trkBox(k,tag){const w=lastTrk(k),T=tag||'span',big=S.fs==='xl'||S.fs==='l',W=340;
+  if(!w){const l=V2.GEO.last&&V2.GEO.last.c,c=l?[l.latitude,l.longitude]:CITY;return `<span class="trk none">${mapSvg({x:wX(c[1]),y:wY(c[0]),z:13.2,W,H:150},'')}<span class="wkov"><b class="trh">${L('Your route map','Yoʻlingiz xaritasi','Карта маршрута')}</b><small>${L('Start a walk or a run, and your route appears here.','Yurish yoki yugurishni boshlang, yoʻlingiz shu yerda chiziladi.','Начните прогулку или пробежку, и маршрут появится здесь.')}</small></span></span>`}
+  const H=big?270:208,p=TRK[w.id],v=mapFit(p,W,H,[56,46,big?104:72,46]),pc=paceOf(w),D=wkT(w);
+  return `<${T} class="trk" data-a="route" data-v="${esc(String(w.id))}">${mapSvg(v,trkDraw(p,v,{s:.85}),'',rtLab())}<span class="mapn">${ic(D.ic)}${D.t()}</span><span class="tro">${ic('chevR')}</span><span class="satc">${mapAttr(v)}</span>
+   <span class="wkov"><span class="trn"><b class="tnum">${(w.km||0).toFixed(2)}</b> <small>km</small></span><span class="trm tnum"><b>${mmss(w.t||0)}${pc?` · ${pc} /km`:''}</b><small>${fmtDT(new Date(w.at))}</small></span></span></${T}>`}
 const _wkStop4=A.wkStop;A.wkStop=function(){const t=(V2.GEO.trk||[]).slice(),n=(S.workouts||[]).length;_wkStop4();const w=S.workouts[S.workouts.length-1];
   if(t.length>2&&w&&S.workouts.length>n){TRK[w.id]=trkPack(t);const ids=new Set(S.workouts.slice(-120).map(x=>x.id));TRK=Object.fromEntries(Object.entries(TRK).filter(([i])=>ids.has(i)));LS.set('geo',TRK);render()}};
 const _wipe4=wipe;wipe=function(){_wipe4();TRK={};LS.set('geo',{})};
