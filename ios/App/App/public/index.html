@@ -3886,17 +3886,12 @@ button.hero.xh{cursor:pointer}.xh>*:not(.krp){position:relative}.xh .gnum{font-s
 .wkov{padding:110px 20px 20px;margin-top:210px;background:linear-gradient(180deg,transparent,rgba(6,16,10,.52) 84px,rgba(6,16,10,.66));pointer-events:none}
 .wkov .h2{font-size:1.45em;color:#fff}.wkov b,.wkov .h2,.wkov small,.wkov .lab,.wkov .xleg{text-shadow:0 1px 3px rgba(0,0,0,.55)}.wkov .wkbig small,.wkov .xleg{opacity:1}.wkov .lab{color:#fff;opacity:1}.wkov .wkon:not(.on){background:rgba(255,255,255,.9);color:#142019}
 .wkx .wkm+.wksheet{margin-top:0;border-radius:0;padding-top:18px}.app:is(.fs-l,.fs-xl) .wkm{min-height:640px}
-/* walking and running panels over the map */
-.mapc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:352px;border-radius:26px;overflow:hidden;isolation:isolate;color:#fff;background:#CBD6BF;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 12px 24px -12px rgba(10,30,18,.55);min-width:0}
-.mapc>.sat{position:absolute;inset:0;z-index:-1}.mapo{position:absolute;inset:0;z-index:1;border:0;background:none;padding:0;cursor:pointer;border-radius:inherit}.mapo:focus-visible{outline:3px solid #fff;outline-offset:-5px}
-.mapt{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.mapn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px 7px 9px;border-radius:999px;font-weight:650;color:#142019;background:rgba(255,255,255,.88)}.mapn .ico{width:20px;height:20px}
-.maps{position:relative;z-index:2;min-height:44px;padding:0 18px;border:0;border-radius:999px;font:inherit;font-weight:650;color:#fff;cursor:pointer;background:linear-gradient(180deg,#5DB352,#3B8A36);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -6px rgba(0,0,0,.6)}
-.mapc .wkov{margin:0;padding:64px 16px 14px;background:linear-gradient(180deg,transparent,rgba(6,16,10,.55) 54px,rgba(6,16,10,.7))}.mapk b{font-size:2.5em;letter-spacing:-.045em;line-height:1}.mapd{display:block;margin:4px 0 6px;font-size:.88em}
-.mapc .trp{background:rgba(255,255,255,.92)}
-.mapc.sm{min-height:186px;border-radius:20px}.mapc.sm .mapt{left:8px;right:8px;top:8px}.mapc.sm .mapn{font-size:.84em;padding:5px 11px 5px 7px}.mapc.sm .mapn .ico{width:17px;height:17px}.mapc.sm .wkov{padding:44px 12px 11px}.mapc.sm .mapk b{font-size:1.65em}.mapc.sm .mapd{margin:2px 0 0;font-size:.76em}.mapc.sm .trp{padding:3px 7px;font-size:.66em}.mapc.sm .between{flex-wrap:wrap;gap:4px}
-.app:is(.fs-l,.fs-xl) .mapc{min-height:400px}.app:is(.fs-l,.fs-xl) .mapc.sm{min-height:230px}
-.app .mapc.no:not(.sm){min-height:210px}
-.app.dark:not(.nodarkf) .mapc{filter:invert(1) hue-rotate(180deg)}
+/* route panel: same look as the workout panel */
+.trk{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:auto;min-height:350px;color:#fff;isolation:isolate}.trk.sh{min-height:250px}.trk>.sat{z-index:-1}.trk.none{aspect-ratio:auto;min-height:190px}
+.app:is(.fs-l,.fs-xl) .trk{min-height:430px;aspect-ratio:auto}.app:is(.fs-l,.fs-xl) .trk.sh{min-height:330px}.app:is(.fs-l,.fs-xl) .trk.none{min-height:230px;height:auto}
+.trk .wkov{display:block;margin:0;padding:56px 16px 14px;background:linear-gradient(180deg,transparent,rgba(6,16,10,.55) 50px,rgba(6,16,10,.72))}.trk .wkbig{margin:0}.trk .wkbig b{font-size:2.7em}.trk .wkbig span+span b{font-size:1.7em}
+.mapn{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 13px 6px 9px;border-radius:999px;font-weight:650;color:#142019;background:rgba(255,255,255,.88)}.mapn .ico{width:19px;height:19px}
+.trk .mapd{display:block;margin:5px 0 0;font-size:.9em}.trs{display:block;width:100%;height:auto;margin:10px 0 8px}.trk .satc{left:auto;right:12px;top:50px}.trh{display:block;font-size:1.15em;margin-bottom:3px}.trk.none small{display:block;line-height:1.4}
 .scroll{overflow-anchor:none}
 </style>
 <style id="app-mode">
@@ -3916,7 +3911,7 @@ html,body{margin:0!important;padding:0!important;height:100%;overflow:hidden;bac
    Overrides the prototype screens with versions that only show what the person entered or the phone measured. */
 (function(){
 const V2=ACTIMED_V2,{LS,dayKey,PED}=V2,NAT=()=>window.ActimedNative||null,CAP=window.Capacitor;
-const VERSION='1.8.2',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
+const VERSION='1.8.3',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
 const el=id=>document.getElementById(id),val=id=>(el(id)?el(id).value:'').trim();
 const num=(v,a,b)=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=a&&n<=b?n:null};
 const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -4276,7 +4271,7 @@ SC.home=()=>{const nm=nextMed(),st=todaySteps(),g=GOAL.steps,av=myAvatar(42),til
   ${heroSteps()}
   ${nm?`<div class="card stack kr" style="${krv('#8A55E0')}">${krp(nm.type==='inj'?'syringe':'pill','#8A55E0')}<div class="between"><h2 class="h2">${nm.status==='due'?L('Medicine now','Dori vaqti keldi','Пора принять лекарство'):L('Next medicine','Keyingi dori','Следующее лекарство')}</h2>${nm.status==='due'?`<span class="pill warn">${ic('clock')}${L('Now','Hozir','Сейчас')}</span>`:''}</div><div class="medcard"><span class="objtile">${medArt(nm)}</span><div class="grow" style="flex:1"><div style="font-size:1.15em;font-weight:650">${esc(nm.name)} · ${esc(nm.dose)}</div><div class="small">${[tm(nm.snz||nm.time),esc(instrTxt(nm.instr))].filter(Boolean).join(' · ')}</div></div></div>${nm.status==='due'?`<div class="rowbtns"><button class="btn ok pillbtn" data-a="takeMed" data-v="${nm.id}">${ic('check')}${L('Taken','Qabul qildim','Принял')}</button><button class="btn g pillbtn" data-a="openReminder" data-v="${nm.id}">${L('Later','Keyinroq','Позже')}</button></div>`:''}</div>`
    :!S.meds.length?`<button class="bandban medban" data-go="addmed"><span><b>${L('Add a medicine or injection','Dori yoki ukol qoʻshing','Добавьте лекарство или укол')}</b><span>${L('AI will call you on time','AI oʻz vaqtida qoʻngʻiroq qiladi','ИИ позвонит вовремя')} ›</span></span><span class="bandart">${objArt('pill',64)}</span></button>`:''}
-  <div class="card stack"><div class="between"><h2 class="h2">${L('Today','Kunlik holat','Сегодня')}</h2><button class="link" data-a="tab" data-v="health">${L('More','Batafsil','Подробнее')} ›</button></div><div class="gauges">${homeGauges()}</div><div class="grid2">${mapCard('walk',1)}${mapCard('run',1)}${mtileX('water')}${mtileX('weight')}</div><button class="btn s block pillbtn" data-a="waterP">${ic('water')}${L('I drank a glass of water','Bir stakan suv ichdim','Выпил стакан воды')}</button></div>
+  <div class="card stack"><div class="between"><h2 class="h2">${L('Today','Kunlik holat','Сегодня')}</h2><button class="link" data-a="tab" data-v="health">${L('More','Batafsil','Подробнее')} ›</button></div><div class="gauges">${homeGauges()}</div><div class="grid2">${mtileX('water')}${mtileX('weight')}</div><button class="btn s block pillbtn" data-a="waterP">${ic('water')}${L('I drank a glass of water','Bir stakan suv ichdim','Выпил стакан воды')}</button></div>
   ${prodRail()}
   <div class="card stack kr" style="${krv('#F5A524')}">${krp('spark','#F5A524')}<h2 class="h2">${ic('spark','','color:#F5A524;vertical-align:-3px')} ${L('Daily summary','Kunlik xulosa','Итог дня')}</h2>${aiDailyHTML()}</div>
   <button class="kcalban" data-a="tab" data-v="kcal"><span class="kt"><b>${L('Measure your calories','Kaloriyangizni oʻlchang','Измерьте калории')}</b><span>${L('Take a photo of your meal or enter it by hand.','Ovqatingizni suratga oling yoki qoʻlda kiriting.','Сфотографируйте еду или введите вручную.')}</span><span class="kgo">${L('Open','Ochish','Открыть')} ›</span></span><span class="kart">${scanArt()}</span></button>
@@ -4290,7 +4285,7 @@ SC.health=()=>{const ws=[...(S.workouts||[])].sort((a,b)=>b.at-a.at).slice(0,5);
   <div class="between"><h2 class="h2">${L('Workouts','Mashgʻulotlar','Тренировки')}</h2><span class="small">${L('Swipe','Suring','Листайте')} ›</span></div>
   <div class="wkrow">${Object.entries(WK).map(([k,w])=>`<button class="wkcard wkp" data-a="workout" data-v="${k}"><span class="wksc">${wkScene(k)}</span><span class="wki">${ic(w.ic)}</span><b>${w.t()}</b><small>${L('Tap to start','Boshlash','Начать')}</small></button>`).join('')}</div>
   ${wkWeek()}${ws.length?`<div class="card">${ws.map(wkRow).join('')}</div>`:''}
-  ${[['act',L('Activity','Faollik','Активность')],['body',L('Food and body','Ovqat va tana','Питание и тело')]].map(([g,t])=>`<h2 class="h2" style="margin-top:6px">${t}</h2>${g==='act'?mapCard('walk')+mapCard('run'):''}${Object.entries(MET).filter(([,m])=>m.grp===g).map(([k])=>mcardX(k)).join('')}`).join('')}</div>`};
+  ${[['act',L('Activity','Faollik','Активность')],['body',L('Food and body','Ovqat va tana','Питание и тело')]].map(([g,t])=>`<h2 class="h2" style="margin-top:6px">${t}</h2>${Object.entries(MET).filter(([,m])=>m.grp===g).map(([k])=>mcardX(k)).join('')}`).join('')}</div>`};
 /* weight has gaps between days, so its line joins the days that exist */
 spark=function(k){const m=MET[k],pts=metSeries(k,k==='weight'?'month':'week').filter(p=>k!=='weight'||p.v!=null),v=pts.map(p=>p.v).filter(x=>x!=null),W=86,H=34;if(!v.length||!Math.max(...v)||m.kind!=='bar'&&v.length<2)return '';const lo=Math.min(...v),hi=Math.max(...v);
  if(m.kind==='bar')return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${pts.map((p,i)=>p.v==null?'':`<rect x="${i*(W/7)+3}" y="${H-2-(H-6)*(p.v/hi)}" width="${W/7-6}" height="${Math.max(2,(H-6)*(p.v/hi))}" rx="2.5" fill="${m.col}" opacity="${i===pts.length-1?1:.35}"/>`).join('')}</svg>`;
@@ -4555,7 +4550,7 @@ function heroSteps(){const st=todaySteps(),g=GOAL.steps,p=Math.min(1,st/g),c=2*M
    <span class="between" style="margin:8px 0 12px"><span><b class="gnum tnum" data-live="steps">${nf(st)}</b><span class="meta" style="display:block;margin-top:5px">${st>=g?L('Goal reached','Maqsad bajarildi','Цель достигнута'):L(`${nf(g-st)} to your goal of ${nf(g)}`,`${nf(g)} maqsadgacha ${nf(g-st)} qoldi`,`До цели ${nf(g)} осталось ${nf(g-st)}`)}</span></span>
    <span class="hring"><svg viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="hrg"><stop offset="0" stop-color="#6FB04C"/><stop offset="1" stop-color="#D4F59A"/></linearGradient></defs><circle cx="40" cy="40" r="33" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="9"/><circle cx="40" cy="40" r="33" fill="none" stroke="url(#hrg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${p*c} ${c}" transform="rotate(-90 40 40)"/></svg><b class="tnum">${Math.round(st/g*100)}%</b></span></span>
    ${xb(metSeries('steps','week'),{col:'#5A9E43',col2:'#C9F089',goal:g,h:104,dark:1,aria:L('Steps, 7 days','Qadamlar, 7 kun','Шаги, 7 дней')})}
-   ${trkBox('steps')}
+   ${trkBox('steps','',1)}
    <span class="hk3x">${k('pin','#4FC3DC',fmtV('dist',metNow('dist')||0),L('km','km','км'))}${k('flame','#FF9A5C',nf(BURNED),L('kcal','kkal','ккал'))}${k('zap','#FFD15C',metNow('act')||0,L('min','daqiqa','мин'))}</span>
    ${PED.src==='none'?`<span class="meta" style="display:block;margin-top:10px">${NAT()?L('This phone has no step sensor.','Bu telefonda qadam sensori topilmadi.','На телефоне нет датчика шагов.'):L('Steps are counted by your phone while the app is open.','Qadamlarni telefoningiz ilova ochiq turganda sanaydi.','Шаги считает телефон, пока приложение открыто.')}</span>`:''}</button>`}
 const gaugeX=(p,c,i,v,l,to)=>`<button class="gx kr" style="${krv(c)}" data-a="${to[0]}" data-v="${to[1]}">${krp(i,c)}${gauge(p,c,i,v,l)}</button>`;
@@ -4600,27 +4595,20 @@ function mapPaint(svg,v,inner){const g=svg.querySelector('.tl'),old=new Map([...
     [['x',2],['y',3],['width',4],['height',4]].forEach(([a,i])=>e.setAttribute(a,t[i]))});old.forEach(e=>e.remove());svg.querySelector('.rt').innerHTML=inner;const c=svg.parentNode.querySelector('.satc');if(c)c.textContent=mapAttr(v)}
 const rtLab=()=>L('Route on the satellite map','Sputnik xaritadagi yoʻl','Маршрут на спутниковой карте');
 const rtWk=()=>[...(S.workouts||[])].filter(w=>(TRK[w.id]||[]).length>1).sort((a,b)=>b.at-a.at);
-const lastTrk=k=>rtWk().find(w=>k!=='steps'||w.type!=='bike');
+/* steps show the last walk, distance the last run; any other route when there is none */
+const lastTrk=k=>{const a=rtWk(),t=k==='steps'?['walk','hike']:['run','marathon'];return a.find(w=>t.includes(w.type))||a.find(w=>k!=='steps'||w.type!=='bike')};
 const trkMini=w=>{const p=TRK[w.id];return p&&p.length>1?mapSvg(mapFit(p,80,64,[10,10,10,10]),trkDraw(p,mapFit(p,80,64,[10,10,10,10]),{s:.5}),'trkm'):''};
 const mmss=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`,paceOf=w=>(w.km||0)>=.05&&w.t&&w.type!=='bike'?mmss(Math.round(w.t/w.km)):'';
-function trkBox(k,tag){const w=lastTrk(k),big=S.fs==='xl',W=340,H=big?340:216;
-  if(!w){const v={x:wX(CITY[1]),y:wY(CITY[0]),z:13.2,W,H:150};return `<span class="trk none">${mapSvg(v,'')}<span class="trt"><b>${L('Your route map','Yoʻlingiz xaritasi','Карта маршрута')}</b><small>${L('Start a walk or a run, and your route appears here.','Yurish yoki yugurishni boshlang, yoʻlingiz shu yerda chiziladi.','Начните прогулку или пробежку, и маршрут появится здесь.')}</small></span></span>`}
-  const p=TRK[w.id],v=mapFit(p,W,H,[40,30,big?140:78,30]),pc=paceOf(w),T=tag||'span';
-  return `<${T} class="trk" data-a="route" data-v="${esc(String(w.id))}">${mapSvg(v,trkDraw(p,v),'',rtLab())}<span class="tro">${ic('chevR')}</span><span class="satc">${mapAttr(v)}</span><span class="trt"><b class="tnum">${(w.km||0).toFixed(2)} <i>km</i></b><span><small>${ic(wkT(w).ic)}${wkT(w).t()} · ${fmtDT(new Date(w.at))}</small><small class="tnum">${mmss(w.t||0)}${pc?` · ${pc} /km`:''}</small></span></span></${T}>`}
+/* the map is the panel's background, the numbers and the speed bars stay on top of it; short = home page */
+function trkBox(k,tag,short){const w=lastTrk(k),T=tag||'span',big=S.fs==='xl'||S.fs==='l',W=340;
+  if(!w){const l=V2.GEO.last&&V2.GEO.last.c,c=l?[l.latitude,l.longitude]:CITY;return `<span class="trk none">${mapSvg({x:wX(c[1]),y:wY(c[0]),z:13.2,W,H:190},'')}<span class="wkov"><b class="trh">${L('Your route map','Yoʻlingiz xaritasi','Карта маршрута')}</b><small>${L('Start a walk or a run, and your route appears here.','Yurish yoki yugurishni boshlang, yoʻlingiz shu yerda chiziladi.','Начните прогулку или пробежку, и маршрут появится здесь.')}</small></span></span>`}
+  const H=short?(big?330:250):big?430:350,p=TRK[w.id],v=mapFit(p,W,H,[62,46,short?(big?150:104):big?252:200,46]),pc=paceOf(w),D=wkT(w),sg=trkSeg(p),mx=Math.max(.1,...sg.map(z=>z.v)),bw=308/sg.length;
+  return `<${T} class="trk${short?' sh':''}" data-a="route" data-v="${esc(String(w.id))}">${mapSvg(v,trkDraw(p,v),'',rtLab())}<span class="mapn">${ic(D.ic)}${D.t()}</span><span class="tro">${ic('chevR')}</span><span class="satc">${mapAttr(v)}</span>
+   <span class="wkov"><span class="wkbig"><span><b class="tnum">${(w.km||0).toFixed(2)}</b><small>km</small></span><span><b class="tnum">${mmss(w.t||0)}</b><small>${L('time','vaqt','время')}</small></span></span><small class="mapd tnum">${fmtDT(new Date(w.at))}${pc?` · ${pc} /km`:''}</small>${short?'':`<svg class="trs" viewBox="0 0 308 52" aria-hidden="true">${sg.map((z,i)=>{const h=Math.max(5,50*z.v/mx);return `<rect x="${(i*bw+2).toFixed(1)}" y="${(52-h).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${z.c}"/>`}).join('')}</svg><span class="trl"><span style="--d:${GRN}">${L('fast','tez','быстро')}</span><span style="--d:${BLU}">${L('usual','oʻrtacha','средне')}</span><span style="--d:${RED}">${L('slow','sekin','медленно')}</span></span>`}</span></${T}>`}
 const _wkStop4=A.wkStop;A.wkStop=function(){const t=(V2.GEO.trk||[]).slice(),n=(S.workouts||[]).length;_wkStop4();const w=S.workouts[S.workouts.length-1];
   if(t.length>2&&w&&S.workouts.length>n){TRK[w.id]=trkPack(t);const ids=new Set(S.workouts.slice(-120).map(x=>x.id));TRK=Object.fromEntries(Object.entries(TRK).filter(([i])=>ids.has(i)));LS.set('geo',TRK);render()}};
 const _wipe4=wipe;wipe=function(){_wipe4();TRK={};LS.set('geo',{})};
 
-/* walking and running panels: the last route is the background, its numbers stay on top */
-const WKG={walk:['walk','hike'],run:['run','marathon']};
-function mapCard(k,small){const D=WK[k],l=(S.workouts||[]).filter(x=>WKG[k].includes(x.type)).sort((a,b)=>b.at-a.at),w=l[0],q=l[1],p=w&&(TRK[w.id]||[]).length>1?TRK[w.id]:null,xl=S.fs==='xl'||S.fs==='l',W=small?170:340,H=small?(xl?230:186):!w?210:xl?400:352;
-  const lr=rtWk()[0],e=lr&&TRK[lr.id],c=e?e[e.length-1]:CITY,z=small?12.6:13.4,v=p?mapFit(p,W,H,small?[48,26,xl?116:84,26]:[66,48,xl?226:204,48]):{x:wX(c[1]),y:wY(c[0]),z,W,H};
-  const d=w&&q&&q.km?Math.round((w.km/q.km-1)*100):null,tr=d==null?'':trP({up:d>0,z:!d,t:`${d>0?'+':''}${d}%`,c:d>=0?'#1E9E4A':'#E5484D',n:''}),pc=w?paceOf(w):'';
-  const ds=lastDays(7),ch=small||!w?'':xb(ds.map((x,i)=>({v:+l.filter(y=>dayKey(new Date(y.at))===x).reduce((a,y)=>a+(y.km||0),0).toFixed(2),label:[['Su','Ya','Вс'],['Mo','Du','Пн'],['Tu','Se','Вт'],['We','Ch','Ср'],['Th','Pa','Чт'],['Fr','Ju','Пт'],['Sa','Sh','Сб']].map(a=>L(...a))[new Date(x+'T12:00').getDay()]})),{col:D.col,col2:'#fff',h:84,dark:1,done:1});
-  const go=p?`data-a="route" data-v="${esc(String(w.id))}"`:`data-a="workout" data-v="${k}"`;
-  return `<div class="mapc${small?' sm':w?'':' no'}">${mapSvg(v,p?trkDraw(p,v,{s:small?.7:.95}):'')}<button class="mapo" ${go} aria-label="${D.t()}${w?` ${(w.km||0).toFixed(2)} km`:''}"></button>
-   <div class="mapt"><span class="mapn">${ic(D.ic)}${D.t()}</span>${small?'':`<button class="maps" data-a="workout" data-v="${k}">${L('Start','Boshlash','Начать')}</button>`}</div>
-   <div class="wkov"><div class="between"><span class="mapk"><b class="tnum">${w?(w.km||0).toFixed(2):'0.00'}</b> <small>km</small></span>${tr}</div><small class="mapd tnum">${w?`${small?'':`${fmtDT(new Date(w.at))} · `}${mmss(w.t||0)}${pc?` · ${pc} /km`:''}`:L('Not started yet','Hali boshlanmagan','Ещё не начато')}</small>${ch}</div></div>`}
 /* live workout map: follows the person, never a black panel */
 /* the numbers lie over the lower part of the same map, so the route is fitted above them */
 function liveView(){const W=390,xl=S.fs==='xl'||S.fs==='l',H=xl?640:560,B=xl?370:310,t=V2.GEO.trk||[],l=V2.GEO.last&&V2.GEO.last.c,lw=rtWk()[0],e=lw&&TRK[lw.id],at=l?[l.latitude,l.longitude]:e?e[e.length-1]:null;
