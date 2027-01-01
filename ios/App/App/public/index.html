@@ -3523,7 +3523,7 @@ function geoStart(){if(GEO.id!=null||!navigator.geolocation)return;GEO.err=null;
     if(!S.wk.on){GEO.last=null;return}
     if(c.accuracy>35){gpsPill();return}
     if(GEO.last){const d=hav(GEO.last.c,c),dt=(p.timestamp-GEO.last.t)/1000;
-      if(dt>0){const kmh=d/dt*3.6;if(kmh<=(KMPH_MAX[S.wk.type]||30)&&d>=2){GEO.dist+=d;if(!GEO.trk.length)GEO.trk.push([GEO.last.c.latitude,GEO.last.c.longitude]);GEO.trk.push([c.latitude,c.longitude]);if(GEO.trk.length>2000)GEO.trk=GEO.trk.filter((_,i)=>i%2===0);GEO.spd=c.speed!=null&&c.speed>=0?c.speed*3.6:kmh;GEO.pts++}}}
+      if(dt>0){const kmh=d/dt*3.6;const mx=KMPH_MAX[S.wk.type]||30;if(kmh<=mx&&d<Math.max(3,Math.min(10,c.accuracy*.4))){gpsPill();return}if(kmh<=mx){GEO.dist+=d;if(!GEO.trk.length)GEO.trk.push([GEO.last.c.latitude,GEO.last.c.longitude]);GEO.trk.push([c.latitude,c.longitude]);if(GEO.trk.length>2000)GEO.trk=GEO.trk.filter((_,i)=>i%2===0);GEO.spd=c.speed!=null&&c.speed>=0?c.speed*3.6:kmh;GEO.pts++}}}
     if(c.altitude!=null){if(GEO.lastAlt!=null&&c.altitude-GEO.lastAlt>1.5)GEO.el+=c.altitude-GEO.lastAlt;GEO.lastAlt=c.altitude}
     GEO.last={c:{latitude:c.latitude,longitude:c.longitude},t:p.timestamp};gpsPill()},
    e=>{GEO.err=e.code===1?'denied':'na';gpsPill()},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
@@ -3764,7 +3764,7 @@ html,body{margin:0!important;padding:0!important;height:100%;overflow:hidden;bac
    Overrides the prototype screens with versions that only show what the person entered or the phone measured. */
 (function(){
 const V2=ACTIMED_V2,{LS,dayKey,PED}=V2,NAT=()=>window.ActimedNative||null,CAP=window.Capacitor;
-const VERSION='1.4.0',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
+const VERSION='1.4.1',IOS=!!(CAP&&CAP.getPlatform&&CAP.getPlatform()==='ios'),PH=IOS&&CAP.Plugins&&CAP.Plugins.ActimedPhone||null,WEB=!NAT()&&!IOS;
 const el=id=>document.getElementById(id),val=id=>(el(id)?el(id).value:'').trim();
 const num=(v,a,b)=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=a&&n<=b?n:null};
 const dOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
